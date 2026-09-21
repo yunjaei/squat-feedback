@@ -42,6 +42,8 @@
 | 종료된 것 | `Face Mesh`, `Iris` 등 Legacy Solutions |
 | 대체 | **Face landmark detection (Tasks API)** |
 
+→ **대체 코드와 항목 대응표는 9-1에 있다. 랜드마크 인덱스 번호는 그대로 쓸 수 있다.**
+
 **현재 사용해야 하는 클래스**
 
 ```
@@ -59,7 +61,7 @@ mediapipe.tasks.BaseOptions
 | `VIDEO` | `detect_for_video(mp_image, timestamp_ms)` |
 | `LIVE_STREAM` | `detect_async(mp_image, timestamp_ms)` + `result_callback` |
 
-**모델 파일은 패키지에 포함되지 않는다.** 별도로 받아야 한다.
+**모델 파일은 패키지에 포함되지 않는다.** 별도로 받아야 한다. (확보 방법은 9-2)
 
 | 항목 | 내용 |
 |---|---|
@@ -84,7 +86,7 @@ mediapipe.tasks.BaseOptions
 | 개수 | **478개** (메시 468 + 홍채 10) |
 | 차원 | 3차원 (x, y, z) |
 | 홍채 포함 여부 | **기본 포함** — 별도 옵션 불필요 |
-| 공식 인덱스 번호표 | **제공되지 않음.** 다이어그램 이미지만 제공된다 |
+| 공식 인덱스 번호표 | **제공되지 않음.** 다이어그램 이미지만 제공된다 → 9-3에서 소스로 확보 |
 
 ---
 
@@ -126,7 +128,7 @@ mediapipe.tasks.BaseOptions
 |---|---|
 | 좌표 형식 | **정규화 좌표 (0 ~ 1)** |
 | 타입 | `NormalizedLandmark` |
-| 픽셀 값 | 제공되지 않음 |
+| 픽셀 값 | 제공되지 않음 → **변환식은 9-4에 있다** |
 
 **영상 비율이 1:1이 아니면 x축과 y축의 실제 배율이 다르다.**
 EAR은 `세로 ÷ 가로`이므로, 정규화 좌표를 그대로 나누면 비율이 왜곡된다.
@@ -171,6 +173,8 @@ facial_transformation_matrixes: List[np.ndarray]
 ---
 
 ## 8. 설계에 반영할 사항
+
+**아래 항목은 모두 해결 방법이 확인되었다. 구체적인 방법은 9절에 있다.**
 
 | # | 반영 내용 | 근거 |
 |---|---|---|
