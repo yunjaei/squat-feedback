@@ -179,12 +179,129 @@ facial_transformation_matrixes: List[np.ndarray]
 | 3 | **Tasks API로 작성한다. 인터넷 예제는 그대로 쓰지 않는다** | 레거시 Solutions는 2023-03-01 지원 종료 |
 | 4 | **모델 파일(`face_landmarker.task`) 확보 절차를 정한다** | 패키지에 포함되지 않는다 |
 | 5 | **랜드마크를 픽셀 좌표로 변환한 뒤 EAR을 계산한다** | 출력이 정규화 좌표다 |
-| 6 | **윗·아랫눈꺼풀 인덱스를 화면에 그려 확정한다** | 소스에 상하 구분 표기가 없다 |
+| 6 | **눈꺼풀 상하를 구분하지 않고, 두 호의 k번째 점끼리 짝지어 계산한다** | EAR은 거리만 쓰므로 상하 구분이 불필요하다 (9-3) |
 | 7 | **얼굴 미검출을 "눈 감김"과 분리해 처리한다** | 미검출 시 빈 리스트가 반환되므로, EAR 값이 없는 것을 감김으로 처리하면 오경보가 발생한다 |
 | 8 | **웹캠 입력에는 VIDEO 또는 LIVE_STREAM 모드를 쓴다** | 두 모드는 타임스탬프 인자가 필요하다 |
 
 **7번은 기획서에 없던 새 항목이다.** 운전자가 고개를 돌리거나 조명이 나빠 얼굴을 놓쳤을 때
 "눈을 감았다"로 처리하면 부저가 잘못 울린다. 판정 로직에 **미검출 상태**를 따로 두어야 한다.
+
+---
+
+## 9. 확인된 문제와 해결 방안
+
+### 9-1. 레거시 API — Tasks API로 대체한다
+
+레거시 `mp.solutions.face_mesh`의 대체 코드는 공식 Python 가이드에 명시되어 있다.
+
+```python
+import mediapipe as mp
+
+BaseOptions          = mp.tasks.BaseOptions
+FaceLandmarker       = mp.tasks.vision.FaceLandmarker
+FaceLandmarkerOptions = mp.tasks.vision.FaceLandmarkerOptions
+VisionRunningMode    = mp.tasks.vision.RunningMode
+
+options = FaceLandmarkerOptions(
+    base_options=BaseOptions(model_asset_path=model_path),
+    running_mode=VisionRunningMode.VIDEO)
+
+with FaceLandmarker.create_from_options(options) as landmarker:
+    result = landmarker.detect_for_video(mp_image, frame_timestamp_ms)
+```
+
+**웹캠 프레임을 입력으로 만드는 방법**
+
+```python
+mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=numpy_image)
+```
+
+**대응 관계**
+
+| 레거시 | Tasks API |
+|---|---|
+| `mp.solutions.face_mesh.FaceMesh(...)` | `FaceLandmarker.create_from_options(options)` |
+| `face_mesh.process(image)` | `landmarker.detect_for_video(mp_image, timestamp_ms)` |
+| `results.multi_face_landmarks` | `result.face_landmarks` |
+| `max_num_faces` | `num_faces` |
+| `min_detection_confidence` | `min_face_detection_confidence` |
+| `refine_landmarks=True` | 옵션 없음 — 홍채 10점이 기본 포함 |
+
+**랜드마크 인덱스 번호는 그대로 쓸 수 있다.** 모델이 출력하는 점의 순서가 바뀌지 않았다.
+
+### 9-2. 모델 파일 — 받아서 경로를 지정한다
+
+공식 문서에는 다운로드 명령이 제시되어 있지 않다. 주소를 직접 받아 경로로 지정한다.
+
+```bash
+curl -o face_landmarker.task \
+  https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task
+```
+
+```python
+model_path = '/absolute/path/to/face_landmarker.task'
+options = FaceLandmarkerOptions(
+    base_options=BaseOptions(model_asset_path=model_path), ...)
+```
+
+문서는 `model_path`에 **절대 경로**를 지정하도록 안내한다.
+
+### 9-3. 눈꺼풀 상하 구분 — EAR 계산에는 구분이 필요 없다
+
+**EAR은 두 점 사이의 거리만 쓴다.** 어느 쪽이 위인지는 결과에 영향을 주지 않는다.
+필요한 것은 상하 구분이 아니라 **세로로 마주 보는 점끼리 짝짓는 것**이다.
+
+짝은 연결 정의에서 도출된다. 두 호는 **같은 끝점에서 출발해 같은 개수(7개)의 점을 지난다.**
+따라서 **각 호의 k번째 점끼리** 마주 본다.
+
+**오른쪽 눈** — 끝점 `33` → `133`
+
+| k | 호 A | 호 B |
+|---|---|---|
+| 1 | 246 | 7 |
+| 2 | 161 | 163 |
+| **3** | **160** | **144** |
+| 4 | 159 | 145 |
+| **5** | **158** | **153** |
+| 6 | 157 | 154 |
+| 7 | 173 | 155 |
+
+**왼쪽 눈** — 끝점 `263` → `362`
+
+| k | 호 A | 호 B |
+|---|---|---|
+| 1 | 466 | 249 |
+| 2 | 388 | 390 |
+| **3** | **387** | **373** |
+| 4 | 386 | 374 |
+| **5** | **385** | **380** |
+| 6 | 384 | 381 |
+| 7 | 398 | 382 |
+
+**EAR 계산에 쓸 점**
+
+| | 가로 (끝점) | 세로 1 (k=3) | 세로 2 (k=5) |
+|---|---|---|---|
+| 오른쪽 눈 | 33 – 133 | 160 – 144 | 158 – 153 |
+| 왼쪽 눈 | 263 – 362 | 387 – 373 | 385 – 380 |
+
+**시각적으로 확인이 필요한 경우** 두 가지 방법이 있다.
+
+1. **y 좌표 비교** — 두 호의 y 평균을 비교한다. 정규화 좌표가 이미지 세로 길이에 대응하므로 화면상의 위아래가 판별된다.
+2. **표준 얼굴 모델 파일 확인** — 저장소에 `canonical_face_model.obj`와
+   `canonical_face_model_uv_visualization.png`가 제공된다. 각 점의 위치를 직접 확인할 수 있다.
+
+### 9-4. 정규화 좌표 → 픽셀 변환
+
+라이브러리가 사용하는 변환식이다.
+
+```python
+x_px = min(math.floor(normalized_x * image_width),  image_width  - 1)
+y_px = min(math.floor(normalized_y * image_height), image_height - 1)
+```
+
+**x는 영상 가로 길이, y는 세로 길이에 대응한다.**
+EAR은 이 픽셀 좌표로 계산해야 비율이 왜곡되지 않는다.
 
 ---
 
@@ -196,3 +313,5 @@ facial_transformation_matrixes: List[np.ndarray]
 - [PyPI — mediapipe](https://pypi.org/project/mediapipe/)
 - [소스 — `face_mesh_connections.py`](https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/python/solutions/face_mesh_connections.py)
 - [소스 — `face_landmarker.py`](https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/python/vision/face_landmarker.py)
+- [소스 — `drawing_utils.py` (픽셀 변환식)](https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/python/solutions/drawing_utils.py)
+- [소스 — 표준 얼굴 모델 파일](https://github.com/google-ai-edge/mediapipe/tree/master/mediapipe/modules/face_geometry/data)
