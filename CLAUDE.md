@@ -12,6 +12,7 @@
 | `docs/03-dev-setup.md` | 팀원 개발 환경 설치 절차 |
 | `docs/04-roadmap.md` | 전체 주차 흐름, 진행 방식, 작업 의존성 (한 장) |
 | `docs/weeks/NN.md` | 해당 주차의 담당자별 할 일과 완료 기준 |
+| `docs/research/` | 출처에서 확인한 조사 결과 (확인한 내용만, 결정·미결은 gap-analysis) |
 
 미결 사항(Q)의 제안·토론·마감은 GitHub 이슈(라벨 `미결사항`, 마일스톤 = 결정 주차)에서 관리한다. 결정되면 gap-analysis의 D로 옮기고 이슈를 닫는다.
 
