@@ -38,7 +38,7 @@
 | D24 | 담당 경계 | 계층 내 모듈마다 주 담당자를 두고 공통 데이터·연결 규약은 관련 담당자가 함께 검토한다. 모듈 자체 검증도 각 담당자가 수행한다. 작업량이 정확히 균등하다고 가정하지 않고 주기적으로 조정한다. |
 | D25 | 촬영 중·후 처리 | 반복 인식 규칙은 공유하되 처리 상태는 분리한다. 촬영 후에는 저장 영상을 분석해 최종 분석 가능한 수를 표시하고 실시간 집계와의 차이를 기록한다. 조기 종료로 촬영하지 못한 동작은 복구할 수 없다. |
 | D26 | 개발 순서 | 공통 규약 합의 → 예시 데이터 기반 개별 개발 → 촬영 흐름 연결 → 한 항목 전체 연결 → 확대·비교 검증 → 전체 시연으로 진행한다. 부저는 횟수 인식·통신 검증 후 별도로 추가할 수 있다. |
-| D27 | 문서 역할 | `00-gap-analysis.md`는 결정·검증 상태, `01-prd.md`는 목적·범위, `02-architecture.md`는 모듈 경계·의존성·담당·개발 순서, `03-dev-setup.md`는 팀원 개발 환경 설치 절차를 관리한다. |
+| D27 | 문서 역할 | `00-gap-analysis.md`는 결정·검증 상태, `01-prd.md`는 목적·범위, `02-architecture.md`는 모듈 경계·의존성·담당·개발 순서, `03-dev-setup.md`는 팀원 개발 환경 설치 절차, `04-roadmap.md`는 전체 주차 흐름과 작업 의존성, `weeks/NN.md`는 주차별 담당 작업을 관리한다. 미결 사항의 제안·마감은 GitHub 이슈(라벨 `미결사항`)에서 관리한다. |
 | D28 | 개발 환경 | 구현 언어는 Python, 버전은 팀 전원 **3.12.10**(3.12 계열의 마지막 Windows 설치 파일 제공 버전)으로 통일한다. MediaPipe는 **1.0.1**로 고정해 설치한다(`mediapipe==1.0.1`). 편집기는 VS Code와 Microsoft Python 확장을 사용한다. 설치 절차는 Windows x64 기준이며 Mac·ARM PC는 별도 확인한다. |
 
 | 담당 | 이름 | 확정된 모듈 책임 |
@@ -51,7 +51,7 @@
 
 ## 2. 미결 사항
 
-아래는 결정이 필요한 항목이다. 담당은 현재 역할 분담을 바탕으로 한 제안이며, 세부 수치나 부품을 이 문서에서 임의로 확정하지 않는다.
+아래는 결정이 필요한 항목이다. 담당은 현재 역할 분담을 바탕으로 한 제안이며, 세부 수치나 부품을 이 문서에서 임의로 확정하지 않는다. 항목별 제안·토론·결정 마감은 같은 ID의 GitHub 이슈(라벨 `미결사항`)에서 진행한다.
 
 | ID | 미결 사항 | 결정할 내용 | 결정 시점 | 담당 제안 |
 |---|---|---|---|---|
@@ -87,6 +87,7 @@
 | C08 | Repository 경계 | 아키텍처 문장·의존성 도식 검토 | 응용의 인터페이스와 외부 구현, 녹화와 기록 저장을 구분했다. 실제 코드 의존성·저장 신뢰성은 미검증이다. |
 | C09 | 문서 정렬·참조 | 세 문서 파일명과 상대 링크 검사 | Gap analysis → PRD → architecture 순서의 파일명과 내부 링크가 일치한다. |
 | C10 | MediaPipe 설치 가능 여부 | 2026-10-05, 윤재이 PC(Windows 11, x64, Python 3.12.10)에서 `pip install mediapipe` 후 명령 프롬프트와 VS Code(인터프리터 3.12.10 선택)에서 import·버전 출력 확인. MediaPipe 공식 설치 안내(Python 3.9 이상, Windows·Mac·Linux)와 PyPI 파일 목록 대조 | mediapipe 1.0.1과 함께 설치된 opencv-contrib-python 5.0.0의 import를 확인했다. 카메라 입력·자세 추정 실행, 다른 팀원 PC, Mac(1.0.x는 애플 칩용 파일만 있음), LearnOpenCV 예제 호환성은 미확인이다. |
+| C11 | MediaPipe 1.0.1과 LearnOpenCV 예제의 실행 조건 | 2026-10-06, 윤재이 PC(Windows 11, Python 3.12.10). 1.0.1에서 `mp.solutions` 존재 여부와 Tasks `PoseLandmarker`(pose_landmarker_full.task) 실행 확인. 별도 가상환경에 `mediapipe==0.10.21 streamlit streamlit_webrtc "protobuf<5"` 설치 후 `pip check`, 예제 앱 실행(health 응답), `ProcessFrame` 30프레임 처리 확인. 예제 파일은 LearnOpenCV README의 Dropbox zip이며 GitHub master의 `process_frame.py`와 같다 | 1.0.1에는 `mp.solutions`가 없고 Tasks 방식만 있어 예제(`mp.solutions.pose` 사용)는 1.0.1에서 실행되지 않는다. 0.10.21에서는 예제 코드가 오류 없이 실행된다. 예제의 `requirements.txt`는 버전이 고정되지 않아 그대로 설치하면 1.0.1이 깔리고, 최신 streamlit만 따로 설치하면 protobuf 충돌이 난다(함께 설치하면 streamlit 1.60.0, protobuf 4.25.9로 해결). 실제 사람 영상에서의 인식·판단 결과는 미확인(V02). |
 
 관련 자료: [LearnOpenCV 설명](https://learnopencv.com/ai-fitness-trainer-using-mediapipe/), [공개 분석 코드](https://github.com/spmallick/learnopencv/blob/master/AI-Fitness-Trainer-Using-MediaPipe-Analyzing-Squats/process_frame.py), [FormLab 공개 소개](https://apps.apple.com/us/app/formlab/id6758761079).
 
