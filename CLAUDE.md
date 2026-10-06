@@ -51,3 +51,8 @@
 - 기본 브랜치: `develop` (`main`은 별도 유지)
 - 작업 브랜치: `이름/주제` (예: `yunjaei/squat-prd`)
 - 커밋 메시지: `docs: 한국어 설명`처럼 종류 접두어 + 한국어 요약
+- 작업 흐름: `develop`에서 브랜치 → 커밋·푸시 → `develop`으로 PR → 머지. 주제 하나에 PR 하나.
+- PR 자동 검사(`.github/workflows`, 통과해야 머지 가능):
+  - `check-branch-name`: 브랜치 이름이 `이름/주제` 형식
+  - `validate-pr-title`: PR 제목이 `종류: 설명` 형식 (종류: feat, fix, docs, refactor, test, chore, style, perf, build, ci)
+  - `pr-base-check`: `main`으로는 `develop`만 PR 가능
