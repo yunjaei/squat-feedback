@@ -78,6 +78,8 @@ Repository는 촬영 기록과 분석 결과의 저장·조회 방법을 감추�
 
 ## 3. 모듈 소유권과 역할 분담
 
+코드 폴더는 계층 이름을 따른다: `src/domain/{models,repetition,assessment}`, `src/application`, `src/adapters/{video,pose,repository,device}`, `src/presentation`, `src/bootstrap`, 아두이노는 `arduino/`(gap-analysis D30). 폴더마다 `AGENTS.md`에 담당자와 규칙이 있다. 모듈끼리 주고받는 데이터 형식은 [데이터 약속서](05-data-contract.md)를 따른다.
+
 한 레이어를 무조건 한 사람에게 배정하지 않는다. 레이어 안의 독립 모듈마다 주 담당자 한 명을 정하고, 함께 사용하는 경계는 송신·수신 담당자가 공동 검토한다.
 
 | 담당자 | 소유 모듈·영역 | 책임 | 경계·제외 사항 |
