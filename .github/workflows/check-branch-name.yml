@@ -1,0 +1,28 @@
+# PR을 보낸 브랜치 이름이 "이름/주제" 형식인지 검사한다. (예: yunjaei/squat-prd)
+# develop → main PR은 예외로 통과시킨다.
+name: check-branch-name
+
+on:
+  pull_request:
+    branches: [develop, main]
+    types: [opened, edited, synchronize, reopened]
+
+jobs:
+  check-branch-name:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 브랜치 이름 검사
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          echo "브랜치 이름: $HEAD_REF"
+          if [ "$HEAD_REF" = "develop" ]; then
+            echo "develop 브랜치는 검사하지 않습니다."
+            exit 0
+          fi
+          if echo "$HEAD_REF" | grep -Eq '^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$'; then
+            echo "통과"
+          else
+            echo "::error::브랜치 이름은 '이름/주제' 형식이어야 합니다. 예: yunjaei/week07-docs"
+            exit 1
+          fi

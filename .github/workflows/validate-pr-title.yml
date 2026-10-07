@@ -1,0 +1,23 @@
+# PR 제목이 "종류: 설명" 형식인지 검사한다. (예: docs: 7주차 계획 수정)
+name: validate-pr-title
+
+on:
+  pull_request:
+    branches: [develop, main]
+    types: [opened, edited, synchronize, reopened]
+
+jobs:
+  validate-pr-title:
+    runs-on: ubuntu-latest
+    steps:
+      - name: PR 제목 검사
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "PR 제목: $PR_TITLE"
+          if echo "$PR_TITLE" | grep -Eq '^(feat|fix|docs|refactor|test|chore|style|perf|build|ci|remove)(\([^)]+\))?!?: .+'; then
+            echo "통과"
+          else
+            echo "::error::PR 제목은 '종류: 설명' 형식이어야 합니다. 종류: feat, fix, docs, refactor, test, chore, style, perf, build, ci, remove. 예: docs: 7주차 계획 수정"
+            exit 1
+          fi
