@@ -55,8 +55,8 @@ Repository는 촬영 기록과 분석 결과의 저장·조회 방법을 감추�
 
 | 구성 | 위치 | 책임 |
 |---|---|---|
-| Repository 인터페이스 | `application/ports` | 응용이 필요로 하는 기록·결과 저장 및 조회 규약 정의 |
-| Repository 구현체 | `adapters/persistence` | 파일 또는 DB로 실제 저장·조회, 저장 형식과 내부 데이터 사이의 변환 |
+| Repository 인터페이스 | `src/application` | 응용이 필요로 하는 기록·결과 저장 및 조회 규약 정의 |
+| Repository 구현체 | `src/adapters/repository` | 파일 또는 DB로 실제 저장·조회, 저장 형식과 내부 데이터 사이의 변환 |
 | 시험용 Repository | 테스트 지원 코드 | 같은 규약을 구현해 실제 파일·DB 없이 응용 흐름 검증 |
 | 구현체 연결 | `bootstrap` | 실행 환경에 맞는 Repository를 응용에 전달 |
 

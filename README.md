@@ -20,7 +20,7 @@
 
 ## 코드 폴더
 
-코드 폴더 구조는 [아키텍처](docs/02-architecture.md) 2절을 본다.
+코드 폴더 구조는 [아키텍처](docs/02-architecture.md) 3절을 본다.
 
 ## AI로 작업할 때
 
@@ -30,11 +30,11 @@
 
 ## PR 올리기
 
-1. 최신 `develop`에서 브랜치를 만든다. 이름은 `내이름/주제` (예: `yunjaei/squat-prd`).
+1. 최신 `develop`에서 **새** 브랜치를 만든다. 이름은 `영어 GitHub 아이디/주제` (예: `yunjaei/squat-prd`). 한글을 쓰면 자동 검사에서 막힌다.
 2. 내 작업 지시서의 "출력"에 적힌 곳에만 파일을 넣고 커밋한다. 실험 결과물은 `experiments/주차/내이름/`.
-3. `develop`으로 PR을 올린다. 제목은 `종류: 설명` (예: `docs: 7주차 Snowforce3 기록 파일 추가`). 종류는 feat, fix, docs, refactor, test, chore, style, perf, build, ci 중 하나.
+3. `develop`으로 PR을 올린다. 제목은 `종류: 설명` (예: `docs: 7주차 Snowforce3 기록 파일 추가`). 종류는 feat, fix, docs, refactor, test, chore, style, perf, build, ci, remove 중 하나.
 4. PR 양식이 자동으로 뜬다. 칸을 채우고, **`Closes #이슈번호`**에 내 작업 지시서 번호를 적는다. 머지되면 그 이슈가 자동으로 닫히고 보드에서 "완료"로 옮겨진다.
-5. 자동 검사 3개(브랜치 이름, PR 제목, 대상 브랜치)가 통과하면 리뷰를 받고 머지한다.
+5. 자동 검사 3개(브랜치 이름, PR 제목, 대상 브랜치)가 통과하면 리뷰를 받고 **squash 머지**한다. 머지한 브랜치는 자동으로 지워진다. 다음 작업은 1번부터 새 브랜치로 한다.
 
 **영상 파일은 올리지 않는다.** 구글 드라이브 공유 폴더에 둔다. 폴더 구조는 [로드맵의 진행 방식](docs/04-roadmap.md#진행-방식)을 따른다.
 
