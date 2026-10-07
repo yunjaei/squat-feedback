@@ -1,6 +1,6 @@
 # AGENTS.md
 
-AI(Codex·Claude)가 이 저장소에서 작업할 때 따르는 공통 규칙이다. `CLAUDE.md`는 이 파일을 불러온다. 모듈 폴더마다 있는 `AGENTS.md`는 그 모듈만의 규칙이다.
+AI(Codex·Claude)가 이 저장소에서 작업할 때 따르는 규칙이다. `CLAUDE.md`는 이 파일을 불러온다. 규칙 파일은 이것 하나만 둔다.
 
 맨몸 스쿼트 한 세트를 측면 웹캠으로 촬영하고, 잘한 점·개선할 점을 근거 영상 구간과 함께 보여 주는 PC 프로그램 + 아두이노 프로토타입. 대학 융합프로젝트(5명, 3개월).
 
@@ -15,7 +15,7 @@ AI(Codex·Claude)가 이 저장소에서 작업할 때 따르는 공통 규칙�
 | `docs/04-roadmap.md` | 전체 주차 흐름, 진행 방식, 작업 의존성 (한 장) |
 | `docs/05-data-contract.md` | 모듈끼리 주고받는 데이터의 이름·단위·형식 (예시 파일은 `samples/`) |
 | `docs/research/` | 출처에서 확인한 조사 결과 (확인한 내용만, 결정·미결은 gap-analysis) |
-| `src/`, `arduino/` | 코드. 모듈 폴더마다 `AGENTS.md`(담당자·규칙)가 있다 |
+| `src/`, `arduino/` | 코드. 폴더 구조는 `02-architecture.md` 2절(gap-analysis D30) |
 | `experiments/주차/이름/` | 주차별 실험·조사 결과물(코드·메모·캡처·CSV). 영상 파일은 넣지 않는다 |
 
 주차별 할 일은 **작업 지시서 이슈**(라벨 `작업`, 양식 `.github/ISSUE_TEMPLATE/task.yml`)로 만들고, 담당·진행 상태는 GitHub Projects [스쿼트 프로젝트 주차별 계획](https://github.com/users/yunjaei/projects/1)에서 관리한다.
@@ -39,6 +39,7 @@ AI(Codex·Claude)가 이 저장소에서 작업할 때 따르는 공통 규칙�
 
 ## 코드 작성 규칙
 
+- **작업 전에 `docs/02-architecture.md` 2절의 담당 표를 읽는다.** 내 모듈의 책임과 "경계·제외 사항"을 지킨다.
 - **내 모듈 폴더 안에서만 고친다.** 다른 모듈이나 공통 문서(`docs/05-data-contract.md`)를 바꿔야 하면 먼저 이슈로 알리고 담당자 검토를 받는다.
 - **데이터 형식은 `docs/05-data-contract.md`를 따른다.** 문서에 없는 필드 이름이나 단위를 새로 만들지 않는다.
 - **MediaPipe 1.0.1에는 예전 방식 `mp.solutions`가 없다.** Tasks 방식(`PoseLandmarker` + 모델 파일)만 쓴다. 인터넷 예제 대부분은 예전 방식이라 그대로 동작하지 않는다(gap-analysis C11).
