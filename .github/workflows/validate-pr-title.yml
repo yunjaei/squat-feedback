@@ -15,9 +15,9 @@ jobs:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
           echo "PR 제목: $PR_TITLE"
-          if echo "$PR_TITLE" | grep -Eq '^(feat|fix|docs|refactor|test|chore|style|perf|build|ci)(\([^)]+\))?!?: .+'; then
+          if echo "$PR_TITLE" | grep -Eq '^(feat|fix|docs|refactor|test|chore|style|perf|build|ci|remove)(\([^)]+\))?!?: .+'; then
             echo "통과"
           else
-            echo "::error::PR 제목은 '종류: 설명' 형식이어야 합니다. 종류: feat, fix, docs, refactor, test, chore, style, perf, build, ci. 예: docs: 7주차 계획 수정"
+            echo "::error::PR 제목은 '종류: 설명' 형식이어야 합니다. 종류: feat, fix, docs, refactor, test, chore, style, perf, build, ci, remove. 예: docs: 7주차 계획 수정"
             exit 1
           fi

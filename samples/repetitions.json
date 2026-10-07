@@ -1,0 +1,5 @@
+[
+  {"rep_index": 1, "start_ms": 1200, "bottom_ms": 2300, "end_ms": 3400, "complete": true, "source": "final"},
+  {"rep_index": 2, "start_ms": 3900, "bottom_ms": 5000, "end_ms": 6100, "complete": true, "source": "final"},
+  {"rep_index": 3, "start_ms": 6600, "bottom_ms": null, "end_ms": null, "complete": false, "source": "final"}
+]
