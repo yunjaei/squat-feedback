@@ -11,7 +11,7 @@
 | `docs/02-architecture.md` | 계층·모듈 경계, 의존 방향, 담당자, 개발 순서 |
 | `docs/03-dev-setup.md` | 팀원 개발 환경 설치 절차 |
 | `docs/04-roadmap.md` | 전체 주차 흐름, 진행 방식, 작업 의존성 (한 장) |
-| `docs/weeks/NN.md` | 해당 주차의 담당자별 할 일과 하는 방법 (진행 상태는 GitHub Projects) |
+| `docs/weeks/NN.md` | 해당 주차의 담당자별 할 일과 하는 방법. 그 주가 오기 전에 한 주씩 만든다 (진행 상태는 GitHub Projects) |
 | `docs/research/` | 출처에서 확인한 조사 결과 (확인한 내용만, 결정·미결은 gap-analysis) |
 
 주차별 할 일의 담당·진행 상태(할 일/하는 중/완료)는 GitHub Projects [스쿼트 프로젝트 주차별 계획](https://github.com/users/yunjaei/projects/1)에서 관리한다. 할 일이 바뀌면 주차 문서와 보드를 함께 고친다.
