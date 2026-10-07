@@ -34,11 +34,11 @@
 | `arduino` | 아두이노 프로그램 | 서준영 |
 | `experiments/주차/이름` | 주차별 실험 결과물 | 각자 |
 
-폴더마다 `AGENTS.md`에 그 모듈의 규칙이 있다.
+`src/`와 `arduino/`는 코드를 처음 만들 때 생긴다. 모듈별 책임과 하면 안 되는 것은 [아키텍처](docs/02-architecture.md) 2절에 있다.
 
 ## AI로 작업할 때
 
-- **Codex**: 작업할 모듈 폴더에서 실행한다. 예: 명령 프롬프트에서 `cd src\domain\assessment` 한 뒤 `codex`. Codex는 저장소 맨 위부터 **실행한 폴더까지**의 `AGENTS.md`만 읽는다. 맨 위에서 실행하면 모듈 규칙을 읽지 않는다.
+- **Codex**: 저장소 맨 위 폴더에서 실행한다. 맨 위의 `AGENTS.md`(공통 규칙)를 자동으로 읽는다.
 - **Claude Code**: `CLAUDE.md`가 같은 `AGENTS.md`를 불러온다.
 - 작업 지시서 이슈의 내용을 통째로 붙여 넣고 시작한다.
 

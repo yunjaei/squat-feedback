@@ -8,7 +8,7 @@ body:
     attributes:
       value: |
         제목은 `[7주차] 서준영 | Snowforce3 기록 파일 확인`처럼 쓴다. 담당자(Assignees)를 꼭 지정한다.
-        AI에게 시킬 때는 이 이슈 내용을 통째로 붙여 넣고, 해당 모듈 폴더에서 AI를 실행한다.
+        AI에게 시킬 때는 이 이슈 내용을 통째로 붙여 넣는다.
   - type: textarea
     id: goal
     attributes:
