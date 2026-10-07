@@ -30,7 +30,7 @@
 
 ## PR 올리기
 
-1. 최신 `develop`에서 브랜치를 만든다. 이름은 `내이름/주제` (예: `seojy/snowforce3-log`).
+1. 최신 `develop`에서 브랜치를 만든다. 이름은 `내이름/주제` (예: `yunjaei/squat-prd`).
 2. 내 작업 지시서의 "출력"에 적힌 곳에만 파일을 넣고 커밋한다. 실험 결과물은 `experiments/주차/내이름/`.
 3. `develop`으로 PR을 올린다. 제목은 `종류: 설명` (예: `docs: 7주차 Snowforce3 기록 파일 추가`). 종류는 feat, fix, docs, refactor, test, chore, style, perf, build, ci 중 하나.
 4. PR 양식이 자동으로 뜬다. 칸을 채우고, **`Closes #이슈번호`**에 내 작업 지시서 번호를 적는다. 머지되면 그 이슈가 자동으로 닫히고 보드에서 "완료"로 옮겨진다.
