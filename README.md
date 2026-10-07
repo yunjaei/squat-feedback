@@ -18,23 +18,9 @@
 | [로드맵](docs/04-roadmap.md) | 15주차까지의 흐름과 진행 방식 |
 | [결정사항 및 검증 내역](docs/00-gap-analysis.md) | 정한 것(D), 정할 것(Q), 확인한 것(C), 확인할 것(V·L) |
 
-## 폴더
+## 코드 폴더
 
-| 폴더 | 내용 | 담당 |
-|---|---|---|
-| `src/domain/repetition` | 반복 인식 | 노지연 |
-| `src/domain/assessment` | 자세 분석 | 오윤식 |
-| `src/domain/models` | 공통 자료형 | 노지연·오윤식 |
-| `src/application` | 촬영·분석 진행 관리, 저장 인터페이스 | 윤재이 |
-| `src/adapters/video`, `src/adapters/pose` | 영상 입력·녹화, MediaPipe 연결 | 노지연 |
-| `src/adapters/repository` | 기록·결과 저장 | 윤재이 |
-| `src/adapters/device` | 아두이노 통신 (PC 쪽) | 서준영 |
-| `src/presentation` | 화면 | 장필규 |
-| `src/bootstrap` | 프로그램 조립 | 윤재이 |
-| `arduino` | 아두이노 프로그램 | 서준영 |
-| `experiments/주차/이름` | 주차별 실험 결과물 | 각자 |
-
-`src/`와 `arduino/`는 코드를 처음 만들 때 생긴다. 모듈별 책임과 하면 안 되는 것은 [아키텍처](docs/02-architecture.md) 2절에 있다.
+코드 폴더 구조는 [아키텍처](docs/02-architecture.md) 2절을 본다.
 
 ## AI로 작업할 때
 
@@ -42,11 +28,15 @@
 - **Claude Code**: `CLAUDE.md`가 같은 `AGENTS.md`를 불러온다.
 - 작업 지시서 이슈의 내용을 통째로 붙여 넣고 시작한다.
 
-## 결과물 올리기
+## PR 올리기
 
-- 브랜치 `내이름/주제`를 만들어 커밋하고 `develop`으로 PR을 올린다.
-- 실험 결과물은 `experiments/주차/내이름/`에 넣는다.
-- **영상 파일은 올리지 않는다.** 구글 드라이브 공유 폴더에 둔다. 폴더 구조는 [로드맵의 진행 방식](docs/04-roadmap.md#진행-방식)을 따른다.
+1. 최신 `develop`에서 브랜치를 만든다. 이름은 `내이름/주제` (예: `seojy/snowforce3-log`).
+2. 내 작업 지시서의 "출력"에 적힌 곳에만 파일을 넣고 커밋한다. 실험 결과물은 `experiments/주차/내이름/`.
+3. `develop`으로 PR을 올린다. 제목은 `종류: 설명` (예: `docs: 7주차 Snowforce3 기록 파일 추가`). 종류는 feat, fix, docs, refactor, test, chore, style, perf, build, ci 중 하나.
+4. PR 양식이 자동으로 뜬다. 칸을 채우고, **`Closes #이슈번호`**에 내 작업 지시서 번호를 적는다. 머지되면 그 이슈가 자동으로 닫히고 보드에서 "완료"로 옮겨진다.
+5. 자동 검사 3개(브랜치 이름, PR 제목, 대상 브랜치)가 통과하면 리뷰를 받고 머지한다.
+
+**영상 파일은 올리지 않는다.** 구글 드라이브 공유 폴더에 둔다. 폴더 구조는 [로드맵의 진행 방식](docs/04-roadmap.md#진행-방식)을 따른다.
 
 ## 실행 방법
 
