@@ -1,25 +1,38 @@
-<!-- 제목은 `종류: 설명` 형식 (예: docs: 7주차 Snowforce3 기록 파일 추가). 종류: feat, fix, docs, refactor, test, chore, style, perf, build, ci -->
+<!--
+PR 제목은 Conventional Commits 형식: `<type>: <설명>` (type 6종 — feat·fix·refactor·docs·chore·remove).
+브랜치명·base 방향은 CI(pr-title / branch-name / pr-base)가 자동 검증한다.
+제목은 squash 머지 후 대상 브랜치의 커밋 메시지가 되므로 신중히 작성할 것.
+-->
 
-## 관련 작업 지시서
+## 요약
 
-Closes #
+<!-- 무엇을, 왜 변경했는지 1–3줄. -->
 
-<!-- 위 # 뒤에 작업 지시서 이슈 번호를 적는다 (예: Closes #33). 머지되면 그 이슈가 자동으로 닫히고 보드에서 "완료"로 옮겨진다.
-     작업 지시서가 여러 개면 줄을 나눠 `Closes #33`, `Closes #34`처럼 적는다. 일부만 했다면 Closes 대신 `관련: #33`으로 적는다. -->
+## 변경 유형
 
-## 한 일
+- [ ] feat (신규 기능)
+- [ ] fix (버그 수정)
+- [ ] refactor (동작 변경 없는 리팩터)
+- [ ] docs (문서만 변경)
+- [ ] chore (빌드/CI/설정 변경)
+- [ ] remove (파일·기능 제거)
 
--
+## 변경 내용
 
-## 확인 방법
+## <!-- 리뷰어가 훑어볼 수 있게 주요 변경점을 불릿으로. -->
 
-<!-- 리뷰하는 사람이 무엇을 보면 되는지. 예: experiments/07/서준영/ 의 CSV 첫 줄에 시간 열이 있음 -->
+## 검증
 
--
+<!-- 어떻게 확인했는지: 실행한 명령·테스트와 그 결과. -->
 
-## 확인 목록
+## 체크리스트
 
-- [ ] 브랜치 이름이 `내이름/주제` 형식이다
-- [ ] 작업 지시서의 "출력"에 적힌 곳에만 파일을 넣었다 (다른 사람 모듈은 건드리지 않았다)
-- [ ] 영상 파일이 들어 있지 않다
-- [ ] 데이터 형식을 바꿨다면 `docs/05-data-contract.md`를 먼저 고치고 관련 담당자에게 알렸다
+- [ ] 프로젝트 검증 명령(빌드·린트·테스트) 로컬 통과
+- [ ] 관련 문서 갱신 (해당 시)
+- [ ] Breaking change 없음 (있다면 영향·마이그레이션을 아래에 기술)
+
+## 관련 이슈
+
+<!-- 예: Closes #123, Refs #456 -->
+
+<!-- release/*·hotfix/*는 브랜치 prefix이지 제목 type이 아니다 — release PR 제목은 `chore(release):`, hotfix는 `fix:`. base=main + semver 태그는 사람 실행. 상세: docs/branching.md -->
