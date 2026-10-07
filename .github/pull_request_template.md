@@ -19,7 +19,7 @@ PR 제목은 Conventional Commits 형식: `<type>: <설명>` (type 6종 — feat
 
 ## 변경 내용
 
-## <!-- 리뷰어가 훑어볼 수 있게 주요 변경점을 불릿으로. -->
+<!-- 리뷰어가 훑어볼 수 있게 주요 변경점을 불릿으로. -->
 
 ## 검증
 
@@ -27,7 +27,7 @@ PR 제목은 Conventional Commits 형식: `<type>: <설명>` (type 6종 — feat
 
 ## 체크리스트
 
-- [ ] 프로젝트 검증 명령(빌드·린트·테스트) 로컬 통과
+- [ ] 바꾼 코드는 내 PC에서 직접 실행해 확인함 (`samples/` 예시 데이터나 시험 영상으로. 자동 테스트 명령이 생기면 그것도 통과)
 - [ ] 관련 문서 갱신 (해당 시)
 - [ ] Breaking change 없음 (있다면 영향·마이그레이션을 아래에 기술)
 
@@ -35,4 +35,3 @@ PR 제목은 Conventional Commits 형식: `<type>: <설명>` (type 6종 — feat
 
 <!-- 예: Closes #123, Refs #456 -->
 
-<!-- release/*·hotfix/*는 브랜치 prefix이지 제목 type이 아니다 — release PR 제목은 `chore(release):`, hotfix는 `fix:`. base=main + semver 태그는 사람 실행. 상세: docs/branching.md -->
