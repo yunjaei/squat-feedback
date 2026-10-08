@@ -4,7 +4,7 @@
 
 ## 처음 왔다면
 
-1. [개발 환경 세팅](docs/03-dev-setup.md)을 따라 Python 3.12.10, MediaPipe 1.0.1, VS Code를 설치한다.
+1. [개발 환경 세팅](docs/03-dev-setup.md)을 따라 Python 3.12.10, MediaPipe 1.0.1, VS Code를 설치한다. 이어서 [PR 올리는 방법](docs/06-pr-guide.md) 3절로 저장소를 받고 gh를 설치·로그인한다.
 2. [이슈 목록](https://github.com/yunjaei/squat-feedback/issues?q=is%3Aissue+is%3Aopen+label%3A%EC%9E%91%EC%97%85)에서 이번 주 `[N주차] 작업지시서`를 열고 내 이름이 붙은 부분을 찾는다.
 3. "하는 방법"을 따라 하거나, 내 부분을 통째로 AI에게 붙여 넣는다. 끝나면 내 체크박스를 클릭해 체크한다.
 
@@ -32,9 +32,9 @@
 
 처음부터 끝까지의 순서와 AI에게 시킬 문장은 **[PR 올리는 방법](docs/06-pr-guide.md)**에 있다. 요약:
 
-1. 최신 `develop`을 받고 **내 브랜치를 새로** 만든다 (`영어 GitHub 아이디/주제`). 다른 사람 브랜치에서 작업하지 않는다.
-2. 내 파일만 커밋하고 push한다.
-3. `develop`으로 PR을 올리고(관련 이슈는 `Refs #번호`), 디스코드에 알린다.
+1. **작업 전**: `develop`인지 확인하고 `git pull origin develop`으로 최신 내용을 받는다. `develop`에서는 커밋하지 않는다.
+2. **작업 후**: 내 브랜치(`영어 GitHub 아이디/주제`)를 새로 만들어 내 파일만 커밋하고 push한다. 직접 명령어로 하거나 AI에게 부탁한다.
+3. PR 제목·본문을 양식대로 쓰고(관련 이슈는 `Refs #번호`) 본인이 확인한 뒤 `develop`으로 올린다. 디스코드에 알린다.
 4. 윤재이가 리뷰하고 승인(Approve)하면 **PR을 올린 본인이 squash 머지**한다. 머지 후 내 컴퓨터의 작업 브랜치를 지우고 `develop`으로 돌아온다.
 
 **영상 파일은 올리지 않는다.** [구글 드라이브 공유 폴더](https://drive.google.com/drive/folders/17eDTYQAeKu0G8-7UqFwctzV0BpEb1GMa)에 둔다. 초대받은 팀원만 열 수 있다. 폴더 구조는 [로드맵의 진행 방식](docs/04-roadmap.md#진행-방식)을 따른다.

@@ -14,7 +14,7 @@ AI(Codex·Claude)가 이 저장소에서 작업할 때 따르는 규칙이다. `
 | `docs/03-dev-setup.md` | 팀원 개발 환경 설치 절차 |
 | `docs/04-roadmap.md` | 전체 주차 흐름, 진행 방식, 작업 의존성 (한 장) |
 | `docs/05-data-contract.md` | 모듈끼리 주고받는 데이터의 이름·단위·형식 (예시 파일은 `samples/`) |
-| `docs/06-pr-guide.md` | 팀원용 PR 올리는 순서 (브랜치 만들기 → 커밋·푸시 → PR → 머지 후 정리) |
+| `docs/06-pr-guide.md` | 팀원용 PR 올리는 순서 (gh 설치 → 작업 전 최신 develop 받기 → 작업 후 브랜치·커밋·PR → 리뷰·머지 → 정리) |
 | `docs/research/` | 출처에서 확인한 조사 결과 (확인한 내용만, 결정·미결은 gap-analysis) |
 | `src/`, `arduino/` | 코드. 폴더 구조는 `02-architecture.md` 3절(gap-analysis D30) |
 | `experiments/주차/이름/` | 주차별 실험·조사 결과물(코드·메모·캡처·CSV). 영상 파일은 넣지 않는다 |
@@ -37,6 +37,7 @@ AI(Codex·Claude)가 이 저장소에서 작업할 때 따르는 규칙이다. `
 
 - Python **3.12.10**, MediaPipe **1.0.1** (`mediapipe==1.0.1`), VS Code. 근거는 gap-analysis D28.
 - 버전을 바꾸려면 팀 합의 후 D28과 `03-dev-setup.md`를 함께 고친다.
+- PR은 GitHub CLI(`gh`)로 만든다. 설치·로그인은 `docs/06-pr-guide.md` 3절.
 
 ## 코드 작성 규칙
 
@@ -72,7 +73,9 @@ AI(Codex·Claude)가 이 저장소에서 작업할 때 따르는 규칙이다. `
 - 작업 브랜치: `영어 GitHub 아이디/주제` (예: `yunjaei/squat-prd`). 한글은 자동 검사에서 막힌다.
 - 커밋 메시지: `docs: 한국어 설명`처럼 종류 접두어 + 한국어 요약
 - 작업 흐름: 최신 `develop`에서 브랜치 → 커밋·푸시 → `develop`으로 PR → **squash 머지**. 주제 하나에 PR 하나.
-- **작업은 PR을 올리는 사람 본인의 브랜치에서만 한다.** 현재 브랜치가 `develop`이거나 다른 사람 아이디로 시작하면 커밋하지 말고 사용자에게 알린다.
+- **작업 전**: 현재 브랜치가 `develop`인지 확인하고 `git pull origin develop`으로 최신 내용을 받는다. `develop`이 아니면 `develop`으로 이동하되, 커밋하지 않은 변경이 있으면 이동하지 말고 사용자에게 알린다.
+- **`develop`에서는 커밋하지 않는다.** 작업이 끝나면 `PR 올리는 사람 아이디/주제` 브랜치를 새로 만들어 커밋한다. 다른 사람 아이디로 시작하는 브랜치에서는 커밋하지 않는다.
+- **PR은 초안을 사용자에게 먼저 보여 준다.** 제목·본문은 `.github/pull_request_template.md` 양식을 따르고, 사용자가 확인한 뒤 `gh pr create --base develop`으로 올린다.
 - **머지는 윤재이가 승인(Approve)한 뒤 PR을 올린 사람이 한다.** 승인 1개가 있어야 머지할 수 있도록 설정되어 있다(윤재이의 PR은 다른 팀원이 승인). AI는 사용자가 승인을 확인하고 시키기 전에는 머지하지 않는다. `develop`에 직접 push하지 않는다.
 - **머지한 브랜치는 다시 쓰지 않는다.** squash 머지는 커밋을 하나로 합쳐 새로 만들기 때문에, 같은 브랜치에서 이어서 작업하면 같은 내용이 중복으로 잡힌다. 다음 작업은 최신 `develop`에서 새 브랜치를 만든다. 브랜치 위에 브랜치를 쌓지 않는다.
 - PR 자동 검사(`.github/workflows`, 통과하고 승인 1개가 있어야 머지 가능):
