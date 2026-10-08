@@ -1,7 +1,7 @@
 <!--
-PR 제목은 Conventional Commits 형식: `<type>: <설명>` (type 6종 — feat·fix·refactor·docs·chore·remove).
-브랜치명·base 방향은 CI(pr-title / branch-name / pr-base)가 자동 검증한다.
-제목은 squash 머지 후 대상 브랜치의 커밋 메시지가 되므로 신중히 작성할 것.
+PR 제목은 `<종류>: <설명>` 형식 (종류: feat, fix, docs, refactor, test, chore, style, perf, build, ci, remove).
+자동 검사 3개: validate-pr-title(제목 형식), check-branch-name(브랜치가 `내아이디/주제`이고 앞부분이 PR 올린 사람 아이디), pr-base-check(main으로는 develop만).
+제목은 squash 머지 후 develop의 커밋 메시지가 되므로 무엇을 했는지 알 수 있게 쓴다.
 -->
 
 ## 요약
@@ -29,9 +29,10 @@ PR 제목은 Conventional Commits 형식: `<type>: <설명>` (type 6종 — feat
 
 - [ ] 바꾼 코드는 내 PC에서 직접 실행해 확인함 (`samples/` 예시 데이터나 시험 영상으로. 자동 테스트 명령이 생기면 그것도 통과)
 - [ ] 관련 문서 갱신 (해당 시)
-- [ ] Breaking change 없음 (있다면 영향·마이그레이션을 아래에 기술)
+- [ ] 다른 사람 모듈이나 공통 문서(`docs/05-data-contract.md`)를 바꿨다면 아래에 무엇을 왜 바꿨는지 적고 담당자에게 알림
 
 ## 관련 이슈
 
-<!-- 예: Closes #123, Refs #456 -->
+<!-- 이번 주 작업지시서 번호를 Refs로 적는다. 예: Refs #85
+     Closes를 쓰면 머지할 때 작업지시서가 통째로 닫히니 쓰지 않는다. -->
 

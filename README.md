@@ -4,9 +4,9 @@
 
 ## 처음 왔다면
 
-1. [개발 환경 세팅](docs/03-dev-setup.md)을 따라 Python 3.12.10, MediaPipe 1.0.1, VS Code를 설치한다.
-2. [Projects 보드](https://github.com/users/yunjaei/projects/1)의 "이번 주 보드"에서 내 이름이 붙은 카드를 연다. 카드 하나가 작업 지시서 하나다.
-3. 작업 지시서의 "하는 방법"을 따라 하거나, 내용을 통째로 AI에게 붙여 넣는다.
+1. [개발 환경 세팅](docs/03-dev-setup.md)을 따라 Python 3.12.10, MediaPipe 1.0.1, VS Code를 설치한다. 이어서 [PR 올리는 방법](docs/06-pr-guide.md) 3절로 저장소를 받고 gh를 설치·로그인한다.
+2. [이슈 목록](https://github.com/yunjaei/squat-feedback/issues?q=is%3Aissue+is%3Aopen+label%3A%EC%9E%91%EC%97%85)에서 이번 주 `[N주차] 작업지시서`를 열고 내 이름이 붙은 부분을 찾는다.
+3. "하는 방법"을 따라 하거나, 내 부분을 통째로 AI에게 붙여 넣는다. 끝나면 내 체크박스를 클릭해 체크한다.
 
 ## 문서
 
@@ -14,9 +14,12 @@
 |---|---|
 | [기획서](docs/01-prd.md) | 무엇을 왜 만드는지 |
 | [아키텍처](docs/02-architecture.md) | 모듈을 어떻게 나누는지, 누가 무엇을 맡는지 |
-| [데이터 약속서](docs/05-data-contract.md) | 모듈끼리 주고받는 데이터 형식 (예시: [`samples/`](samples/)) |
+| [개발 환경 세팅](docs/03-dev-setup.md) | Python·MediaPipe·VS Code·Git 설치 |
 | [로드맵](docs/04-roadmap.md) | 15주차까지의 흐름과 진행 방식 |
+| [데이터 약속서](docs/05-data-contract.md) | 모듈끼리 주고받는 데이터 형식 (예시: [`samples/`](samples/)) |
+| [PR 올리는 방법](docs/06-pr-guide.md) | gh 설치, 작업 전·후 순서, 리뷰와 머지 |
 | [결정사항 및 검증 내역](docs/00-gap-analysis.md) | 정한 것(D), 정할 것(Q), 확인한 것(C), 확인할 것(V·L) |
+| [조사 결과](docs/research/) | 출처에서 확인한 조사 내용 (압력 센서 등) |
 
 ## 코드 폴더
 
@@ -26,15 +29,16 @@
 
 - **Codex**: 저장소 맨 위 폴더에서 실행한다. 맨 위의 `AGENTS.md`(공통 규칙)를 자동으로 읽는다.
 - **Claude Code**: `CLAUDE.md`가 같은 `AGENTS.md`를 불러온다.
-- 작업 지시서 이슈의 내용을 통째로 붙여 넣고 시작한다.
+- 이번 주 작업지시서 이슈에서 내 부분, "공통 주의", 내가 맡은 "이번 주 다룰 미결 사항"(연결된 미결 사항 이슈 내용 포함)을 통째로 붙여 넣고 시작한다.
 
 ## PR 올리기
 
-1. 최신 `develop`에서 **새** 브랜치를 만든다. 이름은 `영어 GitHub 아이디/주제` (예: `yunjaei/squat-prd`). 한글을 쓰면 자동 검사에서 막힌다.
-2. 내 작업 지시서의 "출력"에 적힌 곳에만 파일을 넣고 커밋한다. 실험 결과물은 `experiments/주차/내이름/`.
-3. `develop`으로 PR을 올린다. 제목은 `종류: 설명` (예: `docs: 7주차 Snowforce3 기록 파일 추가`). 종류는 feat, fix, docs, refactor, test, chore, style, perf, build, ci, remove 중 하나.
-4. PR 양식이 자동으로 뜬다. 칸을 채우고, **`Closes #이슈번호`**에 내 작업 지시서 번호를 적는다. 머지되면 그 이슈가 자동으로 닫히고 보드에서 "완료"로 옮겨진다.
-5. 자동 검사 3개(브랜치 이름, PR 제목, 대상 브랜치)가 통과하면 리뷰를 받고 **squash 머지**한다. 머지한 브랜치는 자동으로 지워진다. 다음 작업은 1번부터 새 브랜치로 한다.
+처음부터 끝까지의 순서와 AI에게 시킬 문장은 **[PR 올리는 방법](docs/06-pr-guide.md)**에 있다. 요약:
+
+1. **작업 전**: `develop`인지 확인하고 `git pull origin develop`으로 최신 내용을 받는다. `develop`에서는 커밋하지 않는다.
+2. **작업 후**: 내 브랜치(`영어 GitHub 아이디/주제`)를 새로 만들어 내 파일만 커밋하고 push한다. 직접 명령어로 하거나 AI에게 부탁한다.
+3. AI에게 양식대로 PR을 올려 달라고 한다(관련 이슈는 `Refs #번호`). 올라간 PR을 GitHub에서 확인하고 제목·본문을 필요하면 고친다. 디스코드에 알린다.
+4. 윤재이가 리뷰하고 "머지해도 된다"고 하면 **PR을 올린 본인이 squash 머지**한다. 머지 후 `develop`으로 이동 → `git pull origin develop` → 작업 브랜치 삭제 → `git fetch --prune` 순서로 정리한다.
 
 **영상 파일은 올리지 않는다.** [구글 드라이브 공유 폴더](https://drive.google.com/drive/folders/17eDTYQAeKu0G8-7UqFwctzV0BpEb1GMa)에 둔다. 초대받은 팀원만 열 수 있다. 폴더 구조는 [로드맵의 진행 방식](docs/04-roadmap.md#진행-방식)을 따른다.
 
