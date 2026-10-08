@@ -14,9 +14,12 @@
 |---|---|
 | [기획서](docs/01-prd.md) | 무엇을 왜 만드는지 |
 | [아키텍처](docs/02-architecture.md) | 모듈을 어떻게 나누는지, 누가 무엇을 맡는지 |
-| [데이터 약속서](docs/05-data-contract.md) | 모듈끼리 주고받는 데이터 형식 (예시: [`samples/`](samples/)) |
+| [개발 환경 세팅](docs/03-dev-setup.md) | Python·MediaPipe·VS Code·Git 설치 |
 | [로드맵](docs/04-roadmap.md) | 15주차까지의 흐름과 진행 방식 |
+| [데이터 약속서](docs/05-data-contract.md) | 모듈끼리 주고받는 데이터 형식 (예시: [`samples/`](samples/)) |
+| [PR 올리는 방법](docs/06-pr-guide.md) | gh 설치, 작업 전·후 순서, 리뷰와 머지 |
 | [결정사항 및 검증 내역](docs/00-gap-analysis.md) | 정한 것(D), 정할 것(Q), 확인한 것(C), 확인할 것(V·L) |
+| [조사 결과](docs/research/) | 출처에서 확인한 조사 내용 (압력 센서 등) |
 
 ## 코드 폴더
 
@@ -35,7 +38,7 @@
 1. **작업 전**: `develop`인지 확인하고 `git pull origin develop`으로 최신 내용을 받는다. `develop`에서는 커밋하지 않는다.
 2. **작업 후**: 내 브랜치(`영어 GitHub 아이디/주제`)를 새로 만들어 내 파일만 커밋하고 push한다. 직접 명령어로 하거나 AI에게 부탁한다.
 3. AI에게 양식대로 PR을 올려 달라고 한다(관련 이슈는 `Refs #번호`). 올라간 PR을 GitHub에서 확인하고 제목·본문을 필요하면 고친다. 디스코드에 알린다.
-4. 윤재이가 리뷰하고 승인(Approve)하면 **PR을 올린 본인이 squash 머지**한다. 머지 후 내 컴퓨터의 작업 브랜치를 지우고 `develop`으로 돌아온다.
+4. 윤재이가 리뷰하고 "머지해도 된다"고 하면 **PR을 올린 본인이 squash 머지**한다. 머지 후 내 컴퓨터의 작업 브랜치를 지우고 `develop`으로 돌아온다.
 
 **영상 파일은 올리지 않는다.** [구글 드라이브 공유 폴더](https://drive.google.com/drive/folders/17eDTYQAeKu0G8-7UqFwctzV0BpEb1GMa)에 둔다. 초대받은 팀원만 열 수 있다. 폴더 구조는 [로드맵의 진행 방식](docs/04-roadmap.md#진행-방식)을 따른다.
 
