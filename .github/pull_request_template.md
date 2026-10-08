@@ -1,5 +1,5 @@
 <!--
-PR 제목은 Conventional Commits 형식: `<type>: <설명>` (type 6종 — feat·fix·refactor·docs·chore·remove).
+PR 제목은 `<종류>: <설명>` 형식 (종류: feat, fix, docs, refactor, test, chore, style, perf, build, ci, remove).
 브랜치명·base 방향은 CI(pr-title / branch-name / pr-base)가 자동 검증한다.
 제목은 squash 머지 후 대상 브랜치의 커밋 메시지가 되므로 신중히 작성할 것.
 -->
@@ -33,5 +33,6 @@ PR 제목은 Conventional Commits 형식: `<type>: <설명>` (type 6종 — feat
 
 ## 관련 이슈
 
-<!-- 예: Closes #123, Refs #456 -->
+<!-- 이번 주 작업지시서 번호를 Refs로 적는다. 예: Refs #85
+     Closes를 쓰면 머지할 때 작업지시서가 통째로 닫히니 쓰지 않는다. -->
 
