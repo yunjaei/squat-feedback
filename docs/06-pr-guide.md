@@ -136,7 +136,9 @@ gh auth status
 
 작업을 **시작하기 전에 매번** 합니다. 다른 팀원이 합친 내용을 먼저 받아야 내 작업이 최신 파일 위에서 시작됩니다. **이걸 빼먹으면 나중에 충돌이 납니다.**
 
-Git Bash에서 `squat-feedback` 폴더로 이동한 뒤 입력합니다. (`cd ~/Documents/squat-feedback`)
+Git Bash에서 저장소 폴더로 이동한 뒤 입력합니다. 3-2대로 받았다면 `cd ~/Documents/squat-feedback`, 예전에 받아 둔 `project-name-tbd` 폴더를 그대로 쓴다면 그 폴더의 실제 위치로 이동합니다(예: `cd ~/Documents/project-name-tbd`).
+
+> 이미 올린 PR을 리뷰 받아 **고치는 중**이라면 4단계를 하지 않습니다. develop으로 가지 말고 [6단계](#6-리뷰받고-머지하기)대로 그 PR의 브랜치에서 고칩니다.
 
 **4-1. 지금 브랜치 확인**
 
@@ -154,7 +156,7 @@ git status
   ```bash
   git switch develop
   ```
-- 빨간 글씨 파일(커밋하지 않은 변경)이 보이면 **이동하지 말고 멈춥니다.** 무엇인지 모르겠으면 화면을 캡처해 디스코드에 올립니다.
+- `nothing to commit, working tree clean`이 **안 보이면**(빨간 글씨든 초록 글씨든 파일 이름이 보이면) 아직 커밋하지 않은 변경이 있는 것입니다. **이동하지 말고 멈춥니다.** 무엇인지 모르겠으면 화면을 캡처해 디스코드에 올립니다.
 
 **4-2. 최신 내용 받기**
 
@@ -252,6 +254,8 @@ git push
 2. 오른쪽 위 **Review changes**(또는 **Submit review**)를 누릅니다.
 3. 머지해도 되면 **Approve**, 고칠 것이 있으면 **Request changes**를 고르고, 한 줄 의견을 적은 뒤 **Submit review**를 누릅니다.
 4. 디스코드의 PR 알림 글에 "머지해도 돼요" 또는 "수정 요청 남겼어요"라고 답합니다.
+
+**윤재이 본인의 PR**: GitHub에서는 본인 PR에 Approve를 누를 수 없습니다. **Files changed**에서 직접 확인한 뒤, PR에 "확인했습니다. 머지합니다." 같은 댓글을 남기고 머지합니다.
 
 ## 7. 머지 후 정리하기
 
