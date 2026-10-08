@@ -18,7 +18,7 @@ AI(Codex·Claude)가 이 저장소에서 작업할 때 따르는 규칙이다. `
 | `src/`, `arduino/` | 코드. 폴더 구조는 `02-architecture.md` 3절(gap-analysis D30) |
 | `experiments/주차/이름/` | 주차별 실험·조사 결과물(코드·메모·캡처·CSV). 영상 파일은 넣지 않는다 |
 
-주차별 할 일은 **작업 지시서 이슈**(라벨 `작업`, 양식 `.github/ISSUE_TEMPLATE/task.yml`)로 만들고, 담당·진행 상태는 GitHub Projects [스쿼트 프로젝트 주차별 계획](https://github.com/users/yunjaei/projects/1)에서 관리한다.
+주차별 할 일은 **주차마다 작업지시서 이슈 1개**(제목 `[N주차] 작업지시서`, 라벨 `작업`, 양식 `.github/ISSUE_TEMPLATE/task.yml`)에 사람별 체크박스로 적는다. 한 주가 끝나면 결과를 보고 다음 주 이슈를 만든다. 미리 여러 주의 이슈를 만들지 않는다.
 
 미결 사항(Q)의 제안·토론·마감은 GitHub 이슈(라벨 `미결사항`, 마일스톤 = 결정 주차)에서 관리한다. 결정되면 gap-analysis의 D로 옮기고 이슈를 닫는다.
 
