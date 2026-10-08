@@ -5,7 +5,7 @@
 ## 처음 왔다면
 
 1. [개발 환경 세팅](docs/03-dev-setup.md)을 따라 Python 3.12.10, MediaPipe 1.0.1, VS Code를 설치한다.
-2. [이슈 목록](https://github.com/yunjaei/project-name-tbd/issues?q=is%3Aissue+is%3Aopen+label%3A%EC%9E%91%EC%97%85)에서 이번 주 `[N주차] 작업지시서`를 열고 내 이름이 붙은 부분을 찾는다.
+2. [이슈 목록](https://github.com/yunjaei/squat-feedback/issues?q=is%3Aissue+is%3Aopen+label%3A%EC%9E%91%EC%97%85)에서 이번 주 `[N주차] 작업지시서`를 열고 내 이름이 붙은 부분을 찾는다.
 3. "하는 방법"을 따라 하거나, 내 부분을 통째로 AI에게 붙여 넣는다. 끝나면 내 체크박스를 클릭해 체크한다.
 
 ## 문서
