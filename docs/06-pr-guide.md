@@ -206,7 +206,7 @@ git push -u origin jiyeonlove04-wq/week06-pose
 
 ### 5-2. AI에게 PR 올려 달라고 하기
 
-> `.github/pull_request_template.md` 양식대로 PR 제목(`종류: 설명`)과 본문을 써서 `gh pr create --base develop`으로 PR을 올려 줘. 관련 이슈는 `Refs #<이번주작업지시서번호>`로 써. 올린 뒤 PR 링크를 알려 줘. 머지는 하지 마.
+> `.github/pull_request_template.md` 양식대로 PR 제목(`종류: 설명`)과 본문을 써서 `gh pr create --base develop`으로 PR을 올려 줘. 관련 이슈는 이번 주 작업지시서(라벨 `작업`, 열려 있는 이슈)를 찾아서 `Refs #번호`로 써. 올린 뒤 PR 링크를 알려 줘. 머지는 하지 마.
 
 > 관련 이슈에 `Closes`는 쓰지 않습니다. 쓰면 머지될 때 그 주 작업지시서 이슈 전체가 닫힙니다.
 
