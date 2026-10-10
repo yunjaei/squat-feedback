@@ -50,7 +50,6 @@ st = processor.state_tracker
 rows = []
 snapshots = []  # (파일 이름, 장면). 처리가 끝난 뒤 한꺼번에 저장한다.
 prev_counts = (0, 0)
-last_frame = None
 idx = 0
 t_start = time.perf_counter()
 
@@ -78,7 +77,6 @@ while True:
         snapshots.append((f'{name}_f{idx:04d}_C{counts[0]}_I{counts[1]}.png', out_frame.copy()))
         prev_counts = counts
 
-    last_frame = out_frame
     idx += 1
 
 wall = time.perf_counter() - t_start
@@ -88,7 +86,6 @@ if not rows:
     print(f'영상에서 프레임을 하나도 읽지 못했습니다: {video_path}')
     sys.exit(1)
 
-snapshots.append((f'{name}_f{idx - 1:04d}_last.png', last_frame))
 for file_name, img in snapshots:
     cv2.imwrite(os.path.join(out_dir, file_name), img[..., ::-1])
 
