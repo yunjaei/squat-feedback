@@ -58,7 +58,7 @@
 
 - `import-rules`: PR마다 1단계 테스트를 실행한다.
 - `import-rules-approval`: `tests/` 아래 파일이나 import 검사 워크플로 2개를 바꾼 PR은 윤재이가 마지막 커밋을 Approve해야 통과한다. 승인 뒤 새로 push하면 다시 승인을 받아야 한다. 윤재이가 올린 PR은 GitHub에서 본인 승인이 불가능하므로 경고만 남긴다. PR에서 이 검사 자체를 고쳐 끄지 못하도록 합칠 대상 브랜치(`develop` 또는 `main`)에 있는 워크플로를 실행하며(`pull_request_target`), 그래서 승인만으로는 다시 돌지 않는다. 승인 뒤 실패한 검사를 Re-run한다. **Update branch**도 새 커밋을 만들므로 다시 승인을 받아야 한다(`develop`은 최신 `develop`을 반영해야 머지되는 설정).
-- 두 검사는 `develop`의 필수 검사로 등록되어 있어 실패하면 머지가 막힌다(2026-10-12). `main`에는 `import-rules`만 등록했다. `import-rules-approval`은 `main`에 있는 워크플로를 실행하므로, `develop`을 `main`에 처음 반영한 뒤 등록한다.
+- 두 검사는 `develop`의 필수 검사로 등록되어 있어 실패하면 머지가 막힌다(2026-10-12). `main`에는 import 검사 중 `import-rules`만 추가해 기존 3개와 함께 4개가 필수다. `import-rules-approval`은 `main`에 있는 워크플로를 실행하므로, `develop`을 `main`에 처음 반영한 뒤 등록한다.
 - 확인하지 못한 것: 다른 팀원 PR에서 승인 없이 실패하는지, 승인 뒤 Re-run하면 통과하는지.
 
 ## 5. 3단계 — 응용 계층 내부 검사 (대기)
