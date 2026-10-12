@@ -178,7 +178,7 @@ def find_violations(src_root):
         module = _module_name(path, src_root)
         unit = _unit_of(module)
         try:
-            tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+            tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))  # utf-8-sig: Windows에서 붙는 BOM 무시
         except (SyntaxError, UnicodeDecodeError) as error:
             problems.append(f"{rel}: 파일을 읽을 수 없음 ({error})")
             continue
@@ -268,6 +268,11 @@ class CheckerSelfTest(unittest.TestCase):
             "presentation/main.py": "from src.application import analyze\n",
             "bootstrap/main.py": "import src.adapters.pose.landmarker\nimport src.presentation.main\n",
         })
+        self.assertEqual(find_violations(root), [])
+
+    def test_file_with_bom_passes(self):
+        # Windows 편집기가 파일 맨 앞에 BOM을 붙여 저장해도 위반으로 보지 않는다
+        root = self._make({"domain/models/frame.py": "﻿import math\n"})
         self.assertEqual(find_violations(root), [])
 
     def test_catches_wrong_project_direction(self):  # R1

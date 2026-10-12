@@ -1,6 +1,6 @@
 <!--
 PR 제목은 `<종류>: <설명>` 형식 (종류: feat, fix, docs, refactor, test, chore, style, perf, build, ci, remove).
-자동 검사 5개: validate-pr-title(제목 형식), check-branch-name(브랜치가 `내아이디/주제`이고 앞부분이 PR 올린 사람 아이디), pr-base-check(main으로는 develop만), import-rules(import 방향), import-rules-approval(허용 표를 바꾸면 윤재이 승인).
+자동 검사 5개: validate-pr-title(제목 형식), check-branch-name(브랜치가 `내아이디/주제`이고 앞부분이 PR 올린 사람 아이디), pr-base-check(main으로는 develop만), import-rules(import 방향), import-rules-approval(tests/나 import 검사 워크플로를 바꾸면 윤재이 승인).
 제목은 squash 머지 후 develop의 커밋 메시지가 되므로 무엇을 했는지 알 수 있게 쓴다.
 -->
 

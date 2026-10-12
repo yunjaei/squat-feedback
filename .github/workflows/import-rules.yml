@@ -5,7 +5,7 @@ name: import-rules
 on:
   pull_request:
     branches: [develop, main]
-    types: [opened, edited, synchronize, reopened]
+    types: [opened, synchronize, reopened]
 
 jobs:
   import-rules:
