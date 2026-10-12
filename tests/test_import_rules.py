@@ -234,6 +234,8 @@ class ImportRulesTest(unittest.TestCase):
         # 표끼리 어긋나면(한 표에만 단위를 추가하는 등) 바로 알 수 있게 한다
         self.assertEqual(set(ALLOWED), set(UNITS))
         self.assertEqual(set(EXTERNAL_ALLOWED), set(UNITS))
+        # STDLIB_ALLOWED에 없는 단위는 표준 라이브러리 전체가 허용되므로, 키 오타가 나면 기본 거부가 깨진다
+        self.assertEqual(set(STDLIB_ALLOWED), _DOMAIN | {"application"})
         for unit, targets in ALLOWED.items():
             self.assertLessEqual(targets, set(UNITS), f"{unit} 의 허용 대상에 없는 단위가 있음")
 

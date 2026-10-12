@@ -3,14 +3,17 @@
 # 이 파일들을 고치면 어떤 import든 통과시킬 수 있으므로, 변경을 사람이 반드시 확인하게 만든다.
 # 승인은 PR의 마지막 커밋에 대한 것이어야 한다. 승인 뒤 새로 push하면 다시 승인을 받아야 한다.
 # 윤재이가 올린 PR은 GitHub에서 본인 승인이 불가능하므로 경고만 남기고 통과시킨다(D32: 윤재이의 PR은 본인이 리뷰).
+#
+# pull_request_target을 쓰는 이유: pull_request는 PR 브랜치에 있는 이 파일을 실행하므로, PR에서 이 파일을 고치면
+# 검사를 끌 수 있다. pull_request_target은 develop(합칠 대상 브랜치)에 있는 이 파일을 실행한다.
+# 이 작업은 PR 코드를 내려받거나 실행하지 않고 GitHub API로 파일 목록과 리뷰만 읽으므로 안전하다.
+# 같은 이유로 리뷰 이벤트(pull_request_review)로는 실행하지 않는다. 승인 뒤에는 실패한 이 검사를 Re-run한다.
 name: import-rules-approval
 
 on:
-  pull_request:
+  pull_request_target:
     branches: [develop, main]
     types: [opened, synchronize, reopened]
-  pull_request_review:
-    types: [submitted, dismissed]
 
 permissions:
   pull-requests: read
@@ -29,7 +32,8 @@ jobs:
           APPROVER: yunjaei
           WATCHED: '^(tests/|\.github/workflows/import-rules(-approval)?\.yml$)'
         run: |
-          WATCHED_CHANGED=$(gh api "repos/$REPO/pulls/$PR_NUMBER/files" --paginate --jq '.[].filename' | grep -E "$WATCHED" || true)
+          # 파일을 옮긴(이름을 바꾼) 경우 원래 경로(previous_filename)도 함께 본다.
+          WATCHED_CHANGED=$(gh api "repos/$REPO/pulls/$PR_NUMBER/files" --paginate --jq '.[] | .filename, (.previous_filename // empty)' | grep -E "$WATCHED" || true)
           if [ -z "$WATCHED_CHANGED" ]; then
             echo "import 검사 관련 파일을 바꾸지 않았습니다. 통과"
             exit 0
@@ -56,5 +60,5 @@ jobs:
           else
             echo "::error::이 PR은 import 검사 관련 파일(tests/ 또는 import 검사 워크플로)을 바꿨습니다. 윤재이가 PR에서 Approve해야 통과합니다. 같은 PR에서 docs/02-architecture.md의 의존 규칙도 함께 고쳤는지 확인하세요."
           fi
-          echo "승인을 받은 뒤 실패한 이 검사가 남아 있으면 Actions에서 다시 실행(Re-run)하세요."
+          echo "윤재이의 승인을 받은 뒤 PR의 Checks 탭에서 이 검사를 다시 실행(Re-run)하세요. 승인만으로는 자동으로 다시 돌지 않습니다."
           exit 1

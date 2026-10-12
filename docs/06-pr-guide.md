@@ -304,7 +304,7 @@ git branch
 | `validate-pr-title` | PR 제목이 `종류: 설명` 형식이 아님 | PR 화면에서 제목 옆 **Edit**을 눌러 고치면 다시 검사합니다. |
 | `pr-base-check` | `main`으로 PR을 보냄 | PR 화면에서 제목 옆 **Edit** → base를 `develop`으로 바꿉니다. |
 | `import-rules` | 코드가 허용되지 않은 방향으로 다른 폴더를 import함 | 검사 로그의 파일 이름·줄 번호를 보고 import를 고칩니다. 설계상 맞는 import라고 생각되면 디스코드에 알립니다. |
-| `import-rules-approval` | `tests/` 아래 파일이나 import 검사 워크플로를 바꿨는데, 윤재이의 **Approve**가 없거나 승인 뒤에 새로 push함 | 윤재이에게 리뷰를 요청합니다. 이 검사는 댓글이 아니라 마지막 커밋에 대한 **Approve**를 받아야 통과합니다. 승인 후에도 빨간 X가 남아 있으면 그 검사의 **Re-run**을 누릅니다. |
+| `import-rules-approval` | `tests/` 아래 파일이나 import 검사 워크플로를 바꿨는데, 윤재이의 **Approve**가 없거나 승인 뒤에 새로 push함 | 윤재이에게 리뷰를 요청합니다. 이 검사는 댓글이 아니라 마지막 커밋에 대한 **Approve**를 받아야 통과합니다. 승인을 받으면 PR의 **Checks** 탭에서 이 검사의 **Re-run**을 누릅니다. 승인만으로는 다시 검사하지 않습니다. |
 
 ### C. `git pull`에서 "Your local changes would be overwritten"이 나와요
 
