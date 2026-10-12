@@ -1,0 +1,48 @@
+# 허용 표(tests/test_import_rules.py)를 바꾼 PR은 윤재이가 승인(Approve)해야 통과한다. (Gap analysis D33)
+# 허용 표를 고치면 어떤 import든 통과시킬 수 있으므로, 표 변경을 사람이 반드시 확인하게 만든다.
+# 윤재이가 올린 PR은 GitHub에서 본인 승인이 불가능하므로 경고만 남기고 통과시킨다(D32: 윤재이의 PR은 본인이 리뷰).
+name: import-rules-approval
+
+on:
+  pull_request:
+    branches: [develop, main]
+    types: [opened, edited, synchronize, reopened]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  import-rules-approval:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 허용 표 변경과 승인 확인
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          APPROVER: yunjaei
+          RULE_FILE: tests/test_import_rules.py
+        run: |
+          CHANGED=$(gh api "repos/$REPO/pulls/$PR_NUMBER/files" --paginate --jq '.[].filename')
+          if ! echo "$CHANGED" | grep -qx "$RULE_FILE"; then
+            echo "허용 표를 바꾸지 않았습니다. 통과"
+            exit 0
+          fi
+          echo "허용 표($RULE_FILE)가 바뀌었습니다."
+          AUTHOR=$(echo "$PR_AUTHOR" | tr '[:upper:]' '[:lower:]')
+          if [ "$AUTHOR" = "$APPROVER" ]; then
+            echo "::warning::윤재이가 올린 PR이라 본인 승인으로 처리합니다. 바뀐 허용 방향이 docs/02-architecture.md와 맞는지, 영향을 받는 모듈 담당자에게도 확인을 권합니다."
+            exit 0
+          fi
+          # 윤재이의 가장 마지막 리뷰 상태를 본다(승인 후 변경 요청을 했다면 변경 요청이 기준).
+          STATE=$(gh api "repos/$REPO/pulls/$PR_NUMBER/reviews" --paginate \
+            --jq "[.[] | select((.user.login | ascii_downcase) == \"$APPROVER\") | select(.state != \"COMMENTED\")] | last | .state // \"\"")
+          if [ "$STATE" = "APPROVED" ]; then
+            echo "윤재이 승인 확인. 통과"
+            exit 0
+          fi
+          echo "::error::이 PR은 import 허용 표($RULE_FILE)를 바꿨습니다. 윤재이가 PR에서 Approve해야 통과합니다. 승인을 받은 뒤 이 검사를 다시 실행하세요. 같은 PR에서 docs/02-architecture.md의 의존 규칙도 함께 고쳤는지 확인하세요."
+          exit 1

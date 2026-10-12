@@ -1,0 +1,330 @@
+"""import 방향 검사 (1단계: D30 폴더 단위 허용 규칙).
+
+실행 방법 (저장소 맨 위 폴더에서):
+    python -m unittest discover -s tests -v
+
+코드의 import는 `from src.domain.models import …`처럼 `src.`로 시작한다(Gap analysis D30).
+
+원칙: 아래 표에 "허용"으로 적힌 import만 통과한다. 표에 없는 것은 모두 실패한다(기본 거부).
+- 등록되지 않은 폴더의 파일, 등록되지 않은 프로젝트 모듈을 import하는 경우도 실패한다.
+  새 계층이 생기거나 이름·위치가 바뀌면 이 테스트가 먼저 실패해서 표를 다시 보게 만든다.
+
+테스트가 실패했을 때:
+- 설계상 맞는 import라면: docs/02-architecture.md의 의존 규칙과 이 파일의 표를 같은 PR에서 함께 고치고,
+  윤재이의 승인을 받는다(Gap analysis D33).
+- 설계상 틀린 import라면: 표가 아니라 코드의 import를 고친다.
+"""
+
+import ast
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+
+# ---------------------------------------------------------------------------
+# 1. 검사 단위 (D30 폴더). 이 목록에 없는 src 아래 폴더·파일은 "등록되지 않음"으로 실패한다.
+# ---------------------------------------------------------------------------
+UNITS = [
+    "domain.models",
+    "domain.repetition",
+    "domain.assessment",
+    "application",
+    "adapters.video",
+    "adapters.pose",
+    "adapters.repository",
+    "adapters.device",
+    "presentation",
+    "bootstrap",
+]
+
+# ---------------------------------------------------------------------------
+# 2. 프로젝트 모듈 사이의 허용 방향 (왼쪽이 오른쪽을 import해도 된다). 같은 단위 안은 항상 허용.
+# ---------------------------------------------------------------------------
+_DOMAIN = {"domain.models", "domain.repetition", "domain.assessment"}
+_ADAPTER_ALLOWED = {"application", "domain.models"}
+
+ALLOWED = {
+    "domain.models": set(),
+    "domain.repetition": {"domain.models"},
+    # 평가는 반복 인식을 직접 부르지 않고 UseCase가 건넨 반복 정보(models)만 받는다(D33).
+    "domain.assessment": {"domain.models"},
+    "application": set(_DOMAIN),
+    "adapters.video": set(_ADAPTER_ALLOWED),
+    "adapters.pose": set(_ADAPTER_ALLOWED),
+    "adapters.repository": set(_ADAPTER_ALLOWED),
+    "adapters.device": set(_ADAPTER_ALLOWED),
+    "presentation": {"application"},
+    "bootstrap": set(UNITS),
+}
+
+# ---------------------------------------------------------------------------
+# 3. 표준 라이브러리 허용 범위.
+#    핵심 분석·응용은 화면·파일 저장·DB·통신에 쓰이는 표준 라이브러리도 막기 위해 목록으로 허용한다.
+#    바깥 계층(adapters·presentation·bootstrap)은 표준 라이브러리 전체를 허용한다.
+# ---------------------------------------------------------------------------
+_STDLIB_PURE = {
+    "__future__", "abc", "bisect", "collections", "copy", "dataclasses", "decimal", "enum",
+    "fractions", "functools", "heapq", "itertools", "math", "numbers", "operator", "re",
+    "statistics", "types", "typing", "warnings",
+}
+_STDLIB_APPLICATION = _STDLIB_PURE | {
+    "concurrent", "datetime", "logging", "pathlib", "queue", "threading", "time", "uuid",
+}
+ALL_STDLIB = set(sys.stdlib_module_names)
+
+STDLIB_ALLOWED = {
+    "domain.models": _STDLIB_PURE,
+    "domain.repetition": _STDLIB_PURE,
+    "domain.assessment": _STDLIB_PURE,
+    "application": _STDLIB_APPLICATION,
+}  # 여기에 없는 단위는 표준 라이브러리 전체 허용
+
+# ---------------------------------------------------------------------------
+# 4. 외부 패키지 허용 범위 (import 이름 기준). 미정인 것은 비워 둔다.
+# ---------------------------------------------------------------------------
+ANY = "*"
+EXTERNAL_ALLOWED = {
+    "domain.models": {"numpy"},          # D33: 핵심 분석의 수치 계산에 numpy 허용
+    "domain.repetition": {"numpy"},
+    "domain.assessment": {"numpy"},
+    "application": set(),
+    "adapters.video": {"cv2"},
+    "adapters.pose": {"mediapipe", "cv2"},
+    "adapters.repository": set(),        # 저장 방식 미정(Q13)
+    "adapters.device": set(),            # 직렬 통신 라이브러리 미정
+    "presentation": set(),               # UI 도구 미정(Q05)
+    "bootstrap": ANY,
+}
+
+
+# ---------------------------------------------------------------------------
+# 검사 도구
+# ---------------------------------------------------------------------------
+def _module_name(path, src_root):
+    """src 아래 파일 경로 → 'domain.models.pose_frame' 같은 모듈 이름."""
+    parts = list(path.relative_to(src_root).with_suffix("").parts)
+    if parts[-1] == "__init__":
+        parts = parts[:-1]
+    return ".".join(parts)
+
+
+def _unit_of(module):
+    """모듈 이름이 속한 검사 단위. 없으면 None."""
+    for unit in sorted(UNITS, key=len, reverse=True):
+        if module == unit or module.startswith(unit + "."):
+            return unit
+    return None
+
+
+def _project_tops(src_root):
+    """src 바로 아래의 폴더·파일 이름. 새로 생긴 계층도 프로젝트 모듈로 인식하기 위함."""
+    tops = {"domain", "application", "adapters", "presentation", "bootstrap"}
+    for child in src_root.iterdir():
+        if child.is_dir() or child.suffix == ".py":
+            tops.add(child.stem)
+    return tops
+
+
+def _exists_as_module(module, src_root):
+    base = src_root.joinpath(*module.split("."))
+    return base.is_dir() or base.with_suffix(".py").is_file()
+
+
+def _imported_modules(tree, module, is_package, src_root):
+    """파일 안의 모든 import를 (모듈 이름, 줄 번호)로 돌려준다. 함수 안·if 안의 import도 포함."""
+    package = module if is_package else module.rpartition(".")[0]
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                yield alias.name, node.lineno
+        elif isinstance(node, ast.ImportFrom):
+            if node.level:  # 상대 import(from . import x)를 절대 이름으로 바꾼다
+                base_parts = package.split(".") if package else []
+                if node.level - 1 > len(base_parts):
+                    yield "<src 밖을 가리키는 상대 import>", node.lineno
+                    continue
+                base_parts = base_parts[: len(base_parts) - (node.level - 1)]
+                base = ".".join(p for p in base_parts + ([node.module] if node.module else []) if p)
+            else:
+                base = node.module or ""
+            for alias in node.names:
+                # from 패키지 import 모듈 형태면 하위 모듈까지 본다
+                candidate = f"{base}.{alias.name}" if base else alias.name
+                if _exists_as_module(_strip_src(candidate), src_root):
+                    yield candidate, node.lineno
+                else:
+                    yield base, node.lineno
+
+
+def _strip_src(name):
+    return name[len("src."):] if name.startswith("src.") else name
+
+
+def find_violations(src_root):
+    """허용 규칙에 맞지 않는 import를 사람이 읽을 수 있는 문장 목록으로 돌려준다."""
+    src_root = Path(src_root)
+    if not src_root.is_dir():
+        return []
+    tops = _project_tops(src_root)
+    problems = []
+
+    for path in sorted(src_root.rglob("*.py")):
+        rel = path.relative_to(src_root).as_posix()
+        module = _module_name(path, src_root)
+        unit = _unit_of(module)
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        except (SyntaxError, UnicodeDecodeError) as error:
+            problems.append(f"{rel}: 파일을 읽을 수 없음 ({error})")
+            continue
+        imports = list(_imported_modules(tree, module, path.name == "__init__.py", src_root))
+
+        if unit is None:
+            # domain/__init__.py 같은 상위 묶음 파일은 비어 있으면 허용한다
+            is_parent_init = path.name == "__init__.py" and any(
+                u.startswith(module + ".") or module == "" for u in UNITS)
+            if not (is_parent_init and not imports):
+                problems.append(
+                    f"{rel}: 등록되지 않은 위치의 파일. 새 계층·폴더라면 UNITS와 허용 표에 먼저 등록한다")
+            continue
+
+        for target, line in imports:
+            where = f"{rel}:{line}"
+            if target.startswith("<"):
+                problems.append(f"{where}: {target}")
+                continue
+            name = _strip_src(target)
+            top = name.split(".")[0]
+
+            if target.startswith("src.") or top in tops:  # 프로젝트 모듈
+                target_unit = _unit_of(name)
+                if target_unit is None:
+                    problems.append(f"{where}: [{unit}] → '{name}' 는 등록되지 않은 프로젝트 모듈")
+                elif target_unit != unit and target_unit not in ALLOWED[unit]:
+                    problems.append(f"{where}: [{unit}] → [{target_unit}] 는 허용되지 않은 방향")
+            elif top in ALL_STDLIB:  # 표준 라이브러리
+                allowed = STDLIB_ALLOWED.get(unit)
+                if allowed is not None and top not in allowed:
+                    problems.append(f"{where}: [{unit}] 에서 표준 라이브러리 '{top}' 은 허용되지 않음")
+            else:  # 외부 패키지
+                allowed = EXTERNAL_ALLOWED[unit]
+                if allowed != ANY and top not in allowed:
+                    problems.append(f"{where}: [{unit}] 에서 외부 패키지 '{top}' 은 허용되지 않음")
+    return problems
+
+
+# ---------------------------------------------------------------------------
+# 테스트
+# ---------------------------------------------------------------------------
+class ImportRulesTest(unittest.TestCase):
+    """실제 src 폴더를 허용 규칙으로 검사한다."""
+
+    def test_src_follows_allowed_imports(self):
+        if not SRC.is_dir():
+            self.skipTest("src/ 폴더가 아직 없음. 코드가 생기면 자동으로 검사한다")
+        problems = find_violations(SRC)
+        self.assertEqual(problems, [], "\n허용되지 않은 import:\n" + "\n".join(problems))
+
+    def test_rule_tables_cover_every_unit(self):
+        # 표끼리 어긋나면(한 표에만 단위를 추가하는 등) 바로 알 수 있게 한다
+        self.assertEqual(set(ALLOWED), set(UNITS))
+        self.assertEqual(set(EXTERNAL_ALLOWED), set(UNITS))
+        for unit, targets in ALLOWED.items():
+            self.assertLessEqual(targets, set(UNITS), f"{unit} 의 허용 대상에 없는 단위가 있음")
+
+
+class CheckerSelfTest(unittest.TestCase):
+    """검사 도구 자체가 제대로 잡는지, 임시 폴더에 가짜 코드를 만들어 확인한다."""
+
+    def _make(self, files):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name) / "src"
+        for rel, code in files.items():
+            path = root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(code, encoding="utf-8")
+        return root
+
+    def assertCaught(self, files, expected_text):
+        problems = find_violations(self._make(files))
+        self.assertTrue(any(expected_text in p for p in problems),
+                        f"'{expected_text}' 위반을 잡지 못함. 결과: {problems}")
+
+    def test_allowed_imports_pass(self):
+        root = self._make({
+            "domain/__init__.py": "",
+            "domain/models/frame.py": "from dataclasses import dataclass\nimport numpy\n",
+            "domain/repetition/count.py": "from src.domain.models.frame import X\nimport math\n",
+            "application/analyze.py": "from src.domain.assessment import rules\nimport threading\n",
+            "domain/assessment/rules.py": "from ..models import frame\n",
+            "adapters/pose/landmarker.py": "import mediapipe\nfrom src.application import ports\n",
+            "application/ports.py": "",
+            "presentation/main.py": "from src.application import analyze\n",
+            "bootstrap/main.py": "import src.adapters.pose.landmarker\nimport src.presentation.main\n",
+        })
+        self.assertEqual(find_violations(root), [])
+
+    def test_catches_wrong_project_direction(self):  # R1
+        self.assertCaught({
+            "domain/repetition/count.py": "from src.adapters.pose.landmarker import Landmarks\n",
+            "adapters/pose/landmarker.py": "",
+        }, "[domain.repetition] → [adapters.pose]")
+
+    def test_catches_assessment_using_repetition(self):  # D33 1번 결정
+        self.assertCaught({
+            "domain/assessment/rules.py": "from src.domain.repetition import count\n",
+            "domain/repetition/count.py": "",
+        }, "[domain.assessment] → [domain.repetition]")
+
+    def test_catches_adapter_to_adapter(self):  # R6
+        self.assertCaught({
+            "adapters/video/recorder.py": "from ..pose import landmarker\n",
+            "adapters/pose/landmarker.py": "",
+        }, "[adapters.video] → [adapters.pose]")
+
+    def test_catches_application_using_adapter(self):  # R3
+        self.assertCaught({
+            "application/analyze.py": "from src.adapters.repository.file_repo import FileRepository\n",
+            "adapters/repository/file_repo.py": "",
+        }, "[application] → [adapters.repository]")
+
+    def test_catches_presentation_using_domain(self):  # R4
+        self.assertCaught({
+            "presentation/result_view.py": "from src.domain.models.result import Assessment\n",
+            "domain/models/result.py": "",
+        }, "[presentation] → [domain.models]")
+
+    def test_catches_external_package_in_domain(self):  # R2
+        self.assertCaught({
+            "domain/assessment/rules.py": "import mediapipe as mp\n",
+        }, "외부 패키지 'mediapipe'")
+
+    def test_catches_io_stdlib_in_domain(self):
+        self.assertCaught({
+            "domain/models/frame.py": "import sqlite3\n",
+        }, "표준 라이브러리 'sqlite3'")
+
+    def test_catches_import_hidden_in_function(self):
+        self.assertCaught({
+            "presentation/main.py": "def play():\n    from src.adapters.video import reader\n",
+            "adapters/video/reader.py": "",
+        }, "[presentation] → [adapters.video]")  # R5
+
+    def test_catches_unregistered_folder(self):
+        self.assertCaught({
+            "domain/session/state.py": "",
+        }, "등록되지 않은 위치")
+
+    def test_catches_import_of_unregistered_module(self):
+        self.assertCaught({
+            "application/analyze.py": "from src.domain.session import state\n",
+            "domain/session/state.py": "",
+        }, "등록되지 않은 프로젝트 모듈")
+
+
+if __name__ == "__main__":
+    unittest.main()
