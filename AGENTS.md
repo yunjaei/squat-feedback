@@ -7,7 +7,7 @@ AI(Codex·Claude)가 이 저장소에서 지킬 운영 규칙이다. `CLAUDE.md`
 - `docs/00-gap-analysis.md`: 결정(D)·미결(Q)·확인(C)·검증(V/L). **결정이 바뀌면 이 문서를 먼저 고친다.**
 - `docs/02-architecture.md` 3절: 모듈별 담당자와 경계. 코드 작업 전에 읽는다.
 - `docs/05-data-contract.md`: 모듈끼리 주고받는 데이터 형식. 예시는 `samples/`.
-- 그 밖: `01-prd`(목적·범위), `03-dev-setup`(설치), `04-roadmap`(주차 흐름·학사 일정), `06-pr-guide`(PR 순서 자세히), `research/`(조사 결과)
+- 그 밖: `01-prd`(목적·범위), `03-dev-setup`(설치), `04-roadmap`(주차 흐름·학사 일정), `06-pr-guide`(PR 순서 자세히), `07-test-strategy`(테스트 기준·단계별 시작 조건), `research/`(조사 결과)
 - 이번 주 할 일: GitHub 이슈 `[N주차] 작업지시서`(라벨 `작업`). 미결 사항: 이슈(라벨 `미결사항`), 다룰 주는 작업지시서에 링크로 적힌다. 주차는 2026-09-01 수업 주를 1주차로 센다.
 
 ## 코드·문서 규칙

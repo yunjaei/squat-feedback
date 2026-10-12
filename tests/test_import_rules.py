@@ -13,6 +13,8 @@
 - 설계상 맞는 import라면: docs/02-architecture.md의 의존 규칙과 이 파일의 표를 같은 PR에서 함께 고치고,
   윤재이의 승인을 받는다(Gap analysis D33).
 - 설계상 틀린 import라면: 표가 아니라 코드의 import를 고친다.
+
+테스트 기준과 다음 단계(3·4단계)의 시작 조건: docs/07-test-strategy.md
 """
 
 import ast
