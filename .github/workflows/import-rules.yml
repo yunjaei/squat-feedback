@@ -1,0 +1,27 @@
+# 코드의 import 방향이 허용 규칙(tests/test_import_rules.py)을 지키는지 검사한다. (Gap analysis D33)
+# 파이썬 기본 unittest만 쓰므로 따로 설치하는 라이브러리는 없다.
+name: import-rules
+
+on:
+  pull_request:
+    branches: [develop, main]
+    types: [opened, synchronize, reopened]
+
+jobs:
+  import-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 받기
+        uses: actions/checkout@v4
+      - name: Python 3.12.10 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.10"
+      - name: import 방향 검사
+        run: |
+          if python -m unittest discover -s tests -v; then
+            echo "통과"
+          else
+            echo "::error::허용되지 않은 import가 있습니다. 위 로그에서 파일 이름과 줄 번호를 확인하세요. 설계상 틀린 import면 코드를 고치고, 설계상 맞는 import면 docs/02-architecture.md와 tests/test_import_rules.py의 허용 표를 함께 고친 뒤 윤재이의 승인을 받으세요."
+            exit 1
+          fi
