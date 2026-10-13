@@ -55,7 +55,7 @@ ALLOWED = {
     "domain.repetition": {"domain.models"},
     # 평가는 반복 인식을 직접 부르지 않고 UseCase가 건넨 반복 정보(models)만 받는다(D33).
     "domain.assessment": {"domain.models"},
-    # 압력 센서 들림 판정은 카메라 평가와 서로 import하지 않는다(채점의 독립성, D16).
+    # 압력 센서 들림 판정은 카메라 평가와 서로 import하지 않는다(채점의 독립성, 아키텍처 2절).
     "domain.pressure": {"domain.models"},
     "application": set(_DOMAIN),
     "adapters.video": set(_ADAPTER_ALLOWED),
