@@ -103,7 +103,7 @@ LearnOpenCV의 Correct·Incorrect 집계와는 구분한다.
 
 분석에 사용한 영상은 PR #87 촬영자가 공유한 시험 영상의 4K 파일이다. 이 문서의 결과표·캡처·실행영상은 해당 4K 입력으로 실행한 결과다. 이후 공유 폴더에서 교체된 720p(1280×720) 파일을 다시 다운로드했지만, LearnOpenCV 예제를 재실행하지는 않았다.
 
-분석 결과를 확인할 수 있도록 LearnOpenCV 실행영상 3개(`01_normal_opencv_run.mp4`, `02_shallow_opencv_run.mp4`, `03_occluded_opencv_run.mp4`)를 공유 폴더에 업로드했다.
+분석 결과를 확인할 수 있도록 LearnOpenCV 실행영상 3개(`01_normal_opencv_run.mp4`, `02_shallow_opencv_run.mp4`, `03_occluded_opencv_run.mp4`)를 공유 폴더 `결과 영상/06/오윤식/`에 업로드했다.
 
 아래 표의 시간은 각 원본 영상에 대응하는 LearnOpenCV 실행영상(`01_normal_opencv_run.mp4`, `02_shallow_opencv_run.mp4`, `03_occluded_opencv_run.mp4`)의 재생 시간을 기준으로 작성했다. 원본 영상 시간표와는 시간 기준이 다르다.
 
