@@ -33,11 +33,13 @@ UNITS = [
     "domain.models",
     "domain.repetition",
     "domain.assessment",
+    "domain.pressure",
     "application",
     "adapters.video",
     "adapters.pose",
     "adapters.repository",
     "adapters.device",
+    "adapters.pressure",
     "presentation",
     "bootstrap",
 ]
@@ -45,7 +47,7 @@ UNITS = [
 # ---------------------------------------------------------------------------
 # 2. 프로젝트 모듈 사이의 허용 방향 (왼쪽이 오른쪽을 import해도 된다). 같은 단위 안은 항상 허용.
 # ---------------------------------------------------------------------------
-_DOMAIN = {"domain.models", "domain.repetition", "domain.assessment"}
+_DOMAIN = {"domain.models", "domain.repetition", "domain.assessment", "domain.pressure"}
 _ADAPTER_ALLOWED = {"application", "domain.models"}
 
 ALLOWED = {
@@ -53,11 +55,14 @@ ALLOWED = {
     "domain.repetition": {"domain.models"},
     # 평가는 반복 인식을 직접 부르지 않고 UseCase가 건넨 반복 정보(models)만 받는다(D33).
     "domain.assessment": {"domain.models"},
+    # 압력 센서 들림 판정은 카메라 평가와 서로 import하지 않는다(채점의 독립성, D16).
+    "domain.pressure": {"domain.models"},
     "application": set(_DOMAIN),
     "adapters.video": set(_ADAPTER_ALLOWED),
     "adapters.pose": set(_ADAPTER_ALLOWED),
     "adapters.repository": set(_ADAPTER_ALLOWED),
     "adapters.device": set(_ADAPTER_ALLOWED),
+    "adapters.pressure": set(_ADAPTER_ALLOWED),
     "presentation": {"application"},
     "bootstrap": set(UNITS),
 }
@@ -81,6 +86,7 @@ STDLIB_ALLOWED = {
     "domain.models": _STDLIB_PURE,
     "domain.repetition": _STDLIB_PURE,
     "domain.assessment": _STDLIB_PURE,
+    "domain.pressure": _STDLIB_PURE,
     "application": _STDLIB_APPLICATION,
 }  # 여기에 없는 단위는 표준 라이브러리 전체 허용
 
@@ -92,11 +98,13 @@ EXTERNAL_ALLOWED = {
     "domain.models": {"numpy"},          # D33: 핵심 분석의 수치 계산에 numpy 허용
     "domain.repetition": {"numpy"},
     "domain.assessment": {"numpy"},
+    "domain.pressure": {"numpy"},
     "application": set(),
     "adapters.video": {"cv2"},
     "adapters.pose": {"mediapipe", "cv2"},
     "adapters.repository": set(),        # 저장 방식 미정(Q13)
     "adapters.device": set(),            # 직렬 통신 라이브러리 미정
+    "adapters.pressure": set(),          # Snowforce3 수신은 표준 라이브러리(socket·struct)만 쓴다(D29)
     "presentation": set(),               # UI 도구 미정(Q05)
     "bootstrap": ANY,
 }
