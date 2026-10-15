@@ -40,6 +40,8 @@ from PySide6.QtWidgets import (
 MAX_REPS = 5
 MAX_VIDEO_SECONDS = 60
 VISIBILITY_MIN = 0.45
+SESSION_VISIBILITY_MIN_RATIO = 0.60  # 임시값: 전체 처리 프레임 중 핵심 관절이 보이는 비율
+SESSION_WITHHELD_CORE_MIN_RATIO = 0.50  # 임시값: 핵심 분석 항목의 판단 보류 비율
 DEPTH_GOOD_MAX_DEG = 95  # 임시값: Q06에서 확정 필요
 TRUNK_LEAN_MAX_DEG = 45  # 임시값: Q06에서 확정 필요
 
@@ -249,6 +251,7 @@ def analyze_video(input_path: Path, output_path: Path, stop_event, progress_call
     results: list[RepResult] = []
     current_rep = None
     frame_index = 0
+    usable_pose_frames = 0
     last_timestamp_ms = -1
     frame_limit = min(total_frames, int(MAX_VIDEO_SECONDS * fps)) if total_frames else 0
     try:
@@ -279,6 +282,11 @@ def analyze_video(input_path: Path, output_path: Path, stop_event, progress_call
                     landmarks = detection.pose_landmarks[0]
                     draw_pose(frame, landmarks)
                     side = choose_visible_side(landmarks)
+                    quality_points = [
+                        side[key] for key in ("shoulder", "hip", "knee", "ankle", "toe")
+                    ]
+                    if all(visible(landmarks, point) for point in quality_points):
+                        usable_pose_frames += 1
                     required = [side["hip"], side["knee"], side["ankle"]]
                     if all(visible(landmarks, point) for point in required):
                         hip = point_xy(landmarks, side["hip"], width, height)
@@ -295,7 +303,11 @@ def analyze_video(input_path: Path, output_path: Path, stop_event, progress_call
                             )
 
                     if knee_angle is not None and math.isfinite(knee_angle):
-                        if current_rep is None and knee_angle < 130:
+                        if (
+                            current_rep is None
+                            and knee_angle < 130
+                            and len(results) < MAX_REPS
+                        ):
                             current_rep = {
                                 "start_ms": timestamp_ms,
                                 "bottom_angle": None,
@@ -325,10 +337,6 @@ def analyze_video(input_path: Path, output_path: Path, stop_event, progress_call
                                 current_rep["end_ms"] = timestamp_ms
                                 results.append(assess_rep(current_rep, len(results) + 1))
                                 current_rep = None
-                                if len(results) >= MAX_REPS:
-                                    writer.write(frame)
-                                    frame_index += 1
-                                    break
                 elif current_rep is not None and current_rep["withheld_reason"] is None:
                     current_rep["withheld_reason"] = "동작 중 관절이 감지되지 않아 일부 항목을 확인할 수 없음"
 
@@ -349,12 +357,13 @@ def analyze_video(input_path: Path, output_path: Path, stop_event, progress_call
 
     if frame_index == 0 or not output_path.is_file() or output_path.stat().st_size == 0:
         raise ValueError("분석 결과 영상 프레임을 만들지 못했습니다.")
-    return results, frame_index, fps
+    usable_pose_ratio = usable_pose_frames / frame_index if frame_index else 0.0
+    return results, frame_index, fps, usable_pose_ratio
 
 
 class AnalysisWorker(QObject):
     progress = Signal(int, int, int)
-    completed = Signal(str, object, int)
+    completed = Signal(str, object, int, float)
     failed = Signal(str)
 
     def __init__(self, input_path: Path, output_path: Path):
@@ -368,10 +377,12 @@ class AnalysisWorker(QObject):
 
     def run(self):
         try:
-            results, frame_count, fps = analyze_video(
+            results, frame_count, fps, usable_pose_ratio = analyze_video(
                 self.input_path, self.output_path, self.stop_event, self.progress.emit
             )
-            self.completed.emit(str(self.output_path), results, round(frame_count / fps * 1000))
+            self.completed.emit(
+                str(self.output_path), results, round(frame_count / fps * 1000), usable_pose_ratio
+            )
         except Exception as error:
             self.failed.emit(str(error))
 
@@ -572,7 +583,9 @@ class PoseDemoWindow(QMainWindow):
         )
         self.progress_bar.setValue(max(0, min(percent, 100)))
 
-    def analysis_complete(self, output_path: str, results: list[RepResult], elapsed_ms: int):
+    def analysis_complete(
+        self, output_path: str, results: list[RepResult], elapsed_ms: int, usable_pose_ratio: float
+    ):
         self.player.setSource(QUrl.fromLocalFile(output_path))
         self.play_button.setEnabled(True)
         self.open_button.setEnabled(True)
@@ -583,24 +596,42 @@ class PoseDemoWindow(QMainWindow):
             f"분석 완료 · 반복 {len(results)}회 · 처리 구간 {format_time(elapsed_ms)}"
         )
         self.populate_results(results)
-        self.show_session_guidance(results)
+        self.show_session_guidance(results, usable_pose_ratio)
 
-    def show_session_guidance(self, results: list[RepResult]):
+    def show_session_guidance(self, results: list[RepResult], usable_pose_ratio: float):
         core_items = {"depth", "trunk_lean"}
-        has_reliable_core_result = any(
-            assessment.item in core_items and assessment.status != "판단 보류"
+        core_assessments = [
+            assessment
             for rep in results
             for assessment in rep.assessments
+            if assessment.item in core_items
+        ]
+        withheld_core_count = sum(
+            assessment.status == "판단 보류" for assessment in core_assessments
         )
-        if not results:
+        withheld_core_ratio = (
+            withheld_core_count / len(core_assessments) if core_assessments else 0.0
+        )
+        if usable_pose_ratio < SESSION_VISIBILITY_MIN_RATIO:
             message = (
-                "자세를 충분히 확인하지 못했습니다. 전신과 관절이 잘 보이도록 "
-                "카메라 위치와 조명을 확인한 뒤 다시 촬영해 주세요. "
+                "영상에서 핵심 관절(어깨·엉덩이·무릎·발목·발끝)이 충분히 보이지 않은 장면이 많아 "
+                f"반복 횟수와 자세 결과를 신뢰하기 어렵습니다. 관절이 보인 프레임 비율은 "
+                f"약 {usable_pose_ratio:.0%}입니다(시안 임시 기준: {SESSION_VISIBILITY_MIN_RATIO:.0%}). "
+                "장애물을 치우고 전신이 보이도록 촬영한 영상으로 다시 확인해 주세요."
+            )
+        elif not results:
+            message = (
+                "스쿼트 반복을 확인하지 못했습니다. 전신과 관절이 잘 보이도록 "
+                "장애물과 카메라 위치를 확인한 뒤 다시 촬영해 주세요. "
                 "이 화면은 발표용 업로드 영상 시안이므로 새 영상을 선택해 다시 분석할 수 있습니다."
             )
-        elif not has_reliable_core_result:
+        elif (
+            not core_assessments
+            or withheld_core_ratio >= SESSION_WITHHELD_CORE_MIN_RATIO
+        ):
             message = (
-                "전체적으로 자세 정보를 충분히 얻지 못해 핵심 항목을 판단 보류했습니다. "
+                f"핵심 자세 항목 {withheld_core_count}/{len(core_assessments)}개를 판단 보류해 "
+                f"정보가 부족합니다(시안 임시 기준: {SESSION_WITHHELD_CORE_MIN_RATIO:.0%} 이상). "
                 "전신과 엉덩이·무릎·발목이 잘 보이도록 카메라 위치와 조명을 확인한 뒤 "
                 "다시 촬영해 주세요."
             )
