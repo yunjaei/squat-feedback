@@ -16,7 +16,7 @@
 ```cmd
 py -3.12 -m venv venv-pyside
 venv-pyside\Scripts\python.exe --version
-venv-pyside\Scripts\python.exe -m pip install mediapipe==1.0.1 PySide6
+venv-pyside\Scripts\python.exe -m pip install mediapipe==1.0.1 PySide6==6.12.0
 ```
 
 설치 중 디스크 공간 오류가 나면 설치를 반복하지 말고 먼저 공간을 확보한다. `venv-pyside/`는 개인 가상환경이므로 PR에 포함하지 않는다.

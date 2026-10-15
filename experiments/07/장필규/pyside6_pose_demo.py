@@ -123,21 +123,6 @@ def visible(landmarks, index) -> bool:
     return float(getattr(landmarks[index], "visibility", 0.0) or 0.0) >= VISIBILITY_MIN
 
 
-def knee_over_toe(landmarks, side) -> bool | None:
-    """Estimate knee projection past the toes in a side-view image (temporary)."""
-    indices = [side["knee"], side["ankle"], side["toe"]]
-    if not all(visible(landmarks, index) for index in indices):
-        return None
-    ankle = landmarks[side["ankle"]]
-    toe = landmarks[side["toe"]]
-    knee = landmarks[side["knee"]]
-    foot_dx = toe.x - ankle.x
-    if abs(foot_dx) < 0.025:
-        return None  # 정면에 가까워 발끝 방향을 화면에서 구분하기 어려움
-    knee_projection = (knee.x - ankle.x) / foot_dx
-    return knee_projection > 1.05  # 임시값: 카메라 각도에 따라 오차 가능
-
-
 def trunk_lean_degrees(landmarks, side) -> float | None:
     if not all(visible(landmarks, side[key]) for key in ("shoulder", "hip")):
         return None
@@ -264,6 +249,8 @@ def analyze_video(input_path: Path, output_path: Path, stop_event, progress_call
             while not stop_event.is_set():
                 if frame_limit and frame_index >= frame_limit:
                     break
+                if len(results) >= MAX_REPS:
+                    break
                 ok, frame = capture.read()
                 if not ok:
                     break
@@ -294,9 +281,7 @@ def analyze_video(input_path: Path, output_path: Path, stop_event, progress_call
                         ankle = point_xy(landmarks, side["ankle"], width, height)
                         knee_angle = angle_degrees(hip, knee, ankle)
                         lean = trunk_lean_degrees(landmarks, side)
-                        knee_flag = knee_over_toe(landmarks, side)
                     else:
-                        knee_flag = None
                         if current_rep is not None and current_rep["withheld_reason"] is None:
                             current_rep["withheld_reason"] = (
                                 "엉덩이·무릎·발목 관절이 충분히 보이지 않아 측정할 수 없음"
@@ -329,10 +314,6 @@ def analyze_video(input_path: Path, output_path: Path, stop_event, progress_call
                             if knee_angle < 130 and knee_angle > DEPTH_GOOD_MAX_DEG:
                                 frame_warnings.add("엉덩이를 더 낮추시오")
                                 current_rep["warnings"].add("엉덩이를 더 낮추시오")
-                            if knee_angle < 130 and knee_flag is True:
-                                frame_warnings.add("무릎이 발보다 앞으로 나갔습니다")
-                                current_rep["warnings"].add("무릎이 발보다 앞으로 나갔습니다")
-
                             if knee_angle >= 155 and current_rep["bottom_angle"] is not None:
                                 current_rep["end_ms"] = timestamp_ms
                                 results.append(assess_rep(current_rep, len(results) + 1))
@@ -650,6 +631,12 @@ class PoseDemoWindow(QMainWindow):
         QMessageBox.critical(self, "분석 실패", message)
 
     def populate_results(self, results: list[RepResult]):
+        item_labels = {
+            "depth": "내려간 정도",
+            "hip_shoulder_rise": "엉덩이와 어깨의 상승 관계",
+            "trunk_lean": "상체의 앞뒤 기울기",
+            "heel_lift": "뒤꿈치 들림",
+        }
         rows = []
         for rep in results:
             for assessment in rep.assessments:
@@ -657,7 +644,13 @@ class PoseDemoWindow(QMainWindow):
         self.results_table.setRowCount(len(rows))
         for row, (rep_index, item) in enumerate(rows):
             evidence = f"{format_time(item.start_ms)}–{format_time(item.end_ms)}"
-            values = [str(rep_index), item.item, item.status, evidence, item.explanation]
+            values = [
+                str(rep_index),
+                item_labels.get(item.item, item.item),
+                item.status,
+                evidence,
+                item.explanation,
+            ]
             for column, value in enumerate(values):
                 self.results_table.setItem(row, column, QTableWidgetItem(value))
         self.results_table.resizeColumnsToContents()
