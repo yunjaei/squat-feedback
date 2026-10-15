@@ -44,6 +44,7 @@ def main():
 <p>배경은 6주차 원본 영상의 초 단위 반복 요약 구간입니다. 4K 기록을 720p 시간축에 겹쳐 표시했으며 두 영상의 시각은 직접 대조하지 않았습니다.</p>
 <p>일반 영상은 정상 범위나 정답을 뜻하지 않습니다. 동작·촬영 조건 차이도 있으므로 두 영상의 값 차이를 가려짐의 영향으로 단정할 수 없습니다. 가려진 관절에서도 값이 계산될 수 있으므로 영상 대조가 필요합니다.</p>
 <p><a href="depth_report.html">내려간 정도 원래 결과</a> · <a href="trunk_report.html">상체 기울기 원래 결과</a></p></header>'''
+    header = header.replace("</header>", "<p>왼쪽·오른쪽은 스쿼트를 수행하는 사람 본인의 신체 기준입니다. 파란 선은 본인의 왼쪽, 갈색 선은 본인의 오른쪽이며 화면 좌우와 구분합니다.</p><p>이번 영상에서는 본인의 왼쪽이 카메라에 가까운 쪽으로 보입니다(추측). 오른쪽 무릎의 낮은 가시성만으로 확정하지 않았습니다.</p></header>")
     output = BASE / "outputs" / "normal_occluded_comparison.html"
     output.parent.mkdir(exist_ok=True)
     output.write_text(header + "".join(sections) + "</html>", encoding="utf-8")
