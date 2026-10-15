@@ -399,7 +399,8 @@ class PoseDemoWindow(QMainWindow):
         title.setStyleSheet("font-size: 24px; font-weight: 700;")
         layout.addWidget(title)
         note = QLabel(
-            "독립 시안 · 판정 임계값은 임시값 · D06/Q06의 확정 규칙을 대신하지 않습니다."
+            "발표 시연용 업로드 영상 화면 · 실제 프로그램은 웹캠으로 직접 촬영합니다 (D01).\n"
+            "판정 임계값은 임시값이며 D06/Q06의 확정 규칙을 대신하지 않습니다."
         )
         note.setStyleSheet("color: #8a5a00;")
         layout.addWidget(note)
@@ -460,6 +461,14 @@ class PoseDemoWindow(QMainWindow):
         self.results_table.horizontalHeader().setStretchLastSection(True)
         self.results_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         layout.addWidget(self.results_table, 1)
+        self.session_notice = QLabel()
+        self.session_notice.setWordWrap(True)
+        self.session_notice.setStyleSheet(
+            "background-color: #fff4d6; color: #7a3e00; "
+            "border: 1px solid #f0c36d; border-radius: 5px; padding: 10px;"
+        )
+        self.session_notice.hide()
+        layout.addWidget(self.session_notice)
 
         self.setStyleSheet(
             """
@@ -519,6 +528,7 @@ class PoseDemoWindow(QMainWindow):
         self.file_label.setText(str(self.input_path))
         self.start_button.setEnabled(True)
         self.results_table.setRowCount(0)
+        self.session_notice.hide()
         self.play_button.setEnabled(False)
         self.player.stop()
 
@@ -531,6 +541,7 @@ class PoseDemoWindow(QMainWindow):
         output_path = RESULT_DIR / f"{self.input_path.stem}_analyzed_{stamp}.mp4"
 
         self.results_table.setRowCount(0)
+        self.session_notice.hide()
         self.progress_bar.setValue(0)
         self.progress_label.setText("분석 중 · 완료 0회 · 최대 5회 또는 영상 기준 60초")
         self.open_button.setEnabled(False)
@@ -572,11 +583,38 @@ class PoseDemoWindow(QMainWindow):
             f"분석 완료 · 반복 {len(results)}회 · 처리 구간 {format_time(elapsed_ms)}"
         )
         self.populate_results(results)
+        self.show_session_guidance(results)
+
+    def show_session_guidance(self, results: list[RepResult]):
+        core_items = {"depth", "trunk_lean"}
+        has_reliable_core_result = any(
+            assessment.item in core_items and assessment.status != "판단 보류"
+            for rep in results
+            for assessment in rep.assessments
+        )
+        if not results:
+            message = (
+                "자세를 충분히 확인하지 못했습니다. 전신과 관절이 잘 보이도록 "
+                "카메라 위치와 조명을 확인한 뒤 다시 촬영해 주세요. "
+                "이 화면은 발표용 업로드 영상 시안이므로 새 영상을 선택해 다시 분석할 수 있습니다."
+            )
+        elif not has_reliable_core_result:
+            message = (
+                "전체적으로 자세 정보를 충분히 얻지 못해 핵심 항목을 판단 보류했습니다. "
+                "전신과 엉덩이·무릎·발목이 잘 보이도록 카메라 위치와 조명을 확인한 뒤 "
+                "다시 촬영해 주세요."
+            )
+        else:
+            self.session_notice.hide()
+            return
+        self.session_notice.setText("재촬영 안내 (D11): " + message)
+        self.session_notice.show()
 
     def analysis_failed(self, message: str):
         self.open_button.setEnabled(True)
         self.start_button.setEnabled(self.input_path is not None)
         self.stop_button.setEnabled(False)
+        self.session_notice.hide()
         self.progress_label.setText("분석 오류")
         QMessageBox.critical(self, "분석 실패", message)
 
