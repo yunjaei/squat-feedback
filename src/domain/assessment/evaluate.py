@@ -1,7 +1,6 @@
 """두 항목의 반복별 평가. 영상·파일·반복 인식 코드는 호출하지 않는다."""
 
 import math
-from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
 from numbers import Real
@@ -127,11 +126,11 @@ def _observe(points, item, side, width, height, criteria):
 
 
 def _assess_item(selected, rep, item, side, width, height, criteria):
-    valid, failures = [], Counter()
+    valid, failures = [], set()
     for time_ms, points in selected:
         value, reason = _observe(points, item, side, width, height, criteria)
         if value is None:
-            failures[reason] += 1
+            failures.add(reason)
         else:
             valid.append((time_ms, value))
     ratio = len(valid) / len(selected) if selected else 0.0
@@ -140,21 +139,19 @@ def _assess_item(selected, rep, item, side, width, height, criteria):
     gap_ms, gap_start, gap_end = max(gaps, key=lambda gap: gap[0])
     side_name = "왼쪽" if side == "left" else "오른쪽"
     if not valid or ratio < criteria.min_valid_ratio or gap_ms > criteria.max_gap_ms:
-        details = []
+        joints = "엉덩이와 무릎" if item == "depth" else "어깨와 엉덩이"
         if not selected:
-            details.append("구간에 처리된 프레임 기록이 없습니다")
-        elif not valid:
-            details.append("필요한 관절의 유효 관측이 없습니다")
-        if selected and ratio < criteria.min_valid_ratio:
-            details.append(f"유효 관측 {len(valid)}/{len(selected)}프레임({ratio:.1%}), 임시 기준 {criteria.min_valid_ratio:.0%} 미만")
-        if gap_ms > criteria.max_gap_ms:
-            details.append(f"최대 관측 공백 {gap_ms}ms, 임시 기준 {criteria.max_gap_ms}ms 초과")
-        if failures:
-            details.append("관측 제외: " + ", ".join(f"{reason} {count}프레임" for reason, count in sorted(failures.items())))
+            reason = "이 동작의 움직임을 확인할 정보가 없어 판단하지 못했습니다."
+        elif "사람 미검출" in failures:
+            reason = "몸의 움직임이 잘 보이지 않아 판단을 보류했습니다."
+        elif failures:
+            reason = f"{side_name} {joints}을 충분히 확인하기 어려워 판단을 보류했습니다."
+        else:
+            body = "다리" if item == "depth" else "상체"
+            reason = f"{side_name} {body}의 움직임을 이어서 확인하기 어려워 판단을 보류했습니다."
         evidence = (Evidence(gap_start, gap_end) if gap_ms > criteria.max_gap_ms
                     else Evidence(rep.start_ms, rep.end_ms))
-        return AssessmentResult(rep.rep_index, item, "withheld", None,
-                                f"{side_name} 관절로 판단을 보류합니다. " + "; ".join(details) + ".", evidence)
+        return AssessmentResult(rep.rep_index, item, "withheld", None, reason, evidence)
     representative = (min if item == "depth" else max)(valid, key=lambda pair: pair[1])
     representative_ms, value = representative
     limit = criteria.depth_max if item == "depth" else criteria.trunk_max_deg
@@ -162,11 +159,9 @@ def _assess_item(selected, rep, item, side, width, height, criteria):
     name = "hip_knee_y_difference" if item == "depth" else "trunk_angle_from_vertical"
     unit = "ratio" if item == "depth" else "deg"
     if item == "depth":
-        description = f"무릎−엉덩이 높이 차이의 최솟값은 화면 높이 대비 {value:.6f}입니다"
+        reason = "엉덩이를 무릎 높이에 가깝게 내렸습니다." if status == "good" else "엉덩이를 조금 더 내려 보세요."
     else:
-        description = f"화면 수직선 기준 상체 기울기의 최댓값은 {value:.2f}도입니다"
-    comparison = "이하" if value <= limit else "초과"
-    reason = f"{side_name} 관절의 {description}. 시험용 임시 기준 {limit:g}{'도' if item == 'trunk_lean' else '(비율)'} {comparison}입니다."
+        reason = "상체 기울기가 비교적 작게 유지됐습니다." if status == "good" else "상체가 많이 기울어졌습니다."
     # 임시 근거 구간: 대표 프레임 앞뒤로 max_gap_ms만큼 보여 주되 반복 밖으로 나가지 않는다.
     evidence = Evidence(max(rep.start_ms, representative_ms - criteria.max_gap_ms),
                         min(rep.end_ms, representative_ms + criteria.max_gap_ms))

@@ -31,6 +31,7 @@ class AssessmentChecks(unittest.TestCase):
             self.assertEqual(result.rep_index, rep.rep_index)
             self.assertTrue(math.isfinite(result.measurement.value))
             self.assertTrue(result.reason)
+            self.assertNotRegex(result.reason, r"\d|프레임|가시성|관측|ms|ratio|임시 기준")
 
     def test_incomplete_is_not_withheld_or_good(self):
         points, rep = example()
@@ -43,13 +44,15 @@ class AssessmentChecks(unittest.TestCase):
             self.assertIsNone(result.measurement)
             self.assertEqual(result.evidence.start_ms, 0)
             self.assertEqual(result.evidence.end_ms, 1000)
-            self.assertIn("프레임 기록이 없습니다", result.reason)
+            self.assertIn("정보가 없어", result.reason)
+            self.assertNotRegex(result.reason, r"\d|프레임|가시성|관측|ms|ratio|임시 기준")
 
     def test_missing_knee_only_withholds_depth(self):
         points, rep = example()
         results = assess([point for point in points if point.landmark != 25], rep)
         self.assertEqual([result.status for result in results], ["withheld", "good"])
-        self.assertIn("필수 관절 누락", results[0].reason)
+        self.assertIn("엉덩이와 무릎", results[0].reason)
+        self.assertNotRegex(results[0].reason, r"\d|프레임|가시성|관측|ms|ratio|임시 기준")
 
     def test_low_visibility_at_exact_boundary_is_allowed(self):
         points, rep = example()
@@ -74,7 +77,8 @@ class AssessmentChecks(unittest.TestCase):
         result = assess(actual, rep)[0]
         self.assertEqual(result.status, "withheld")
         self.assertEqual(asdict(result.evidence), {"start_ms": 200, "end_ms": 500})
-        self.assertIn("300ms", result.reason)
+        self.assertIn("움직임을 이어서 확인하기 어려워", result.reason)
+        self.assertNotRegex(result.reason, r"\d|프레임|가시성|관측|ms|ratio|임시 기준")
         self.assertNotIn("사람 미검출", result.reason)
 
     def test_missing_marker_is_kept_distinct_from_no_record(self):
@@ -83,7 +87,8 @@ class AssessmentChecks(unittest.TestCase):
         actual += [PoseLandmark(frame, frame * 100, None, None, None, None, None) for frame in (3, 4)]
         result = assess(actual, rep)[0]
         self.assertEqual(result.status, "withheld")
-        self.assertIn("사람 미검출 2프레임", result.reason)
+        self.assertIn("몸의 움직임이 잘 보이지 않아", result.reason)
+        self.assertNotRegex(result.reason, r"\d|프레임|가시성|관측|ms|ratio|임시 기준")
 
     def test_nonfinite_outside_and_missing_coordinates_withhold_without_crashing(self):
         points, rep = example()

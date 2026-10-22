@@ -10,7 +10,7 @@ AssessmentStatus = Literal["good", "improve", "withheld"]
 
 @dataclass(frozen=True)
 class Measurement:
-    """측정 이름·값·단위. name과 unit은 Q12에서 합의하며 여기에 고정하지 않는다."""
+    """측정 이름·값·단위는 데이터 약속서 3절(D37)을 따른다."""
 
     name: str
     value: float
@@ -27,7 +27,7 @@ class Evidence:
 
 @dataclass(frozen=True)
 class AssessmentResult:
-    """완전한 반복의 항목별 결과. 보류면 measurement=None과 이유를 넣는다.
+    """약속서 3절(D37)의 완전한 반복 결과. 보류면 measurement=None과 이유를 넣는다.
 
     값만 담는 자료형이다. 입력 유효성 검사와 판단은 평가 코드 책임이다.
     PoseLandmark와 Repetition은 평가 함수가 입력으로 받고 결과에 중복 저장하지 않는다.

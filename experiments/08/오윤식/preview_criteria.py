@@ -132,7 +132,10 @@ def main():
                 for side in ("왼쪽", "오른쪽"):
                     result, ratio, gap = preview(landmarks, repetition, item, side, width=1280, height=720)
                     value = f"{result.measurement.value:.6f}" if result.measurement else "보류"
-                    rows.append(f"| {name} | {index} | {item} | {side} | {ratio:.1%} | {gap} | {value} | {result.status} |")
+                    recorded_count = len({point.frame for point in landmarks if start_ms <= point.time_ms < end_ms})
+                    valid_count = round(recorded_count * ratio)
+                    excluded_count = recorded_count - valid_count
+                    rows.append(f"| {name} | {index} | {item} | {side} | {valid_count}/{recorded_count} | {excluded_count} | {ratio:.1%} | {gap} | {value} | {result.status} |")
                     # 파일 안에서는 외부 결과 필드를 늘리지 않고 왼쪽 시험 결과만 저장한다.
                     if side == "왼쪽":
                         results.append(asdict(result))
@@ -144,8 +147,9 @@ def main():
         "가시성 0.5, 유효 비율 80%, 최대 공백 200ms, 깊이 문턱값 0.08, 상체 문턱값 40도는 모두 임시값이다.\n"
         "왼쪽을 시험 설정으로 선택하고 오른쪽은 비교용으로 기록했다. 양쪽을 평균하거나 자동 대체하지 않았다.\n"
         "#110의 PoseLandmark·Repetition을 실제 입력으로 사용했다. 반복 구간은 기존 관찰 기록이며 complete를 자동 검증하지 않았다. 완전 반복이라고 가정한 시험이다.\n\n"
-        "| 입력 | 반복 | 항목 | 방향 | 유효 비율 | 최대 공백 ms | 대표값 | 시험 상태 |\n"
-        "|---|---:|---|---|---:|---:|---:|---|\n" + "\n".join(rows)
+        "reason은 화면에 표시할 짧은 문장으로 작성하고, 진단 수치는 아래 표에 따로 기록했다. 평가 결과 형식과 측정 이름·단위는 약속서 3절(D37)을 따른다.\n\n"
+        "| 입력 | 반복 | 항목 | 방향 | 유효/기록 프레임 | 제외 프레임 | 유효 비율 | 최대 공백 ms | 대표값 | 시험 상태 |\n"
+        "|---|---:|---|---|---:|---:|---:|---:|---:|---|\n" + "\n".join(rows)
         + "\n\n가려짐 영상에서 good이 나와도 좌표 정확성이나 자세가 검증됐다는 뜻이 아니다. 높은 가시성의 잘못된 관절은 놓칠 수 있다.\n"
         "유효 비율의 분모는 기록된 프레임이며, 미처리 구간은 시간 공백으로 별도 확인한다. 정확한 누락 개수는 추정하지 않는다.\n"
         "상태·측정값·이유·근거 구간은 src/domain/assessment/evaluate.py의 assess_repetitions가 생성했다. JSON은 약속서 3절 구조다.\n",
