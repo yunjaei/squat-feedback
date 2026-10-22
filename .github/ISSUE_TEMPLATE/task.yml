@@ -29,13 +29,6 @@ body:
         - 결과물(코드·메모·캡처·CSV)은 PR로 `experiments/주차/내이름/`에 올린다. 영상 파일은 공유 폴더에 둔다.
         - 다른 사람 모듈과 `docs/05-data-contract.md`는 고치지 않는다. 바꿔야 하면 먼저 이슈로 알린다.
   - type: textarea
-    id: questions
-    attributes:
-      label: 이번 주 다룰 미결 사항
-      description: 이번 주에 제안·결정할 미결 사항 이슈를 링크로 걸고 담당자를 적는다. 담당자는 그 이슈에 "제안 / 이유 / 아직 모르는 것" 댓글을 단다. 없으면 비워 둔다.
-      value: |
-        - [ ] [Q00 제목 #번호](이슈 링크) — 담당: 이름
-  - type: textarea
     id: tasks
     attributes:
       label: 사람별 할 일
