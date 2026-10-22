@@ -16,7 +16,7 @@
   윤재이의 승인을 받는다(Gap analysis D33).
 - 설계상 틀린 import라면: 표가 아니라 코드의 import를 고친다.
 
-테스트 기준과 다음 단계(3·4단계)의 시작 조건: docs/07-test-strategy.md
+테스트 기준과 다음 단계(3단계)의 시작 조건: docs/07-test-strategy.md
 """
 
 import ast
@@ -203,6 +203,10 @@ def find_violations(src_root):
             continue
         imports = list(_imported_modules(tree, module, path.name == "__init__.py", src_root))
 
+        if unit != "bootstrap":  # 4단계 4-A: 이름으로 불러오기는 bootstrap에서만(상위 묶음 __init__.py 포함)
+            for line in _dunder_import_lines(tree):
+                problems.append(f"{rel}:{line}: '__import__' 는 허용되지 않음 (bootstrap에서만)")
+
         if unit is None:
             # domain/__init__.py 같은 상위 묶음 파일은 비어 있으면 허용한다
             is_parent_init = path.name == "__init__.py" and any(
@@ -211,10 +215,6 @@ def find_violations(src_root):
                 problems.append(
                     f"{rel}: 등록되지 않은 위치의 파일. 새 계층·폴더라면 UNITS와 허용 표에 먼저 등록한다")
             continue
-
-        if unit != "bootstrap":  # 4단계 4-A: 이름으로 불러오기는 bootstrap에서만
-            for line in _dunder_import_lines(tree):
-                problems.append(f"{rel}:{line}: [{unit}] 에서 '__import__' 는 허용되지 않음 (bootstrap에서만)")
 
         for target, line in imports:
             where = f"{rel}:{line}"
@@ -377,6 +377,11 @@ class CheckerSelfTest(unittest.TestCase):
     def test_catches_dunder_import(self):  # 4-A
         self.assertCaught({
             "adapters/pose/landmarker.py": "m = __import__('src.adapters.video.reader')\n",
+        }, "'__import__'")
+
+    def test_catches_dunder_import_in_parent_init(self):  # 4-A: 상위 묶음 __init__.py도 검사한다
+        self.assertCaught({
+            "domain/__init__.py": "__import__('src.adapters.pose')\n",
         }, "'__import__'")
 
     def test_catches_importlib_outside_bootstrap(self):  # 4-A
