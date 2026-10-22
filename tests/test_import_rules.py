@@ -105,7 +105,7 @@ EXTERNAL_ALLOWED = {
     "adapters.video": {"cv2"},
     "adapters.pose": {"mediapipe", "cv2"},
     "adapters.repository": set(),        # 저장 방식 미정(Q13)
-    "adapters.device": set(),            # 직렬 통신 라이브러리 미정
+    "adapters.device": {"serial"},       # D36: 아두이노 통신은 pyserial(import 이름 serial)
     "adapters.pressure": set(),          # Snowforce3 수신은 표준 라이브러리(socket·struct)만 쓴다(D29)
     "presentation": {"PySide6"},         # D35: 화면은 PySide6
     "bootstrap": ANY,
@@ -296,6 +296,7 @@ class CheckerSelfTest(unittest.TestCase):
             "adapters/pose/landmarker.py": "import mediapipe\nfrom src.application import ports\n",
             "application/ports.py": "",
             "presentation/main.py": "from src.application import analyze\nfrom PySide6.QtWidgets import QApplication\n",
+            "adapters/device/buzzer.py": "import serial\nfrom src.application import ports\n",
             "bootstrap/main.py": "import src.adapters.pose.landmarker\nimport src.presentation.main\n",
         })
         self.assertEqual(find_violations(root), [])
