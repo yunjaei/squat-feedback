@@ -1,4 +1,4 @@
-"""import 방향 검사 (1단계: D30 폴더 단위 허용 규칙).
+"""import 방향 검사 (1단계: D30 폴더 단위 허용 규칙, 4단계: 검사 우회 막기).
 
 실행 방법 (저장소 맨 위 폴더에서):
     python -m unittest discover -s tests -v
@@ -8,13 +8,15 @@
 원칙: 아래 표에 "허용"으로 적힌 import만 통과한다. 표에 없는 것은 모두 실패한다(기본 거부).
 - 등록되지 않은 폴더의 파일, 등록되지 않은 프로젝트 모듈을 import하는 경우도 실패한다.
   새 계층이 생기거나 이름·위치가 바뀌면 이 테스트가 먼저 실패해서 표를 다시 보게 만든다.
+- 프로젝트 모듈을 `src.` 없이 import하면 실패한다(상대 import는 허용).
+- bootstrap 밖에서 이름으로 불러오기(`__import__`, `importlib`)를 쓰면 실패한다.
 
 테스트가 실패했을 때:
 - 설계상 맞는 import라면: docs/02-architecture.md의 의존 규칙과 이 파일의 표를 같은 PR에서 함께 고치고,
   윤재이의 승인을 받는다(Gap analysis D33).
 - 설계상 틀린 import라면: 표가 아니라 코드의 import를 고친다.
 
-테스트 기준과 다음 단계(3·4단계)의 시작 조건: docs/07-test-strategy.md
+테스트 기준과 다음 단계(3단계)의 시작 조건: docs/07-test-strategy.md
 """
 
 import ast
@@ -105,7 +107,7 @@ EXTERNAL_ALLOWED = {
     "adapters.repository": set(),        # 저장 방식 미정(Q13)
     "adapters.device": set(),            # 직렬 통신 라이브러리 미정
     "adapters.pressure": set(),          # Snowforce3 수신은 표준 라이브러리(socket·struct)만 쓴다(D29)
-    "presentation": set(),               # UI 도구 미정(Q05)
+    "presentation": {"PySide6"},         # D35: 화면은 PySide6
     "bootstrap": ANY,
 }
 
@@ -144,7 +146,8 @@ def _exists_as_module(module, src_root):
 
 
 def _imported_modules(tree, module, is_package, src_root):
-    """파일 안의 모든 import를 (모듈 이름, 줄 번호)로 돌려준다. 함수 안·if 안의 import도 포함."""
+    """파일 안의 모든 import를 (모듈 이름, 줄 번호)로 돌려준다. 함수 안·if 안의 import도 포함.
+    상대 import는 가리키는 위치가 분명하므로 `src.`를 붙인 절대 이름으로 바꿔 돌려준다."""
     package = module if is_package else module.rpartition(".")[0]
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -157,7 +160,7 @@ def _imported_modules(tree, module, is_package, src_root):
                     yield "<src 밖을 가리키는 상대 import>", node.lineno
                     continue
                 base_parts = base_parts[: len(base_parts) - (node.level - 1)]
-                base = ".".join(p for p in base_parts + ([node.module] if node.module else []) if p)
+                base = ".".join(["src"] + [p for p in base_parts + ([node.module] if node.module else []) if p])
             else:
                 base = node.module or ""
             for alias in node.names:
@@ -171,6 +174,14 @@ def _imported_modules(tree, module, is_package, src_root):
 
 def _strip_src(name):
     return name[len("src."):] if name.startswith("src.") else name
+
+
+def _dunder_import_lines(tree):
+    """`__import__`를 쓰는 줄 번호. 호출하지 않고 이름만 넘겨도 우회에 쓸 수 있으므로 모두 잡는다."""
+    for node in ast.walk(tree):
+        if (isinstance(node, ast.Name) and node.id == "__import__") or (
+                isinstance(node, ast.Attribute) and node.attr == "__import__"):
+            yield node.lineno
 
 
 def find_violations(src_root):
@@ -192,6 +203,10 @@ def find_violations(src_root):
             continue
         imports = list(_imported_modules(tree, module, path.name == "__init__.py", src_root))
 
+        if unit != "bootstrap":  # 4단계 4-A: 이름으로 불러오기는 bootstrap에서만(상위 묶음 __init__.py 포함)
+            for line in _dunder_import_lines(tree):
+                problems.append(f"{rel}:{line}: '__import__' 는 허용되지 않음 (bootstrap에서만)")
+
         if unit is None:
             # domain/__init__.py 같은 상위 묶음 파일은 비어 있으면 허용한다
             is_parent_init = path.name == "__init__.py" and any(
@@ -209,7 +224,12 @@ def find_violations(src_root):
             name = _strip_src(target)
             top = name.split(".")[0]
 
-            if target.startswith("src.") or top in tops:  # 프로젝트 모듈
+            if top == "importlib" and unit != "bootstrap":  # 4-A
+                problems.append(f"{where}: [{unit}] 에서 'importlib' 은 허용되지 않음 (bootstrap에서만)")
+            elif target.startswith("src.") or top in tops:  # 프로젝트 모듈
+                if not target.startswith("src."):  # 4-B: D30
+                    problems.append(f"{where}: '{name}' 는 'src.{name}' 처럼 src.로 시작해야 함 (D30)")
+                    continue
                 target_unit = _unit_of(name)
                 if target_unit is None:
                     problems.append(f"{where}: [{unit}] → '{name}' 는 등록되지 않은 프로젝트 모듈")
@@ -275,7 +295,7 @@ class CheckerSelfTest(unittest.TestCase):
             "domain/assessment/rules.py": "from ..models import frame\n",
             "adapters/pose/landmarker.py": "import mediapipe\nfrom src.application import ports\n",
             "application/ports.py": "",
-            "presentation/main.py": "from src.application import analyze\n",
+            "presentation/main.py": "from src.application import analyze\nfrom PySide6.QtWidgets import QApplication\n",
             "bootstrap/main.py": "import src.adapters.pose.landmarker\nimport src.presentation.main\n",
         })
         self.assertEqual(find_violations(root), [])
@@ -341,6 +361,42 @@ class CheckerSelfTest(unittest.TestCase):
             "application/analyze.py": "from src.domain.session import state\n",
             "domain/session/state.py": "",
         }, "등록되지 않은 프로젝트 모듈")
+
+    def test_catches_import_without_src_prefix(self):  # 4-B
+        self.assertCaught({
+            "domain/repetition/count.py": "from domain.models.frame import X\n",
+            "domain/models/frame.py": "",
+        }, "src.로 시작해야 함")
+
+    def test_catches_wrong_direction_in_relative_import(self):  # 4-B: 상대 import도 방향은 검사한다
+        self.assertCaught({
+            "adapters/video/recorder.py": "from ...domain.repetition import count\n",
+            "domain/repetition/count.py": "",
+        }, "[adapters.video] → [domain.repetition]")
+
+    def test_catches_dunder_import(self):  # 4-A
+        self.assertCaught({
+            "adapters/pose/landmarker.py": "m = __import__('src.adapters.video.reader')\n",
+        }, "'__import__'")
+
+    def test_catches_dunder_import_in_parent_init(self):  # 4-A: 상위 묶음 __init__.py도 검사한다
+        self.assertCaught({
+            "domain/__init__.py": "__import__('src.adapters.pose')\n",
+        }, "'__import__'")
+
+    def test_catches_importlib_outside_bootstrap(self):  # 4-A
+        self.assertCaught({
+            "presentation/main.py": "import importlib\n",
+        }, "'importlib'")
+        self.assertCaught({
+            "adapters/pressure/receiver.py": "from importlib.util import spec_from_file_location\n",
+        }, "'importlib'")
+
+    def test_bootstrap_may_import_by_name(self):  # 4-A: bootstrap은 구현체를 골라 조립하므로 허용
+        root = self._make({
+            "bootstrap/main.py": "import importlib\nm = __import__('src.presentation')\n",
+        })
+        self.assertEqual(find_violations(root), [])
 
 
 if __name__ == "__main__":
