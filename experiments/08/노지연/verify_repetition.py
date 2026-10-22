@@ -67,6 +67,7 @@ def main():
                         default=ROOT / "experiments/06/노지연/outputs")
     args = parser.parse_args()
     verify_boundaries()
+    # 약속서 예시 CSV의 빈칸을 포함한 형식이 자료형으로 변환되는지 확인한다.
     read_landmarks(ROOT / "samples/pose_landmarks.csv")
     for name, expected in EXPECTED.items():
         reps = count_reps(read_landmarks(args.input_dir / f"{name}_pose.csv"))
