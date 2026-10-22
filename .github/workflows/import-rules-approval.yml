@@ -18,6 +18,11 @@ on:
 permissions:
   pull-requests: read
 
+# 같은 PR에 새 커밋이 push되면, 실행 중이던 검사를 멈추고 최신 커밋으로 다시 검사한다(Actions 사용량 절약).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   import-rules-approval:
     runs-on: ubuntu-latest
