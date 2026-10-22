@@ -10,3 +10,28 @@
 # 파이썬이 실행할 때 자동으로 만드는 임시 파일
 __pycache__/
 *.pyc
+
+# 비밀번호·키를 담는 환경 설정 파일은 올리지 않는다
+.env
+.env.*
+!.env.example
+
+# 이미지 파일은 저장소에 올리지 않는다 (꼭 필요한 그림은 git add -f로 추가)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.webp
+*.heic
+*.tif
+*.tiff
+
+# MediaPipe 모델 파일은 각자 내려받는다
+*.task
+
+# 가상환경과 운영체제가 만드는 파일
+.venv/
+venv/
+.DS_Store
+Thumbs.db
