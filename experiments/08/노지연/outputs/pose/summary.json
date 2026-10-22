@@ -1,0 +1,33 @@
+{
+  "mediapipe": "1.0.1",
+  "opencv": "5.0.0",
+  "videos": [
+    {
+      "source": "01_normal.mp4",
+      "frames": 819,
+      "missed_frames": 0,
+      "rows": 27027,
+      "changed_rows_vs_week06": 0,
+      "xy_out_of_bounds_rows": 0,
+      "sha256": "1164d1c3b4831865811f693f7ba6635bff392a9bd927d545501500c3a9d6458d"
+    },
+    {
+      "source": "02_shallow.mp4",
+      "frames": 652,
+      "missed_frames": 0,
+      "rows": 21516,
+      "changed_rows_vs_week06": 0,
+      "xy_out_of_bounds_rows": 0,
+      "sha256": "637e679e9e9f8e1d659cfc0a94d5f7f910aae0f56ca52bfdd8c9d83e7d77db58"
+    },
+    {
+      "source": "03_occluded.mp4",
+      "frames": 467,
+      "missed_frames": 0,
+      "rows": 15411,
+      "changed_rows_vs_week06": 0,
+      "xy_out_of_bounds_rows": 0,
+      "sha256": "50cd719d58361f9e614b8d97a5bce53a178eacf0557b7b0894be4f6843edadb5"
+    }
+  ]
+}
