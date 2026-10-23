@@ -1,0 +1,88 @@
+[
+  {
+    "rep_index": 1,
+    "item": "depth",
+    "status": "good",
+    "measurement": {
+      "name": "hip_knee_y_difference",
+      "value": 0.06899,
+      "unit": "ratio"
+    },
+    "reason": "엉덩이가 충분히 내려갔습니다.",
+    "evidence": {
+      "start_ms": 3203,
+      "end_ms": 3603
+    }
+  },
+  {
+    "rep_index": 1,
+    "item": "trunk_lean",
+    "status": "improve",
+    "measurement": {
+      "name": "trunk_angle_from_vertical",
+      "value": 40.181363568175136,
+      "unit": "deg"
+    },
+    "reason": "상체 기울기를 조금 줄여 보세요.",
+    "evidence": {
+      "start_ms": 1735,
+      "end_ms": 2135
+    }
+  },
+  {
+    "rep_index": 2,
+    "item": "depth",
+    "status": "improve",
+    "measurement": {
+      "name": "hip_knee_y_difference",
+      "value": 0.10658999999999996,
+      "unit": "ratio"
+    },
+    "reason": "엉덩이를 조금 더 내려 보세요.",
+    "evidence": {
+      "start_ms": 8142,
+      "end_ms": 8542
+    }
+  },
+  {
+    "rep_index": 2,
+    "item": "trunk_lean",
+    "status": "good",
+    "measurement": {
+      "name": "trunk_angle_from_vertical",
+      "value": 39.192565936953194,
+      "unit": "deg"
+    },
+    "reason": "상체 기울기가 적절했습니다.",
+    "evidence": {
+      "start_ms": 8842,
+      "end_ms": 9242
+    }
+  },
+  {
+    "rep_index": 3,
+    "item": "depth",
+    "status": "withheld",
+    "measurement": null,
+    "reason": "왼쪽 엉덩이와 무릎을 충분히 확인하기 어려워 판단을 보류했습니다.",
+    "evidence": {
+      "start_ms": 10477,
+      "end_ms": 11645
+    }
+  },
+  {
+    "rep_index": 3,
+    "item": "trunk_lean",
+    "status": "good",
+    "measurement": {
+      "name": "trunk_angle_from_vertical",
+      "value": 37.201934155150994,
+      "unit": "deg"
+    },
+    "reason": "상체 기울기가 적절했습니다.",
+    "evidence": {
+      "start_ms": 12513,
+      "end_ms": 12913
+    }
+  }
+]
