@@ -51,8 +51,22 @@ class AssessmentChecks(unittest.TestCase):
         points, rep = example()
         results = assess([point for point in points if point.landmark != 25], rep)
         self.assertEqual([result.status for result in results], ["withheld", "good"])
-        self.assertIn("엉덩이와 무릎", results[0].reason)
+        self.assertEqual(results[0].reason, "왼쪽 엉덩이와 무릎을 충분히 확인하기 어려워 판단을 보류했습니다.")
         self.assertNotRegex(results[0].reason, r"\d|프레임|가시성|관측|ms|ratio|임시 기준")
+
+    def test_low_shoulder_visibility_only_withholds_trunk_with_correct_particle(self):
+        points, rep = example()
+        for side, side_name, landmarks in (("left", "왼쪽", {11: 11, 23: 23, 25: 25}),
+                                           ("right", "오른쪽", {11: 12, 23: 24, 25: 26})):
+            with self.subTest(side=side):
+                actual = [replace(point, landmark=landmarks[point.landmark],
+                                  visibility=0.0 if point.landmark == 11 else point.visibility)
+                          for point in points]
+                results = assess(actual, rep, side=side)
+                self.assertEqual([result.status for result in results], ["good", "withheld"])
+                self.assertIsNone(results[1].measurement)
+                self.assertEqual(results[1].reason,
+                                 f"{side_name} 어깨와 엉덩이를 충분히 확인하기 어려워 판단을 보류했습니다.")
 
     def test_low_visibility_at_exact_boundary_is_allowed(self):
         points, rep = example()

@@ -139,13 +139,13 @@ def _assess_item(selected, rep, item, side, width, height, criteria):
     gap_ms, gap_start, gap_end = max(gaps, key=lambda gap: gap[0])
     side_name = "왼쪽" if side == "left" else "오른쪽"
     if not valid or ratio < criteria.min_valid_ratio or gap_ms > criteria.max_gap_ms:
-        joints = "엉덩이와 무릎" if item == "depth" else "어깨와 엉덩이"
+        joints = "엉덩이와 무릎을" if item == "depth" else "어깨와 엉덩이를"
         if not selected:
             reason = "이 동작의 움직임을 확인할 정보가 없어 판단하지 못했습니다."
         elif "사람 미검출" in failures:
             reason = "몸의 움직임이 잘 보이지 않아 판단을 보류했습니다."
         elif failures:
-            reason = f"{side_name} {joints}을 충분히 확인하기 어려워 판단을 보류했습니다."
+            reason = f"{side_name} {joints} 충분히 확인하기 어려워 판단을 보류했습니다."
         else:
             body = "다리" if item == "depth" else "상체"
             reason = f"{side_name} {body}의 움직임을 이어서 확인하기 어려워 판단을 보류했습니다."
