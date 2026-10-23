@@ -198,7 +198,7 @@ git push -u origin jiyeonlove04-wq/week06-pose
 
 | 커밋·PR 종류 | 언제 |
 |---|---|
-| `docs` | 메모, 결과표, 캡처, CSV, 문서 |
+| `docs` | 메모, 결과표, CSV, 문서 (캡처는 PR 본문에 첨부) |
 | `feat` | 새 기능 코드 |
 | `fix` | 고장 난 코드 고치기 |
 
