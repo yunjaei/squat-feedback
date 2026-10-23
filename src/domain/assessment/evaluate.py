@@ -159,7 +159,7 @@ def _assess_item(selected, rep, item, side, width, height, criteria):
     name = "hip_knee_y_difference" if item == "depth" else "trunk_angle_from_vertical"
     unit = "ratio" if item == "depth" else "deg"
     if item == "depth":
-        reason = "엉덩이를 무릎 높이에 가깝게 내렸습니다." if status == "good" else "엉덩이를 조금 더 내려 보세요."
+        reason = "엉덩이가 충분히 내려갔습니다." if status == "good" else "엉덩이를 조금 더 내려 보세요."
     else:
         reason = "상체 기울기가 비교적 작게 유지됐습니다." if status == "good" else "상체가 많이 기울어졌습니다."
     # 임시 근거 구간: 대표 프레임 앞뒤로 max_gap_ms만큼 보여 주되 반복 밖으로 나가지 않는다.
