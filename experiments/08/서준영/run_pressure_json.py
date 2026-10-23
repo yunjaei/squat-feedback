@@ -66,7 +66,10 @@ def record_live(output: Path) -> None:
     calibrated = False
 
     try:
-        print("SnowForce3에서 Send Data TCP를 켜고 센서를 연결하세요.")
+        print(
+            "SnowForce3에서 센서와 포트를 선택하고 Send Data TCP를 체크한 뒤 "
+            "Connect를 누르세요."
+        )
         print("기준 측정 2초 동안 센서를 계속 누르세요. 종료는 Ctrl+C입니다.")
         with SnowForceTcpReceiver(SNOWFORCE_HOST, SNOWFORCE_PORT) as receiver:
             rows, columns = receiver.shape
