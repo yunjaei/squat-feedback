@@ -7,12 +7,9 @@ import json
 import sys
 from pathlib import Path
 
-from serial.tools import list_ports
-
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.adapters.device.heel_buzzer import HeelBuzzer
 from src.adapters.pressure.json_recorder import PressureJsonRecorder
 from src.adapters.pressure.snowforce_tcp import SnowForceTcpReceiver
 from src.domain.models.pressure import PressureFrame
@@ -32,6 +29,10 @@ def pressure_score(frame: PressureFrame) -> int:
 
 def choose_buzzer() -> HeelBuzzer | None:
     """UNO R3 포트를 선택해 연결하고, 실패하면 센서 기록만 진행합니다."""
+    from serial.tools import list_ports
+
+    from src.adapters.device.heel_buzzer import HeelBuzzer
+
     ports = list(list_ports.comports())
     if not ports:
         print("시리얼 포트가 없어 부저 없이 기록합니다.")
