@@ -8,10 +8,11 @@ from pathlib import Path
 
 from PySide6.QtWidgets import QApplication
 
-from src.presentation.result_screen import ResultWindow
-
-
 ROOT = Path(__file__).resolve().parents[3]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.presentation.result_screen import ResultWindow
 
 
 def _read_json(path: Path):
