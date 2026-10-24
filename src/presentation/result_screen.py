@@ -121,6 +121,7 @@ class ResultWindow(QMainWindow):
         self.player.positionChanged.connect(self._position_changed)
         self.player.durationChanged.connect(self._duration_changed)
         self.player.mediaStatusChanged.connect(self._media_status_changed)
+        self.player.playbackStateChanged.connect(self._playback_state_changed)
         self.player.errorOccurred.connect(self._player_error)
 
         self.video_controls_widget = QWidget()
@@ -199,7 +200,7 @@ class ResultWindow(QMainWindow):
                 f"상태: {state}  ·  반복: {rep_count}회  ·  경과: {elapsed}"
             )
         message = progress.get("message")
-        self.message_label.setText(message or "안내 메시지가 없습니다.")
+        self.message_label.setText(message or "")
 
     def update_view(self, progress: dict, assessments: list[dict]) -> None:
         """응용에서 새 진행·평가 값을 받으면 화면을 갱신한다."""
@@ -233,6 +234,9 @@ class ResultWindow(QMainWindow):
         video_path: str | Path,
         message: str | None = None,
     ) -> None:
+        output_video = Path(video_path)
+        self.player.setSource(QUrl.fromLocalFile(str(output_video.resolve())))
+        self.video_label.setText(f"분석 영상: {output_video.name}")
         self.update_view(
             {
                 "state": "done",
@@ -242,9 +246,6 @@ class ResultWindow(QMainWindow):
             },
             assessments,
         )
-        output_video = Path(video_path)
-        self.player.setSource(QUrl.fromLocalFile(str(output_video.resolve())))
-        self.video_label.setText(f"분석 영상: {output_video.name}")
         self.set_analysis_running(False)
 
     def set_analysis_error(self, message: str) -> None:
@@ -279,7 +280,9 @@ class ResultWindow(QMainWindow):
         is_done = state == "done"
         show_video = state in {"ready", "done"}
         self.temporary_note.setVisible(state in {"ready", "done"})
-        self.message_label.setVisible(not is_recording)
+        self.message_label.setVisible(
+            not is_recording and bool(self._progress.get("message"))
+        )
         self.video_widget.setVisible(show_video)
         self.video_controls_widget.setVisible(show_video)
         self.video_label.setVisible(show_video)
@@ -318,7 +321,7 @@ class ResultWindow(QMainWindow):
             play_button = QPushButton(
                 f"{_format_time(start_ms)}–{_format_time(end_ms)} 재생"
             )
-            play_button.setEnabled(False)
+            play_button.setEnabled(not self.player.source().isEmpty())
             play_button.clicked.connect(
                 lambda _checked=False, start=start_ms, end=end_ms: self._play_evidence(start, end)
             )
@@ -369,6 +372,7 @@ class ResultWindow(QMainWindow):
         if self.player.mediaStatus() in (
             QMediaPlayer.MediaStatus.LoadedMedia,
             QMediaPlayer.MediaStatus.BufferedMedia,
+            QMediaPlayer.MediaStatus.EndOfMedia,
         ):
             self._start_pending_segment()
 
@@ -376,6 +380,7 @@ class ResultWindow(QMainWindow):
         if status in (
             QMediaPlayer.MediaStatus.LoadedMedia,
             QMediaPlayer.MediaStatus.BufferedMedia,
+            QMediaPlayer.MediaStatus.EndOfMedia,
         ) and self._pending_segment:
             self._start_pending_segment()
 
@@ -412,6 +417,13 @@ class ResultWindow(QMainWindow):
         else:
             self.player.play()
             self.play_button.setText("일시정지")
+
+    def _playback_state_changed(self, state: QMediaPlayer.PlaybackState) -> None:
+        self.play_button.setText(
+            "일시정지"
+            if state == QMediaPlayer.PlaybackState.PlayingState
+            else "재생"
+        )
 
     def _position_changed(self, position: int) -> None:
         if not self._dragging_slider:

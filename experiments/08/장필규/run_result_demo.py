@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from datetime import datetime
@@ -132,12 +133,26 @@ class AnalysisController(QObject):
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="스쿼트 결과 화면 확인")
+    parser.add_argument(
+        "--recording",
+        action="store_true",
+        help="samples/progress.json의 촬영 중 상태만 표시한다.",
+    )
+    parser.add_argument("video", nargs="?", type=Path, help="분석할 시험 영상 경로")
+    args = parser.parse_args()
+    if args.recording and args.video is not None:
+        parser.error("--recording과 영상 경로는 함께 사용할 수 없습니다.")
+
     sample_progress = dict(_read_json(ROOT / "samples" / "progress.json"))
     sample_assessments = _read_json(ROOT / "samples" / "assessment.json")
-    video_path = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+    video_path = args.video
 
-    if video_path is None:
-        # 샘플 평가 화면을 보여 주기 위해 완료 상태로 표시한다.
+    if args.recording:
+        progress = sample_progress
+        assessments = []
+    elif video_path is None:
+        # 샘플 결과 화면은 기본 실행 동작으로 유지한다.
         sample_progress["state"] = "done"
         progress = sample_progress
         assessments = sample_assessments
@@ -146,7 +161,7 @@ def main() -> int:
             "state": "ready",
             "rep_count": 0,
             "elapsed_ms": 0,
-            "message": "선택한 영상의 분석을 시작할 수 있습니다.",
+            "message": "선택한 영상의 분석을 시작해 주세요.",
         }
         assessments = []
 
