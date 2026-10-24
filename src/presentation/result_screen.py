@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PySide6.QtCore import QTimer, QUrl, Qt
+from PySide6.QtCore import QTimer, QUrl, Qt, Signal
 from PySide6.QtGui import QColor
 from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PySide6.QtMultimediaWidgets import QVideoWidget
@@ -66,6 +66,8 @@ def _measurement_text(measurement: dict | None) -> str:
 class ResultWindow(QMainWindow):
     """예시 또는 응용에서 받은 진행 상태와 평가 결과를 표시한다."""
 
+    analysis_requested = Signal(str)
+
     def __init__(
         self,
         progress: dict,
@@ -78,27 +80,34 @@ class ResultWindow(QMainWindow):
         self._dragging_slider = False
         self._pending_segment: tuple[int, int] | None = None
         self._segment_end_ms: int | None = None
+        self._video_path: Path | None = None
+        self._analysis_running = False
+        self._progress = dict(progress)
+        self._assessments = list(assessments)
 
         central = QWidget(self)
         layout = QVBoxLayout(central)
         layout.setSpacing(12)
         self.setCentralWidget(central)
 
-        title = QLabel("스쿼트 분석 결과")
-        title.setStyleSheet("font-size: 24px; font-weight: 700;")
-        layout.addWidget(title)
+        self.title_label = QLabel()
+        self.title_label.setStyleSheet("font-size: 24px; font-weight: 700;")
+        layout.addWidget(self.title_label)
 
-        temporary_note = QLabel("자세 판정 수치는 임시값입니다.")
-        temporary_note.setStyleSheet("color: #8a4b08; background: #fff4d6; padding: 8px;")
-        layout.addWidget(temporary_note)
+        self.temporary_note = QLabel("자세 판정 수치는 임시값입니다.")
+        self.temporary_note.setStyleSheet("color: #8a4b08; background: #fff4d6; padding: 8px;")
+        self.temporary_note.setMaximumHeight(48)
+        layout.addWidget(self.temporary_note)
 
         self.progress_label = QLabel()
         self.progress_label.setStyleSheet("font-size: 16px; font-weight: 600;")
+        self.progress_label.setMaximumHeight(36)
         layout.addWidget(self.progress_label)
         self.message_label = QLabel()
         self.message_label.setWordWrap(True)
+        self.message_label.setMaximumHeight(80)
         layout.addWidget(self.message_label)
-        self._show_progress(progress)
+        self._show_progress(self._progress)
 
         self.video_widget = QVideoWidget()
         self.video_widget.setMinimumHeight(300)
@@ -114,10 +123,16 @@ class ResultWindow(QMainWindow):
         self.player.mediaStatusChanged.connect(self._media_status_changed)
         self.player.errorOccurred.connect(self._player_error)
 
-        video_controls = QHBoxLayout()
+        self.video_controls_widget = QWidget()
+        video_controls = QHBoxLayout(self.video_controls_widget)
+        video_controls.setContentsMargins(0, 0, 0, 0)
         self.open_video_button = QPushButton("시험 영상 선택")
         self.open_video_button.clicked.connect(self._choose_video)
         video_controls.addWidget(self.open_video_button)
+        self.analyze_button = QPushButton("분석 시작")
+        self.analyze_button.setEnabled(False)
+        self.analyze_button.clicked.connect(self._request_analysis)
+        video_controls.addWidget(self.analyze_button)
         self.play_button = QPushButton("재생")
         self.play_button.setEnabled(False)
         self.play_button.clicked.connect(self._toggle_playback)
@@ -129,7 +144,7 @@ class ResultWindow(QMainWindow):
         video_controls.addWidget(self.seek_slider, 1)
         self.time_label = QLabel("00:00 / 00:00")
         video_controls.addWidget(self.time_label)
-        layout.addLayout(video_controls)
+        layout.addWidget(self.video_controls_widget)
 
         self.video_label = QLabel("시험 영상을 선택하면 근거 구간을 재생할 수 있습니다.")
         self.video_label.setWordWrap(True)
@@ -146,7 +161,8 @@ class ResultWindow(QMainWindow):
         header.setSectionResizeMode(4, QHeaderView.ResizeMode.Stretch)
         header.setSectionResizeMode(5, QHeaderView.ResizeMode.ResizeToContents)
         layout.addWidget(self.results_table, 2)
-        self._show_assessments(assessments)
+        layout.addStretch(1)
+        self._show_assessments(self._assessments)
 
         self._segment_timer = QTimer(self)
         self._segment_timer.setInterval(50)
@@ -155,6 +171,7 @@ class ResultWindow(QMainWindow):
         if video_path is not None:
             self._set_video(Path(video_path))
 
+        self._apply_state_view()
         self.setStyleSheet(
             "QMainWindow, QWidget { background: #f7f8fa; color: #1f2937; "
             "font-family: 'Segoe UI'; font-size: 14px; } "
@@ -165,12 +182,112 @@ class ResultWindow(QMainWindow):
         )
 
     def _show_progress(self, progress: dict) -> None:
-        state = _STATE_NAMES.get(progress.get("state"), progress.get("state", "알 수 없음"))
+        raw_state = progress.get("state")
+        state = _STATE_NAMES.get(raw_state, raw_state or "알 수 없음")
         rep_count = progress.get("rep_count", 0)
-        elapsed = _format_time(progress.get("elapsed_ms", 0))
-        self.progress_label.setText(f"상태: {state}  ·  반복: {rep_count}회  ·  경과: {elapsed}")
+        if raw_state == "recording":
+            self.title_label.setText("스쿼트 촬영")
+            self.progress_label.setText(f"촬영 중 · 완료 횟수: {rep_count}회")
+        elif raw_state == "analyzing":
+            self.title_label.setText("스쿼트 분석 중")
+            elapsed = _format_time(progress.get("elapsed_ms", 0))
+            self.progress_label.setText(f"분석 중 · 경과: {elapsed}")
+        else:
+            self.title_label.setText("스쿼트 분석 결과")
+            elapsed = _format_time(progress.get("elapsed_ms", 0))
+            self.progress_label.setText(
+                f"상태: {state}  ·  반복: {rep_count}회  ·  경과: {elapsed}"
+            )
         message = progress.get("message")
         self.message_label.setText(message or "안내 메시지가 없습니다.")
+
+    def update_view(self, progress: dict, assessments: list[dict]) -> None:
+        """응용에서 새 진행·평가 값을 받으면 화면을 갱신한다."""
+        self._progress = dict(progress)
+        self._assessments = list(assessments)
+        self._show_progress(self._progress)
+        self._show_assessments(self._assessments)
+        self._apply_state_view()
+
+    def set_analysis_running(self, running: bool) -> None:
+        """분석 중에는 영상 선택과 분석 재실행을 막는다."""
+        self._analysis_running = running
+        self._apply_state_view()
+
+    def set_analysis_progress(self, rep_count: int, elapsed_ms: int, _percent: int) -> None:
+        self.update_view(
+            {
+                "state": "analyzing",
+                "rep_count": rep_count,
+                "elapsed_ms": elapsed_ms,
+                "message": "영상 분석 중입니다.",
+            },
+            [],
+        )
+
+    def set_analysis_result(
+        self,
+        assessments: list[dict],
+        rep_count: int,
+        elapsed_ms: int,
+        video_path: str | Path,
+        message: str | None = None,
+    ) -> None:
+        self.update_view(
+            {
+                "state": "done",
+                "rep_count": rep_count,
+                "elapsed_ms": elapsed_ms,
+                "message": message,
+            },
+            assessments,
+        )
+        output_video = Path(video_path)
+        self.player.setSource(QUrl.fromLocalFile(str(output_video.resolve())))
+        self.video_label.setText(f"분석 영상: {output_video.name}")
+        self.set_analysis_running(False)
+
+    def set_analysis_error(self, message: str) -> None:
+        self.update_view(
+            {"state": "error", "rep_count": 0, "elapsed_ms": 0, "message": message},
+            [],
+        )
+        self.set_analysis_running(False)
+
+    def _request_analysis(self) -> None:
+        if self._video_path is None or self._analysis_running:
+            return
+        self.player.pause()
+        self.play_button.setText("재생")
+        self._segment_timer.stop()
+        self.set_analysis_running(True)
+        self.update_view(
+            {
+                "state": "analyzing",
+                "rep_count": 0,
+                "elapsed_ms": 0,
+                "message": "영상 분석을 시작합니다.",
+            },
+            [],
+        )
+        self.analysis_requested.emit(str(self._video_path))
+
+    def _apply_state_view(self) -> None:
+        """촬영 중과 촬영 후에 필요한 화면 요소만 표시한다."""
+        state = self._progress.get("state")
+        is_recording = state == "recording"
+        is_done = state == "done"
+        show_video = state in {"ready", "done"}
+        self.temporary_note.setVisible(state in {"ready", "done"})
+        self.message_label.setVisible(not is_recording)
+        self.video_widget.setVisible(show_video)
+        self.video_controls_widget.setVisible(show_video)
+        self.video_label.setVisible(show_video)
+        self.results_table.setVisible(is_done)
+        self.open_video_button.setEnabled(not self._analysis_running)
+        self.analyze_button.setEnabled(
+            self._video_path is not None and not self._analysis_running
+        )
 
     def _show_assessments(self, assessments: list[dict]) -> None:
         self.results_table.setRowCount(len(assessments))
@@ -217,14 +334,25 @@ class ResultWindow(QMainWindow):
         )
         if file_name:
             self._set_video(Path(file_name))
+            self.update_view(
+                {
+                    "state": "ready",
+                    "rep_count": 0,
+                    "elapsed_ms": 0,
+                    "message": "새 영상이 선택됐습니다. 분석을 시작해 주세요.",
+                },
+                [],
+            )
 
     def _set_video(self, path: Path) -> None:
         if not path.is_file():
             QMessageBox.warning(self, "영상 파일 없음", f"영상 파일을 찾을 수 없습니다.\n{path}")
             return
+        self._video_path = path
         self.player.setSource(QUrl.fromLocalFile(str(path.resolve())))
         self.video_label.setText(f"선택한 시험 영상: {path.name}")
         self.play_button.setEnabled(True)
+        self.analyze_button.setEnabled(not self._analysis_running)
         for row in range(self.results_table.rowCount()):
             button = self.results_table.cellWidget(row, 5)
             if button is not None:
