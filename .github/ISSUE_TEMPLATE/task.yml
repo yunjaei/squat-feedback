@@ -26,7 +26,7 @@ body:
       label: 공통 주의
       description: 모두가 지킬 것. 건드리면 안 되는 파일, 쓰면 안 되는 방식 등.
       value: |
-        - 결과물(코드·메모·캡처·CSV)은 PR로 `experiments/주차/내이름/`에 올린다. 영상 파일은 공유 폴더에 둔다.
+        - 결과물 중 코드·CSV·결과 숫자 표·촬영 메모는 PR로 `experiments/주차/내이름/`에 올린다. 설명·관찰은 PR 본문에 쓰고, 캡처는 PR 본문 맨 아래에 붙여 넣는다. 영상 파일은 공유 폴더에 둔다.
         - 다른 사람 모듈과 `docs/05-data-contract.md`는 고치지 않는다. 바꿔야 하면 먼저 이슈로 알린다.
   - type: textarea
     id: tasks
