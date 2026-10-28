@@ -105,6 +105,7 @@ def main():
         # 끝까지 다 보낸 뒤 사용자가 종료 버튼을 누르는 경우
         run("수동 종료(마지막 장면)", frames, stop_after_ms=last_ms)
         run("60초 제한을 10초로 줄여 시험", frames, policy=StopPolicy(time_limit_ms=10_000))
+        # 03_occluded는 3번째 반복이 끝나고 여유 1초가 지나기 전에 영상이 끝나서 카메라 끊김(오류)으로 끝난다
         run("5회 기준을 3회로 줄여 시험", frames, policy=StopPolicy(target_reps=3))
 
     frames = read_frames(OUTPUTS / "02_shallow_pose.csv")
