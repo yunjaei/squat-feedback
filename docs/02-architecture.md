@@ -61,7 +61,7 @@ UseCase(사용 사례)는 사용자가 하려는 일 하나를 처음부터 끝�
 
 - 화면이 부르는 응용 기능은 UseCase뿐이다. 화면 요청 하나가 UseCase 하나에 대응한다.
 - UseCase가 정책·상태와 연결 규약을 사용한다. 반대로 정책·상태와 연결 규약은 UseCase를 부르지 않는다.
-- 응용 안의 하위 폴더 구성은 정하지 않았다. 코드 폴더는 Gap analysis D30을 따른다.
+- 응용은 `usecases`(UseCase와 화면에 돌려줄 결과 형식), `policies`(정책·상태), `ports`(연결 규약) 세 폴더로 나눈다(Gap analysis D30). UseCase끼리는 서로 부를 수 있다. 정책·상태와 연결 규약은 핵심 공통 데이터(`domain/models`)만 import한다. 화면은 `usecases`만, 외부 연결은 `ports`만 import한다.
 
 ### Repository의 위치와 책임
 
@@ -69,7 +69,7 @@ Repository는 촬영 기록과 분석 결과의 저장·조회 방법을 감추�
 
 | 구성 | 위치 | 책임 |
 |---|---|---|
-| Repository 인터페이스 | `src/application` | 응용이 필요로 하는 기록·결과 저장 및 조회 규약 정의 |
+| Repository 인터페이스 | `src/application/ports` | 응용이 필요로 하는 기록·결과 저장 및 조회 규약 정의 |
 | Repository 구현체 | `src/adapters/repository` | 파일 또는 DB로 실제 저장·조회, 저장 형식과 내부 데이터 사이의 변환 |
 | 시험용 Repository | 테스트 지원 코드 | 같은 규약을 구현해 실제 파일·DB 없이 응용 흐름 검증 |
 | 구현체 연결 | `bootstrap` | 실행 환경에 맞는 Repository를 응용에 전달 |

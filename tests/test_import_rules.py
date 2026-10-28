@@ -1,4 +1,4 @@
-"""import 방향 검사 (1단계: D30 폴더 단위 허용 규칙, 4단계: 검사 우회 막기).
+"""import 방향 검사 (1단계: D30 폴더 단위 허용 규칙, 3단계: 응용 계층 안 검사, 4단계: 검사 우회 막기).
 
 실행 방법 (저장소 맨 위 폴더에서):
     python -m unittest discover -s tests -v
@@ -16,7 +16,7 @@
   윤재이의 승인을 받는다(Gap analysis D33).
 - 설계상 틀린 import라면: 표가 아니라 코드의 import를 고친다.
 
-테스트 기준과 다음 단계(3단계)의 시작 조건: docs/07-test-strategy.md
+테스트 기준과 단계별 결정: docs/07-test-strategy.md
 """
 
 import ast
@@ -36,7 +36,9 @@ UNITS = [
     "domain.repetition",
     "domain.assessment",
     "domain.pressure",
-    "application",
+    "application.usecases",
+    "application.policies",
+    "application.ports",
     "adapters.video",
     "adapters.pose",
     "adapters.repository",
@@ -50,7 +52,9 @@ UNITS = [
 # 2. 프로젝트 모듈 사이의 허용 방향 (왼쪽이 오른쪽을 import해도 된다). 같은 단위 안은 항상 허용.
 # ---------------------------------------------------------------------------
 _DOMAIN = {"domain.models", "domain.repetition", "domain.assessment", "domain.pressure"}
-_ADAPTER_ALLOWED = {"application", "domain.models"}
+_APPLICATION = {"application.usecases", "application.policies", "application.ports"}
+# 어댑터는 연결 규약만 보고 구현한다. UseCase·정책을 직접 부르지 않는다(3단계).
+_ADAPTER_ALLOWED = {"application.ports", "domain.models"}
 
 ALLOWED = {
     "domain.models": set(),
@@ -59,13 +63,17 @@ ALLOWED = {
     "domain.assessment": {"domain.models"},
     # 압력 센서 들림 판정은 카메라 평가와 서로 import하지 않는다(채점의 독립성, 아키텍처 2절).
     "domain.pressure": {"domain.models"},
-    "application": set(_DOMAIN),
+    # 3단계: UseCase가 정책·상태와 연결 규약을 쓴다. 반대 방향은 막는다(아키텍처 2절).
+    "application.usecases": {"application.policies", "application.ports"} | _DOMAIN,
+    "application.policies": {"domain.models"},
+    "application.ports": {"domain.models"},
     "adapters.video": set(_ADAPTER_ALLOWED),
     "adapters.pose": set(_ADAPTER_ALLOWED),
     "adapters.repository": set(_ADAPTER_ALLOWED),
     "adapters.device": set(_ADAPTER_ALLOWED),
     "adapters.pressure": set(_ADAPTER_ALLOWED),
-    "presentation": {"application"},
+    # 화면이 부르는 응용 기능은 UseCase뿐이다. 결과 형식도 usecases에 둔다(3단계).
+    "presentation": {"application.usecases"},
     "bootstrap": set(UNITS),
 }
 
@@ -89,7 +97,9 @@ STDLIB_ALLOWED = {
     "domain.repetition": _STDLIB_PURE,
     "domain.assessment": _STDLIB_PURE,
     "domain.pressure": _STDLIB_PURE,
-    "application": _STDLIB_APPLICATION,
+    "application.usecases": _STDLIB_APPLICATION,
+    "application.policies": _STDLIB_APPLICATION,
+    "application.ports": _STDLIB_APPLICATION,
 }  # 여기에 없는 단위는 표준 라이브러리 전체 허용
 
 # ---------------------------------------------------------------------------
@@ -101,7 +111,9 @@ EXTERNAL_ALLOWED = {
     "domain.repetition": {"numpy"},
     "domain.assessment": {"numpy"},
     "domain.pressure": {"numpy"},
-    "application": set(),
+    "application.usecases": set(),
+    "application.policies": set(),
+    "application.ports": set(),
     "adapters.video": {"cv2"},
     "adapters.pose": {"mediapipe", "cv2"},
     "adapters.repository": set(),        # 저장 방식 미정(Q13)
@@ -263,7 +275,7 @@ class ImportRulesTest(unittest.TestCase):
         self.assertEqual(set(ALLOWED), set(UNITS))
         self.assertEqual(set(EXTERNAL_ALLOWED), set(UNITS))
         # STDLIB_ALLOWED에 없는 단위는 표준 라이브러리 전체가 허용되므로, 키 오타가 나면 기본 거부가 깨진다
-        self.assertEqual(set(STDLIB_ALLOWED), _DOMAIN | {"application"})
+        self.assertEqual(set(STDLIB_ALLOWED), _DOMAIN | _APPLICATION)
         for unit, targets in ALLOWED.items():
             self.assertLessEqual(targets, set(UNITS), f"{unit} 의 허용 대상에 없는 단위가 있음")
 
@@ -291,12 +303,19 @@ class CheckerSelfTest(unittest.TestCase):
             "domain/__init__.py": "",
             "domain/models/frame.py": "from dataclasses import dataclass\nimport numpy\n",
             "domain/repetition/count.py": "from src.domain.models.frame import X\nimport math\n",
-            "application/analyze.py": "from src.domain.assessment import rules\nimport threading\n",
+            "application/__init__.py": "",
+            "application/usecases/analyze.py": (
+                "from src.domain.assessment import rules\nimport threading\n"
+                "from src.application.policies import stop\nfrom ..ports import capture\n"
+                "from src.application.usecases import record\n"),
+            "application/usecases/record.py": "",
+            "application/policies/stop.py": "from src.domain.models.frame import X\n",
+            "application/ports/capture.py": "from src.domain.models import frame\n",
             "domain/assessment/rules.py": "from ..models import frame\n",
-            "adapters/pose/landmarker.py": "import mediapipe\nfrom src.application import ports\n",
-            "application/ports.py": "",
-            "presentation/main.py": "from src.application import analyze\nfrom PySide6.QtWidgets import QApplication\n",
-            "adapters/device/buzzer.py": "import serial\nfrom src.application import ports\n",
+            "adapters/pose/landmarker.py": "import mediapipe\nfrom src.application.ports import capture\n",
+            "presentation/main.py": (
+                "from src.application.usecases import analyze\nfrom PySide6.QtWidgets import QApplication\n"),
+            "adapters/device/buzzer.py": "import serial\nfrom src.application.ports import capture\n",
             "bootstrap/main.py": "import src.adapters.pose.landmarker\nimport src.presentation.main\n",
         })
         self.assertEqual(find_violations(root), [])
@@ -326,9 +345,48 @@ class CheckerSelfTest(unittest.TestCase):
 
     def test_catches_application_using_adapter(self):  # R3
         self.assertCaught({
-            "application/analyze.py": "from src.adapters.repository.file_repo import FileRepository\n",
+            "application/usecases/analyze.py": "from src.adapters.repository.file_repo import FileRepository\n",
             "adapters/repository/file_repo.py": "",
-        }, "[application] → [adapters.repository]")
+        }, "[application.usecases] → [adapters.repository]")
+
+    def test_catches_adapter_using_usecase_or_policy(self):  # 3단계
+        self.assertCaught({
+            "adapters/video/camera.py": "from src.application.usecases import record\n",
+            "application/usecases/record.py": "",
+        }, "[adapters.video] → [application.usecases]")
+        self.assertCaught({
+            "adapters/pose/landmarker.py": "from src.application.policies.stop import StopPolicy\n",
+            "application/policies/stop.py": "",
+        }, "[adapters.pose] → [application.policies]")
+
+    def test_catches_presentation_using_policy_or_port(self):  # 3단계
+        self.assertCaught({
+            "presentation/main.py": "from src.application.policies.stop import StopPolicy\n",
+            "application/policies/stop.py": "",
+        }, "[presentation] → [application.policies]")
+        self.assertCaught({
+            "presentation/main.py": "from src.application.ports.capture import Camera\n",
+            "application/ports/capture.py": "",
+        }, "[presentation] → [application.ports]")
+
+    def test_catches_policy_or_port_calling_back(self):  # 3단계: 정책·규약은 UseCase를 부르지 않는다
+        self.assertCaught({
+            "application/policies/stop.py": "from src.application.usecases import record\n",
+            "application/usecases/record.py": "",
+        }, "[application.policies] → [application.usecases]")
+        self.assertCaught({
+            "application/ports/capture.py": "from ..policies import stop\n",
+            "application/policies/stop.py": "",
+        }, "[application.ports] → [application.policies]")
+        self.assertCaught({
+            "application/policies/stop.py": "from src.domain.repetition import count\n",
+            "domain/repetition/count.py": "",
+        }, "[application.policies] → [domain.repetition]")
+
+    def test_catches_file_directly_in_application(self):  # 3단계: 세 폴더 밖의 응용 파일
+        self.assertCaught({
+            "application/helpers.py": "",
+        }, "등록되지 않은 위치")
 
     def test_catches_presentation_using_domain(self):  # R4
         self.assertCaught({
@@ -359,7 +417,7 @@ class CheckerSelfTest(unittest.TestCase):
 
     def test_catches_import_of_unregistered_module(self):
         self.assertCaught({
-            "application/analyze.py": "from src.domain.session import state\n",
+            "application/usecases/analyze.py": "from src.domain.session import state\n",
             "domain/session/state.py": "",
         }, "등록되지 않은 프로젝트 모듈")
 
