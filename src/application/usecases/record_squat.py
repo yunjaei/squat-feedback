@@ -1,6 +1,7 @@
 """촬영하기 UseCase: 녹화 시작 → 반복 집계 → 종료 판단 → 파일 마감(아키텍처 2절)."""
 
 import uuid
+from typing import Literal
 
 from src.application.policies.capture_session import CaptureSession
 from src.application.policies.stop_policy import StopPolicy, StopReason
@@ -30,11 +31,15 @@ class RecordSquat:
         recorder: Recorder,
         recognizer: PoseRecognizer,
         policy: StopPolicy = StopPolicy(),
+        side: Literal["left", "right"] = "left",  # 카메라와 가까운 쪽. 카메라는 사용자 왼쪽(D38)
     ) -> None:
+        if side not in ("left", "right"):
+            raise ValueError("side는 left 또는 right여야 합니다")  # 촬영 도중이 아니라 만들 때 알린다
         self._camera = camera
         self._recorder = recorder
         self._recognizer = recognizer
         self._policy = policy
+        self._side = side
         self._session: CaptureSession | None = None
         self._pending: list[PoseLandmark] = []  # 마지막 완료 반복 뒤의 관절 행
         self.video_path: str | None = None
@@ -89,7 +94,7 @@ class RecordSquat:
 
     def _count(self, landmarks: list[PoseLandmark]) -> None:
         self._pending.extend(landmarks)
-        completed = [rep for rep in count_reps(self._pending, source="live") if rep.complete]
+        completed = [rep for rep in count_reps(self._pending, source="live", side=self._side) if rep.complete]
         if not completed:
             return
         last = completed[-1]
