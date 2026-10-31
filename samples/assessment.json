@@ -9,6 +9,14 @@
   },
   {
     "rep_index": 1,
+    "item": "hip_shoulder_rise",
+    "status": "good",
+    "measurement": {"name": "hip_shoulder_rise_difference", "value": 0.03, "unit": "ratio"},
+    "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+    "evidence": {"start_ms": 2600, "end_ms": 3000}
+  },
+  {
+    "rep_index": 1,
     "item": "heel_lift",
     "status": "withheld",
     "measurement": null,
