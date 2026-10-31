@@ -1,0 +1,114 @@
+{
+  "stage": "measurement_only",
+  "note": "판정하지 않는 측정 단계 진단. 공식 평가 결과 형식이 아님.",
+  "input": "experiments/06/노지연/outputs/01_normal_pose.csv",
+  "input_sha256": "3cff7bc39e930be26e8ebe3a3affb293b9e95e31c245d52ae946ea96a7238004",
+  "python_version": "3.12.10",
+  "width": 1280,
+  "height": 720,
+  "side": "left",
+  "video_properties_verified": false,
+  "repetition_method": "near_side",
+  "repetition_code_sha256": "36f3102ef57b4ba89de892bd91893bb9a2fded0114742d7a9e06eec8e9ba1338",
+  "source_hash_newlines": "LF",
+  "temporary_observation_criteria": {
+    "min_visibility": 0.5,
+    "min_valid_ratio": 0.8,
+    "max_gap_ms": 200
+  },
+  "proposed_measurement": {
+    "name": "max_hip_shoulder_rise_difference_ratio",
+    "unit": "ratio"
+  },
+  "incomplete_repetitions": [],
+  "results": [
+    {
+      "repetition": {
+        "rep_index": 1,
+        "start_ms": 1001,
+        "bottom_ms": 3036,
+        "end_ms": 4538,
+        "complete": true,
+        "source": "final"
+      },
+      "diagnostic": {
+        "value": 0.0,
+        "peak_ms": 3036,
+        "evidence": {
+          "start_ms": 3036,
+          "end_ms": 3236
+        },
+        "reason": null,
+        "recorded_frames": 45,
+        "valid_frames": 45,
+        "max_gap_ms": 34
+      }
+    },
+    {
+      "repetition": {
+        "rep_index": 2,
+        "start_ms": 7674,
+        "bottom_ms": 10344,
+        "end_ms": 11512,
+        "complete": true,
+        "source": "final"
+      },
+      "diagnostic": {
+        "value": 0.0,
+        "peak_ms": 10344,
+        "evidence": {
+          "start_ms": 10344,
+          "end_ms": 10544
+        },
+        "reason": null,
+        "recorded_frames": 35,
+        "valid_frames": 35,
+        "max_gap_ms": 34
+      }
+    },
+    {
+      "repetition": {
+        "rep_index": 3,
+        "start_ms": 14648,
+        "bottom_ms": 17317,
+        "end_ms": 18852,
+        "complete": true,
+        "source": "final"
+      },
+      "diagnostic": {
+        "value": 0.010141995394557885,
+        "peak_ms": 17584,
+        "evidence": {
+          "start_ms": 17384,
+          "end_ms": 17784
+        },
+        "reason": null,
+        "recorded_frames": 46,
+        "valid_frames": 46,
+        "max_gap_ms": 34
+      }
+    },
+    {
+      "repetition": {
+        "rep_index": 4,
+        "start_ms": 21855,
+        "bottom_ms": 25425,
+        "end_ms": 26526,
+        "complete": true,
+        "source": "final"
+      },
+      "diagnostic": {
+        "value": 0.004963136823122669,
+        "peak_ms": 25626,
+        "evidence": {
+          "start_ms": 25426,
+          "end_ms": 25826
+        },
+        "reason": null,
+        "recorded_frames": 33,
+        "valid_frames": 33,
+        "max_gap_ms": 34
+      }
+    }
+  ]
+}

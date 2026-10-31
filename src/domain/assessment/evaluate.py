@@ -1,4 +1,4 @@
-"""두 항목의 반복별 평가. 영상·파일·반복 인식 코드는 호출하지 않는다."""
+"""반복별 자세 평가. 영상·파일·반복 인식 코드는 호출하지 않는다."""
 
 import math
 from collections.abc import Iterable
@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from numbers import Real
 from typing import Literal
 
-from src.domain.assessment.measurements import depth_difference, trunk_angle
+from src.domain.assessment.measurements import depth_difference, hip_shoulder_rise_difference, trunk_angle
 from src.domain.models.assessment import AssessmentResult, Evidence, Measurement
 from src.domain.models.pose import PoseLandmark
 from src.domain.models.repetition import Repetition
@@ -14,7 +14,7 @@ from src.domain.models.repetition import Repetition
 
 @dataclass(frozen=True)
 class TemporaryCriteria:
-    """개인 시험 설정이며 Q06 최종 기준이 아니다. 선택 이유는 8주차 메모 참고."""
+    """개인 시험 설정이며 Q06 최종 기준이 아니다."""
 
     # 임시값: 정상·얕음의 기존 왼쪽 높이 차이 사이에서 고른 시연용 값.
     depth_max: float = 0.08
@@ -26,6 +26,9 @@ class TemporaryCriteria:
     min_valid_ratio: float = 0.8
     # 임시값: 비율이 높아도 약 여섯 프레임 간격의 공백을 드러내기 위한 값.
     max_gap_ms: int = 200
+    # 임시값: 최저점 몸통 길이의 10%를 기능 확인용 경계로 선택했다.
+    # 검증으로 구한 자세 기준이 아니다. 관절 튐과 실제 상대 움직임을 구분하지 못한다.
+    hip_shoulder_rise_max: float = 0.10
 
 
 def _finite(value: object) -> bool:
@@ -47,6 +50,8 @@ def _validate_settings(width, height, side, criteria):
         raise ValueError("임시 평가 설정의 수치 범위가 올바르지 않습니다.")
     if not _integer(criteria.max_gap_ms, 1):
         raise ValueError("관측 최대 공백은 양의 정수 ms여야 합니다.")
+    if not _finite(criteria.hip_shoulder_rise_max) or criteria.hip_shoulder_rise_max < 0:
+        raise ValueError("상승 차이의 임시 문턱값은 유한한 0 이상의 수여야 합니다.")
 
 
 def _frames(landmarks: Iterable[PoseLandmark]):
@@ -177,8 +182,10 @@ def assess_repetitions(
     side: Literal["left", "right"],
     criteria: TemporaryCriteria = TemporaryCriteria(),
 ) -> list[AssessmentResult]:
-    """완전한 반복마다 depth·trunk_lean 결과를 반환한다. 나머지 두 항목은 구현 전이다.
+    """완전한 반복마다 depth·trunk_lean·hip_shoulder_rise 결과를 반환한다.
 
+    호출 인수는 8주차와 같다. 기존 호출로 세 항목을 모두 평가한다.
+    heel_lift는 아직 구현하지 않았다. 상승 관계의 측정 이름은 #122 공유 전의 제안이다.
     영상 크기·신체 방향은 호출자가 명시한다. 구간은 임시로 시작 포함·끝 제외다.
     bottom_ms를 두 항목의 극값 시각과 같다고 가정하지 않는다. 자동 대체·보간은 없다.
     구조가 모순된 입력은 ValueError, 관측 부족은 항목별 withheld로 구분한다.
@@ -194,4 +201,110 @@ def assess_repetitions(
         selected = [(time_ms, points) for time_ms, points in frames if rep.start_ms <= time_ms < rep.end_ms]
         for item in ("depth", "trunk_lean"):
             results.append(_assess_item(selected, rep, item, side, width, height, criteria))
+        diagnostic = _measure_rise(frames, rep, width, height, side, criteria)
+        if diagnostic.value is None:
+            results.append(AssessmentResult(rep.rep_index, "hip_shoulder_rise", "withheld", None,
+                                            diagnostic.reason, diagnostic.evidence))
+        else:
+            status = "good" if diagnostic.value <= criteria.hip_shoulder_rise_max else "improve"
+            reason = ("엉덩이가 먼저 올라가는 움직임이 적었습니다." if status == "good"
+                      else "어깨와 엉덩이를 함께 올려 보세요.")
+            results.append(AssessmentResult(
+                rep.rep_index, "hip_shoulder_rise", status,
+                Measurement("max_hip_shoulder_rise_difference_ratio", diagnostic.value, "ratio"),
+                reason, diagnostic.evidence,
+            ))
     return results
+
+
+@dataclass(frozen=True)
+class RiseDiagnostic:
+    """평가 내부의 측정 단계 진단. 약속서의 AssessmentResult가 아니다.
+
+    value=None이면 관측 부족이며 reason을 남긴다. 측정 가능해도 자세 판정은 하지 않는다.
+    """
+
+    value: float | None
+    peak_ms: int | None
+    evidence: Evidence
+    reason: str | None
+    recorded_frames: int
+    valid_frames: int
+    max_gap_ms: int
+
+
+def measure_hip_shoulder_rise(
+    landmarks: Iterable[PoseLandmark],
+    repetition: Repetition,
+    *,
+    width: float,
+    height: float,
+    side: Literal["left", "right"],
+    criteria: TemporaryCriteria = TemporaryCriteria(),
+) -> RiseDiagnostic | None:
+    """상승 구간의 최대 양의 상승 차이와 시점을 측정한다. good/improve는 정하지 않는다.
+
+    미완료 반복은 제외한다. 최저점은 입력 시각과 정확히 같은 장면만 쓰며 대체·보간하지 않는다.
+    구간은 임시로 최저점 포함·종료 제외다. 최댓값이 같으면 가장 이른 시점을 남긴다.
+    상대 상승량은 상체의 투영 변화에도 영향을 받으며, 최댓값은 순간 관절 튐에 민감하다.
+    """
+    _validate_settings(width, height, side, criteria)
+    _validate_repetitions([repetition])
+    if not repetition.complete:
+        return None
+    frames = _frames(landmarks)
+    return _measure_rise(frames, repetition, width, height, side, criteria)
+
+
+def _measure_rise(frames, repetition, width, height, side, criteria):
+    """검증된 프레임·완전 반복으로 상승 관계를 측정한다."""
+    bottom, end = repetition.bottom_ms, repetition.end_ms
+    if bottom is None or bottom == end:
+        return RiseDiagnostic(None, None, Evidence(repetition.start_ms, end),
+                              "올라오기 시작한 시점을 확인할 수 없어 판단을 보류했습니다.", 0, 0,
+                              end - repetition.start_ms)
+    selected = [(t, points) for t, points in frames if bottom <= t < end]
+    shoulder, hip = (11, 23) if side == "left" else (12, 24)
+
+    def visible(points):
+        if None in points:
+            return False
+        for number in (shoulder, hip):
+            point = points.get(number)
+            if point is None:
+                return False
+            values = (point.x, point.y, point.visibility)
+            if (not all(_finite(v) and 0 <= v <= 1 for v in values)
+                    or point.visibility < criteria.min_visibility):
+                return False
+        return True
+
+    baseline = next((points for t, points in selected if t == bottom), None)
+    if baseline is None or not visible(baseline):
+        return RiseDiagnostic(None, None, Evidence(bottom, end),
+                              "가장 낮은 자세의 어깨와 엉덩이가 잘 보이지 않아 판단을 보류했습니다.",
+                              len(selected), 0, end - bottom)
+    bs, bh = baseline[shoulder], baseline[hip]
+    valid = []
+    for t, points in selected:
+        if not visible(points):
+            continue
+        value = hip_shoulder_rise_difference(bs.x, bs.y, bh.x, bh.y,
+                                             points[shoulder].y, points[hip].y,
+                                             width=width, height=height)
+        if value is not None:
+            valid.append((t, value))
+    times = [bottom, *(t for t, _ in valid), end]
+    gap, gap_start, gap_end = max((b - a, a, b) for a, b in zip(times, times[1:]))
+    ratio = len(valid) / len(selected) if selected else 0.0
+    if (len(valid) < 2 or ratio < criteria.min_valid_ratio or gap > criteria.max_gap_ms):
+        evidence = Evidence(gap_start, gap_end) if gap > criteria.max_gap_ms else Evidence(bottom, end)
+        return RiseDiagnostic(None, None, evidence,
+                              "올라오는 동안 어깨와 엉덩이를 충분히 확인하기 어려워 판단을 보류했습니다.",
+                              len(selected), len(valid), gap)
+    peak_ms, value = max(valid, key=lambda pair: pair[1])
+    # 최저점의 값이 0이므로 대표값은 항상 0 이상이다. 음수 차이는 이상으로 세지 않는다.
+    # 임시값: 근거 구간은 최대 차이 시점 앞뒤 max_gap_ms로 두고 상승 구간 안으로 제한한다.
+    evidence = Evidence(max(bottom, peak_ms - criteria.max_gap_ms),
+                        min(end, peak_ms + criteria.max_gap_ms))
+    return RiseDiagnostic(value, peak_ms, evidence, None, len(selected), len(valid), gap)

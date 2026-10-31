@@ -1,0 +1,92 @@
+{
+  "stage": "measurement_only",
+  "note": "판정하지 않는 측정 단계 진단. 공식 평가 결과 형식이 아님.",
+  "input": "experiments/06/노지연/outputs/03_occluded_pose.csv",
+  "input_sha256": "a8966a599fbcbb4466d870153beb779180cf1af7ebe412a0b3230b0372db9c11",
+  "python_version": "3.12.10",
+  "width": 1280,
+  "height": 720,
+  "side": "left",
+  "video_properties_verified": false,
+  "repetition_method": "near_side",
+  "repetition_code_sha256": "36f3102ef57b4ba89de892bd91893bb9a2fded0114742d7a9e06eec8e9ba1338",
+  "source_hash_newlines": "LF",
+  "temporary_observation_criteria": {
+    "min_visibility": 0.5,
+    "min_valid_ratio": 0.8,
+    "max_gap_ms": 200
+  },
+  "proposed_measurement": {
+    "name": "max_hip_shoulder_rise_difference_ratio",
+    "unit": "ratio"
+  },
+  "incomplete_repetitions": [],
+  "results": [
+    {
+      "repetition": {
+        "rep_index": 1,
+        "start_ms": 1134,
+        "bottom_ms": 3604,
+        "end_ms": 4805,
+        "complete": true,
+        "source": "final"
+      },
+      "diagnostic": {
+        "value": 0.04718857447806732,
+        "peak_ms": 3971,
+        "evidence": {
+          "start_ms": 3771,
+          "end_ms": 4171
+        },
+        "reason": null,
+        "recorded_frames": 36,
+        "valid_frames": 36,
+        "max_gap_ms": 34
+      }
+    },
+    {
+      "repetition": {
+        "rep_index": 2,
+        "start_ms": 7341,
+        "bottom_ms": 8342,
+        "end_ms": 9510,
+        "complete": true,
+        "source": "final"
+      },
+      "diagnostic": {
+        "value": 0.03439702981208171,
+        "peak_ms": 9009,
+        "evidence": {
+          "start_ms": 8809,
+          "end_ms": 9209
+        },
+        "reason": null,
+        "recorded_frames": 35,
+        "valid_frames": 35,
+        "max_gap_ms": 34
+      }
+    },
+    {
+      "repetition": {
+        "rep_index": 3,
+        "start_ms": 12512,
+        "bottom_ms": 14014,
+        "end_ms": 15048,
+        "complete": true,
+        "source": "final"
+      },
+      "diagnostic": {
+        "value": 0.021424304075752788,
+        "peak_ms": 14548,
+        "evidence": {
+          "start_ms": 14348,
+          "end_ms": 14748
+        },
+        "reason": null,
+        "recorded_frames": 31,
+        "valid_frames": 31,
+        "max_gap_ms": 34
+      }
+    }
+  ]
+}
