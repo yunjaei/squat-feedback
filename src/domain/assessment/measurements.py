@@ -41,3 +41,35 @@ def trunk_angle(
     if math.hypot(dx, up) == 0:
         return None
     return math.degrees(math.atan2(abs(dx), up))
+
+
+def hip_shoulder_rise_difference(
+    bottom_shoulder_x: float | None,
+    bottom_shoulder_y: float | None,
+    bottom_hip_x: float | None,
+    bottom_hip_y: float | None,
+    shoulder_y: float | None,
+    hip_y: float | None,
+    *,
+    width: float,
+    height: float,
+) -> float | None:
+    """최저점 대비 (엉덩이 상승량 − 어깨 상승량) / 최저점 몸통 길이.
+
+    양수는 엉덩이가 상대적으로 더 올라왔다는 뜻이다. 시간 지연이나 힘은 아니다.
+    y는 아래로 커진다. 화면 비율 좌표를 픽셀로 바꿔 길이와 상승량의 축척을 맞춘다.
+    음수도 그대로 반환하며, 반복 대표값에서만 양의 최댓값을 선택한다.
+    """
+    if not all(math.isfinite(value) and value > 0 for value in (width, height)):
+        raise ValueError("영상 가로·세로 크기는 유한한 양수여야 합니다.")
+    if not _observable(bottom_shoulder_x, bottom_shoulder_y, bottom_hip_x,
+                       bottom_hip_y, shoulder_y, hip_y):
+        return None
+    length = math.hypot((bottom_shoulder_x - bottom_hip_x) * width,
+                        (bottom_shoulder_y - bottom_hip_y) * height)
+    if length == 0:
+        return None
+    hip_rise = (bottom_hip_y - hip_y) * height
+    shoulder_rise = (bottom_shoulder_y - shoulder_y) * height
+    value = (hip_rise - shoulder_rise) / length
+    return value if math.isfinite(value) else None
