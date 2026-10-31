@@ -85,6 +85,8 @@ class HeelBuzzer:
             deadline = time.monotonic() + self.ack_timeout
             while time.monotonic() < deadline:
                 remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    break
                 connection.timeout = min(self.timeout, remaining)
                 response = connection.readline().decode("ascii", errors="replace").strip()
                 if response == "ACK":

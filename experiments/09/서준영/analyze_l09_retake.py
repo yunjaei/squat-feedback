@@ -17,6 +17,8 @@ LIFT_RATIO = 0.50  # 임시값: 기존 판정 기준 유지
 RECOVERY_RATIO = 0.80  # 임시값: 기존 회복 기준 유지
 SYNC_GAP = '0:00:08:09'
 SYNC_CONTACT = '0:00:09:03'
+# 리뷰에서 같은 압력 하강으로 확인한 경계 사례입니다. 구간이나 동기값은 바꾸지 않습니다.
+REVIEWED_BOUNDARY_EVENT = {9: 49468}
 # 영상만 보고 먼저 표시한 시각. 마지막 추가 들림은 분석에서 제외합니다.
 ANNOTATIONS = [
     (1, '정상', '0:00:12:12', '0:00:14:28', None, None),
@@ -69,6 +71,11 @@ def main() -> None:
         contact_ms = None if contact is None else milliseconds(contact)
         event_times = [t for _, t in matched]
         result = ('맞음' if not matched else '잘못 감지') if kind == '정상' else ('맞음' if matched else '놓침')
+        boundary_event = REVIEWED_BOUNDARY_EVENT.get(number)
+        if not matched and kind == '들림' and boundary_event in events:
+            boundary_time = boundary_event + offset
+            if boundary_time < begin:
+                result = f'경계(구간 시작 {begin - boundary_time}ms 전 감지)'
         rows.append({'반복 번호':number,'동작':kind,'반복 시작(ms)':begin,'반복 끝(ms)':finish,
                      '틈이 보인 시각(ms)':gap_ms,'다시 닿은 시각(ms)':contact_ms,
                      '센서 감지 시각(ms)':'; '.join(map(str,event_times)),
@@ -88,7 +95,7 @@ def main() -> None:
     with (args.output_dir/'l09_retake_result.csv').open('w',encoding='utf-8-sig',newline='') as out:
         writer=csv.DictWriter(out,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
     (args.output_dir/'l09_retake_calculation.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2),encoding='utf-8')
-    headings=['반복 번호','동작','틈이 보인 시각(ms)','다시 닿은 시각(ms)','센서 감지 시각(ms)','차이(ms)','결과']
+    headings=['반복 번호','동작','반복 시작(ms)','반복 끝(ms)','틈이 보인 시각(ms)','다시 닿은 시각(ms)','센서 감지 시각(ms)','차이(ms)','결과']
     md=['# L09 재촬영 계산 결과','',
         f'- 영상 타임코드: {FPS}fps 기준. 영상 표시는 센서 결과와 대조하기 전에 작성됨.',
         f'- 기준 측정: 처음 {BASELINE_MS}ms의 전체 행렬 합계 평균 {baseline:.1f}. 들림 {LIFT_RATIO:.0%}, 회복 {RECOVERY_RATIO:.0%}는 기존 임시값.',
@@ -103,7 +110,7 @@ def main() -> None:
     md += ['', '## 반복 구간 밖의 감지', '', '| JSON time_ms | 영상 환산(ms) | 구분 |','|---:|---:|---|']
     for row in outside: md.append('| '+' | '.join(map(str,row.values()))+' |')
     md += ['', '## 경계 사례와 기록 간격', '',
-           '9회차 시작은 50,367ms이며, 구간 밖 감지가 50,300ms에 있어 시작보다 67ms 빠릅니다. 정해진 반복 구간을 그대로 적용하면 9회차는 놓침입니다. 이 값을 맞음으로 바꾸기 위해 구간이나 동기 값을 조정하지 않았습니다.',
+           '9회차 시작은 50,367ms이며, 구간 밖 감지가 50,300ms에 있어 시작보다 67ms 빠릅니다. 리뷰에서 이 감지 후 회복 없이 압력이 계속 떨어지는 같은 하강임을 확인했으므로 결과는 경계(구간 시작 67ms 전 감지)로 표시합니다. 구간 안 감지와 구별하며 구간이나 동기 값을 조정하지 않았습니다.',
            f'압력 프레임 사이 최대 간격은 {max_gap}ms입니다. 기록 간격이 일정하지 않으며, 계산된 ms가 그만큼의 측정 정밀도를 보장하지 않습니다.',
            '0~2초의 기준 측정 뒤에도 단기 압력 하강이 있어, 전체 기록에서 처음 90% 이하가 된 시점을 시작 동작으로 쓰지 않았습니다. 기존 시험용 +4,655ms 보정도 재사용하지 않았습니다.']
     (args.output_dir/'l09_retake_calculation.md').write_text('\n'.join(md)+'\n',encoding='utf-8')

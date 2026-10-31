@@ -15,13 +15,14 @@ from src.domain.models.pressure import PressureFrame
 from src.domain.pressure.heel_lift import HeelLiftDetector
 
 BASELINE_MS = 2_000
-LIFT_RATIO = 0.50
-RECOVERY_RATIO = 0.80
+LIFT_RATIO = 0.50  # 임시값: 들림 기준 비율
+RECOVERY_RATIO = 0.80  # 임시값: 회복 기준 비율
 VIDEO_FPS = 60
 SYNC_DROP_RATIO = 0.90  # 임시 동기화값: 기준 합계보다 10% 낮아진 첫 프레임을 압력 하강 시점으로 봅니다.
 DEFAULT_JSON = Path(__file__).with_name("pressure_trial.json")
 
-# 실제 뒤꿈치가 닿는 영역으로 확인한 셀입니다.
+# 실제 뒤꿈치가 닿는 칸 중 스쿼트 중 센서 미끄러짐을 고려해 중앙에 가깝게 고른 부분 영역입니다.
+# 압력이 있는 모든 칸을 포함하는 방식이 아니므로 행 11은 이 선택 영역에서 제외했습니다.
 # 0부터 세는 행 9-10, 열 0-4 (표시상 10–11행, 1–5열)입니다.
 HEEL_CELLS = tuple((row, column) for row in (9, 10) for column in range(5))
 
