@@ -39,15 +39,17 @@ class AnalyzeSquat:
         self.repetitions, self.results = [], []
         try:
             poses = self._reader.read(video_path)
-        except OSError as error:
+            # 촬영 중 집계가 아니라 저장 영상 전체로 반복을 다시 정한다(D25)
+            self.repetitions = count_reps(poses.landmarks, source="final", side=self._side)
+            self.results = assess_repetitions(
+                poses.landmarks, self.repetitions,
+                width=poses.width, height=poses.height, side=self._side, criteria=self._criteria,
+            )
+        except (OSError, ValueError) as error:
+            # 영상을 못 읽거나 인식 결과가 모순되면 화면이 분석 중에 멈추지 않게 오류로 돌려준다
+            self.repetitions, self.results = [], []
             return Progress("error", 0, 0, f"저장 영상을 분석하지 못했습니다. ({error})")
 
-        # 촬영 중 집계가 아니라 저장 영상 전체로 반복을 다시 정한다(D25)
-        self.repetitions = count_reps(poses.landmarks, source="final", side=self._side)
-        self.results = assess_repetitions(
-            poses.landmarks, self.repetitions,
-            width=poses.width, height=poses.height, side=self._side, criteria=self._criteria,
-        )
         needs_retake = self._retake_policy.needs_retake(poses.landmarks, self.results, self._side)
         rep_count = sum(rep.complete for rep in self.repetitions)  # 완료에서는 확정한 완전한 반복 수(약속서 4절)
         video_ms = max((point.time_ms for point in poses.landmarks), default=0)

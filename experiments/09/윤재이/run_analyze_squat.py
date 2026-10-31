@@ -43,8 +43,9 @@ class FakeReader:
     hide_every를 주면 그 간격의 장면마다 가까운 쪽 관절의 visibility를 0으로 바꿔 가려진 영상을 흉내 낸다.
     """
 
-    def __init__(self, hide_every: int | None = None):
+    def __init__(self, hide_every: int | None = None, size: tuple[int, int] = (WIDTH, HEIGHT)):
         self._hide_every = hide_every
+        self._size = size
 
     def read(self, video_path):
         path = OUTPUTS / f"{video_path}_pose.csv"
@@ -57,7 +58,7 @@ class FakeReader:
                 if point.frame % self._hide_every and point.landmark in NEAR_SIDE else point
                 for point in landmarks
             ]
-        return SavedVideoPoses(WIDTH, HEIGHT, landmarks)
+        return SavedVideoPoses(*self._size, landmarks)
 
 
 def run(title, video_path, reader=None):
@@ -82,6 +83,8 @@ def main():
     # 장면 4개 중 3개에서 가까운 쪽 관절이 안 보이게 하면 보이는 장면이 25%라 재촬영 안내가 나와야 한다
     run("가까운 쪽 관절을 장면 4개 중 3개에서 가림", "01_normal", FakeReader(hide_every=4))
     run("영상을 열 수 없음", "없는_영상")
+    # 인식 결과가 모순되면(평가가 ValueError) 멈추지 않고 오류 상태로 끝나야 한다
+    run("영상 크기를 0으로 받음", "01_normal", FakeReader(size=(0, 0)))
 
 
 if __name__ == "__main__":
