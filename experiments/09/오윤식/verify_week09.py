@@ -116,6 +116,7 @@ class Week09Checks(unittest.TestCase):
         for source in metadata["sources"]:
             self.assertEqual(source["input_sha256"], hashlib.sha256(ROOT.joinpath(source["input"]).read_bytes()).hexdigest())
         self.assertFalse(metadata["accuracy_verified"])
+        self.assertTrue(metadata["measurement_name_shared_on_issue"])
 
     def test_all_generated_files_are_reproducible(self):
         before = {p.name: p.read_bytes() for p in OUTPUT.iterdir() if p.suffix in (".json", ".csv")}

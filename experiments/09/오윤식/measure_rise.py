@@ -78,7 +78,7 @@ def main():
                 "min_valid_ratio": CRITERIA.min_valid_ratio, "max_gap_ms": CRITERIA.max_gap_ms,
             },
             "proposed_measurement": {
-                "name": "max_hip_shoulder_rise_difference_ratio", "unit": "ratio",
+                "name": "hip_shoulder_rise_difference", "unit": "ratio",
             },
             "incomplete_repetitions": [asdict(rep) for rep in repetitions if not rep.complete],
             "results": rows,

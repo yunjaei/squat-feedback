@@ -34,7 +34,7 @@
     "item": "hip_shoulder_rise",
     "status": "good",
     "measurement": {
-      "name": "max_hip_shoulder_rise_difference_ratio",
+      "name": "hip_shoulder_rise_difference",
       "value": 0.0,
       "unit": "ratio"
     },
@@ -79,7 +79,7 @@
     "item": "hip_shoulder_rise",
     "status": "good",
     "measurement": {
-      "name": "max_hip_shoulder_rise_difference_ratio",
+      "name": "hip_shoulder_rise_difference",
       "value": 0.0,
       "unit": "ratio"
     },
@@ -124,7 +124,7 @@
     "item": "hip_shoulder_rise",
     "status": "good",
     "measurement": {
-      "name": "max_hip_shoulder_rise_difference_ratio",
+      "name": "hip_shoulder_rise_difference",
       "value": 0.004269478270307512,
       "unit": "ratio"
     },
@@ -169,7 +169,7 @@
     "item": "hip_shoulder_rise",
     "status": "good",
     "measurement": {
-      "name": "max_hip_shoulder_rise_difference_ratio",
+      "name": "hip_shoulder_rise_difference",
       "value": 0.004262384543052388,
       "unit": "ratio"
     },
@@ -214,7 +214,7 @@
     "item": "hip_shoulder_rise",
     "status": "good",
     "measurement": {
-      "name": "max_hip_shoulder_rise_difference_ratio",
+      "name": "hip_shoulder_rise_difference",
       "value": 0.0,
       "unit": "ratio"
     },

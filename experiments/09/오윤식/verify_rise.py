@@ -33,7 +33,7 @@ class RiseChecks(unittest.TestCase):
                                          criteria=TemporaryCriteria(hip_shoulder_rise_max=limit))
             self.assertEqual([r.item for r in results], ["depth", "trunk_lean", "hip_shoulder_rise"])
             self.assertEqual(results[-1].status, expected)
-            self.assertEqual(results[-1].measurement.name, "max_hip_shoulder_rise_difference_ratio")
+            self.assertEqual(results[-1].measurement.name, "hip_shoulder_rise_difference")
             self.assertEqual(results[-1].measurement.unit, "ratio")
             self.assertAlmostEqual(results[-1].measurement.value, 0.2)
             self.assertEqual(results[-1].evidence, measure(points, rep).evidence)

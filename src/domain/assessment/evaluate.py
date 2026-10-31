@@ -185,9 +185,10 @@ def assess_repetitions(
     """완전한 반복마다 depth·trunk_lean·hip_shoulder_rise 결과를 반환한다.
 
     호출 인수는 8주차와 같다. 기존 호출로 세 항목을 모두 평가한다.
-    heel_lift는 아직 구현하지 않았다. 상승 관계의 측정 이름은 #122 공유 전의 제안이다.
+    heel_lift는 아직 구현하지 않았다. 상승 관계는 #122 댓글로 공유했고 이름은 PR #127 리뷰에 맞췄다.
     영상 크기·신체 방향은 호출자가 명시한다. 구간은 임시로 시작 포함·끝 제외다.
-    bottom_ms를 두 항목의 극값 시각과 같다고 가정하지 않는다. 자동 대체·보간은 없다.
+    깊이·상체 기울기 두 항목은 bottom_ms를 각각의 극값 시각과 같다고 가정하지 않는다.
+    상승 관계는 bottom_ms를 기준으로 사용한다. 자동 대체·보간은 없다.
     구조가 모순된 입력은 ValueError, 관측 부족은 항목별 withheld로 구분한다.
     """
     _validate_settings(width, height, side, criteria)
@@ -211,7 +212,7 @@ def assess_repetitions(
                       else "어깨와 엉덩이를 함께 올려 보세요.")
             results.append(AssessmentResult(
                 rep.rep_index, "hip_shoulder_rise", status,
-                Measurement("max_hip_shoulder_rise_difference_ratio", diagnostic.value, "ratio"),
+                Measurement("hip_shoulder_rise_difference", diagnostic.value, "ratio"),
                 reason, diagnostic.evidence,
             ))
     return results

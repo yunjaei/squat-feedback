@@ -1,7 +1,7 @@
 """자동 반복 구간의 세 항목 평가와 8주차 대비 숫자 표를 저장한다.
 
 python -B -m experiments.09.오윤식.run_assessment
-측정 이름·단위는 #122 공유 전 제안이며 모든 판정 수치는 임시값이다.
+계산 방법·단위는 #122 댓글로 공유했고 측정 이름은 PR #127 리뷰에 맞췄다. 판정 수치는 임시값이다.
 """
 
 import csv
@@ -126,7 +126,7 @@ def main():
         "repetition_code_sha256": source_sha256(count_reps),
         "evaluation_code_sha256": source_sha256(assess_repetitions),
         "source_hash_newlines": "LF",
-        "measurement_name_shared_on_issue": False,
+        "measurement_name_shared_on_issue": True,
         "comparison_pairing": "영상 내 반복 순서. 동일 동작 대응은 영상으로 재확인하지 않음.",
         "accuracy_verified": False, "sources": sources,
     })

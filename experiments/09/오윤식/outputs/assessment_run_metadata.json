@@ -14,9 +14,9 @@
   },
   "repetition_method": "near_side",
   "repetition_code_sha256": "36f3102ef57b4ba89de892bd91893bb9a2fded0114742d7a9e06eec8e9ba1338",
-  "evaluation_code_sha256": "2e357d73acd16c5997b0c50b9e23d5073f9096a046621b8fcf182bdda93a9264",
+  "evaluation_code_sha256": "1b7f24697eb8f5152f446df6d9d9c61543bc90e7def105e1e5c9c1d92d1e62ee",
   "source_hash_newlines": "LF",
-  "measurement_name_shared_on_issue": false,
+  "measurement_name_shared_on_issue": true,
   "comparison_pairing": "영상 내 반복 순서. 동일 동작 대응은 영상으로 재확인하지 않음.",
   "accuracy_verified": false,
   "sources": [

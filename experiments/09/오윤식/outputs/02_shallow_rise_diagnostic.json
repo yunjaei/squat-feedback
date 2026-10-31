@@ -17,7 +17,7 @@
     "max_gap_ms": 200
   },
   "proposed_measurement": {
-    "name": "max_hip_shoulder_rise_difference_ratio",
+    "name": "hip_shoulder_rise_difference",
     "unit": "ratio"
   },
   "incomplete_repetitions": [],
