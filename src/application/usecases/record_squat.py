@@ -21,7 +21,7 @@ class RecordSquat:
     """화면(또는 bootstrap)이 start()를 한 번 부르고, 촬영 중인 동안 step()을 반복해 부른다.
 
     촬영을 마치면 state가 "analyzing"이 되고 video_path에 영상 위치가 남는다.
-    저장 영상 분석은 분석하기 UseCase가 이어받는다(아직 없음).
+    저장 영상 분석은 분석하기 UseCase(analyze_squat.py)가 video_path를 받아 이어받는다.
     뒤꿈치 들림 알림은 센서 판정 검증(L09) 뒤에 따로 붙인다(D15).
     """
 
