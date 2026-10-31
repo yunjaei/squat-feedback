@@ -9,6 +9,7 @@ import serial
 
 DEVICE_ID = "ID,HEEL_BUZZER,1"
 BAUD_RATE = 9600
+ACK_TIMEOUT_SECONDS = 0.5  # 임시값: ACK 대기를 500ms로 제한해 센서 기록이 오래 막히지 않게 합니다.
 
 
 class HeelBuzzer:
@@ -22,7 +23,7 @@ class HeelBuzzer:
         timeout: float = 0.1,
         identify_timeout: float = 5.0,
         identify_interval: float = 0.5,
-        ack_timeout: float = 0.5,
+        ack_timeout: float = ACK_TIMEOUT_SECONDS,
     ) -> None:
         self.port = port
         self.baudrate = baudrate
@@ -72,20 +73,32 @@ class HeelBuzzer:
         return False
 
     def send_heel_lift(self) -> bool:
-        """H를 한 번 보내고 ACK를 기다린다. 시간 초과 시 재전송하지 않는다."""
+        """H를 한 번 보내고 최대 500ms ACK를 기다린다. 시간 초과 시 재전송하지 않는다."""
         if not self.is_connected or self._connection is None:
             return False
 
+        connection = self._connection
+        original_timeout = connection.timeout
         try:
-            self._connection.write(b"H\n")
-            self._connection.flush()
+            connection.write(b"H\n")
+            connection.flush()
             deadline = time.monotonic() + self.ack_timeout
             while time.monotonic() < deadline:
-                response = self._connection.readline().decode("ascii", errors="replace").strip()
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    break
+                connection.timeout = min(self.timeout, remaining)
+                response = connection.readline().decode("ascii", errors="replace").strip()
                 if response == "ACK":
                     return True
         except (serial.SerialException, OSError):
             self.close()
+        finally:
+            if self._connection is connection and connection.is_open:
+                try:
+                    connection.timeout = original_timeout
+                except (serial.SerialException, OSError):
+                    self.close()
 
         return False
 
