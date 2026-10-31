@@ -1,0 +1,93 @@
+{
+  "python_version": "3.12.10",
+  "width": 1280,
+  "height": 720,
+  "side": "left",
+  "video_properties_verified": false,
+  "temporary_criteria": {
+    "depth_max": 0.08,
+    "trunk_max_deg": 40.0,
+    "min_visibility": 0.5,
+    "min_valid_ratio": 0.8,
+    "max_gap_ms": 200,
+    "hip_shoulder_rise_max": 0.1
+  },
+  "repetition_method": "near_side",
+  "repetition_code_sha256": "36f3102ef57b4ba89de892bd91893bb9a2fded0114742d7a9e06eec8e9ba1338",
+  "evaluation_code_sha256": "1b7f24697eb8f5152f446df6d9d9c61543bc90e7def105e1e5c9c1d92d1e62ee",
+  "source_hash_newlines": "LF",
+  "measurement_name_shared_on_issue": true,
+  "comparison_pairing": "영상 내 반복 순서. 동일 동작 대응은 영상으로 재확인하지 않음.",
+  "accuracy_verified": false,
+  "sources": [
+    {
+      "input": "experiments/06/노지연/outputs/01_normal_pose.csv",
+      "input_sha256": "3cff7bc39e930be26e8ebe3a3affb293b9e95e31c245d52ae946ea96a7238004",
+      "previous_result_sha256": "ab00625f9118b2c2b9c57e310d0dde2a223b9f671e67c235d6e65cc7fa760e33",
+      "manual_replay_exact_match": true,
+      "manual_complete_count": 4,
+      "automatic_complete_count": 4,
+      "automatic_incomplete_count": 0,
+      "ordinal_pairing_count_matches": true,
+      "assessment_count": 12,
+      "status_counts": {
+        "depth": {
+          "good": 4
+        },
+        "trunk_lean": {
+          "improve": 3,
+          "good": 1
+        },
+        "hip_shoulder_rise": {
+          "good": 4
+        }
+      }
+    },
+    {
+      "input": "experiments/06/노지연/outputs/02_shallow_pose.csv",
+      "input_sha256": "b850d73e31cbd3ef561ad75ad7d675d1302dcf41ca56914cc5f09412805991b9",
+      "previous_result_sha256": "d9a044c723505b95d8b744dbb7b12deca8e70ed73668971417679e37e7bf5e3a",
+      "manual_replay_exact_match": true,
+      "manual_complete_count": 5,
+      "automatic_complete_count": 5,
+      "automatic_incomplete_count": 0,
+      "ordinal_pairing_count_matches": true,
+      "assessment_count": 15,
+      "status_counts": {
+        "depth": {
+          "improve": 5
+        },
+        "trunk_lean": {
+          "good": 5
+        },
+        "hip_shoulder_rise": {
+          "good": 5
+        }
+      }
+    },
+    {
+      "input": "experiments/06/노지연/outputs/03_occluded_pose.csv",
+      "input_sha256": "a8966a599fbcbb4466d870153beb779180cf1af7ebe412a0b3230b0372db9c11",
+      "previous_result_sha256": "2babc5a3c40a05000a280439c965b3aaa7479be7ffca95a43077aed85cc8e925",
+      "manual_replay_exact_match": true,
+      "manual_complete_count": 3,
+      "automatic_complete_count": 3,
+      "automatic_incomplete_count": 0,
+      "ordinal_pairing_count_matches": true,
+      "assessment_count": 9,
+      "status_counts": {
+        "depth": {
+          "good": 2,
+          "improve": 1
+        },
+        "trunk_lean": {
+          "improve": 1,
+          "good": 2
+        },
+        "hip_shoulder_rise": {
+          "good": 3
+        }
+      }
+    }
+  ]
+}

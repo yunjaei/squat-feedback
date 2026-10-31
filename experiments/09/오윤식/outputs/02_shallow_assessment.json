@@ -1,0 +1,227 @@
+[
+  {
+    "rep_index": 1,
+    "item": "depth",
+    "status": "improve",
+    "measurement": {
+      "name": "hip_knee_y_difference",
+      "value": 0.11959399999999998,
+      "unit": "ratio"
+    },
+    "reason": "엉덩이를 조금 더 내려 보세요.",
+    "evidence": {
+      "start_ms": 2002,
+      "end_ms": 2402
+    }
+  },
+  {
+    "rep_index": 1,
+    "item": "trunk_lean",
+    "status": "good",
+    "measurement": {
+      "name": "trunk_angle_from_vertical",
+      "value": 22.017209204359897,
+      "unit": "deg"
+    },
+    "reason": "상체 기울기가 적절했습니다.",
+    "evidence": {
+      "start_ms": 1268,
+      "end_ms": 1668
+    }
+  },
+  {
+    "rep_index": 1,
+    "item": "hip_shoulder_rise",
+    "status": "good",
+    "measurement": {
+      "name": "hip_shoulder_rise_difference",
+      "value": 0.0,
+      "unit": "ratio"
+    },
+    "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+    "evidence": {
+      "start_ms": 2169,
+      "end_ms": 2369
+    }
+  },
+  {
+    "rep_index": 2,
+    "item": "depth",
+    "status": "improve",
+    "measurement": {
+      "name": "hip_knee_y_difference",
+      "value": 0.118004,
+      "unit": "ratio"
+    },
+    "reason": "엉덩이를 조금 더 내려 보세요.",
+    "evidence": {
+      "start_ms": 6540,
+      "end_ms": 6940
+    }
+  },
+  {
+    "rep_index": 2,
+    "item": "trunk_lean",
+    "status": "good",
+    "measurement": {
+      "name": "trunk_angle_from_vertical",
+      "value": 19.93802175128649,
+      "unit": "deg"
+    },
+    "reason": "상체 기울기가 적절했습니다.",
+    "evidence": {
+      "start_ms": 6540,
+      "end_ms": 6940
+    }
+  },
+  {
+    "rep_index": 2,
+    "item": "hip_shoulder_rise",
+    "status": "good",
+    "measurement": {
+      "name": "hip_shoulder_rise_difference",
+      "value": 0.0,
+      "unit": "ratio"
+    },
+    "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+    "evidence": {
+      "start_ms": 6773,
+      "end_ms": 6973
+    }
+  },
+  {
+    "rep_index": 3,
+    "item": "depth",
+    "status": "improve",
+    "measurement": {
+      "name": "hip_knee_y_difference",
+      "value": 0.11918899999999999,
+      "unit": "ratio"
+    },
+    "reason": "엉덩이를 조금 더 내려 보세요.",
+    "evidence": {
+      "start_ms": 10644,
+      "end_ms": 11044
+    }
+  },
+  {
+    "rep_index": 3,
+    "item": "trunk_lean",
+    "status": "good",
+    "measurement": {
+      "name": "trunk_angle_from_vertical",
+      "value": 21.797099477785423,
+      "unit": "deg"
+    },
+    "reason": "상체 기울기가 적절했습니다.",
+    "evidence": {
+      "start_ms": 10778,
+      "end_ms": 11178
+    }
+  },
+  {
+    "rep_index": 3,
+    "item": "hip_shoulder_rise",
+    "status": "good",
+    "measurement": {
+      "name": "hip_shoulder_rise_difference",
+      "value": 0.004269478270307512,
+      "unit": "ratio"
+    },
+    "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+    "evidence": {
+      "start_ms": 10878,
+      "end_ms": 11111
+    }
+  },
+  {
+    "rep_index": 4,
+    "item": "depth",
+    "status": "improve",
+    "measurement": {
+      "name": "hip_knee_y_difference",
+      "value": 0.10752899999999999,
+      "unit": "ratio"
+    },
+    "reason": "엉덩이를 조금 더 내려 보세요.",
+    "evidence": {
+      "start_ms": 15115,
+      "end_ms": 15515
+    }
+  },
+  {
+    "rep_index": 4,
+    "item": "trunk_lean",
+    "status": "good",
+    "measurement": {
+      "name": "trunk_angle_from_vertical",
+      "value": 24.023681168313196,
+      "unit": "deg"
+    },
+    "reason": "상체 기울기가 적절했습니다.",
+    "evidence": {
+      "start_ms": 15115,
+      "end_ms": 15515
+    }
+  },
+  {
+    "rep_index": 4,
+    "item": "hip_shoulder_rise",
+    "status": "good",
+    "measurement": {
+      "name": "hip_shoulder_rise_difference",
+      "value": 0.004262384543052388,
+      "unit": "ratio"
+    },
+    "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+    "evidence": {
+      "start_ms": 15416,
+      "end_ms": 15816
+    }
+  },
+  {
+    "rep_index": 5,
+    "item": "depth",
+    "status": "improve",
+    "measurement": {
+      "name": "hip_knee_y_difference",
+      "value": 0.11560799999999993,
+      "unit": "ratio"
+    },
+    "reason": "엉덩이를 조금 더 내려 보세요.",
+    "evidence": {
+      "start_ms": 19653,
+      "end_ms": 20053
+    }
+  },
+  {
+    "rep_index": 5,
+    "item": "trunk_lean",
+    "status": "good",
+    "measurement": {
+      "name": "trunk_angle_from_vertical",
+      "value": 25.808022459427967,
+      "unit": "deg"
+    },
+    "reason": "상체 기울기가 적절했습니다.",
+    "evidence": {
+      "start_ms": 19920,
+      "end_ms": 20320
+    }
+  },
+  {
+    "rep_index": 5,
+    "item": "hip_shoulder_rise",
+    "status": "good",
+    "measurement": {
+      "name": "hip_shoulder_rise_difference",
+      "value": 0.0,
+      "unit": "ratio"
+    },
+    "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+    "evidence": {
+      "start_ms": 20187,
+      "end_ms": 20387
+    }
+  }
+]
