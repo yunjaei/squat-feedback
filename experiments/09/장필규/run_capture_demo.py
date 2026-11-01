@@ -142,27 +142,35 @@ class FakeRecorder:
         return str(self.video_path) if self.video_path is not None else ""
 
 
-def _append_result(
+def _save_result(
     scenario: str, progress: dict, camera: FakeCamera, output_path: Path
 ) -> None:
-    has_header = output_path.exists()
-    with output_path.open("a", encoding="utf-8-sig", newline="") as file:
+    fieldnames = ("scenario", "state", "rep_count", "elapsed_ms", "frames_read", "message")
+    results: dict[str, dict[str, str]] = {}
+    if output_path.exists():
+        with output_path.open("r", encoding="utf-8-sig", newline="") as file:
+            for row in csv.DictReader(file):
+                if row.get("scenario") in {"auto", "manual", "error"}:
+                    results[row["scenario"]] = row
+
+    results[scenario] = {
+        "scenario": scenario,
+        "state": progress["state"],
+        "rep_count": str(progress["rep_count"]),
+        "elapsed_ms": str(progress["elapsed_ms"]),
+        "frames_read": str(camera.frames_read),
+        "message": progress.get("message") or "",
+    }
+
+    with output_path.open("w", encoding="utf-8-sig", newline="") as file:
         writer = csv.DictWriter(
             file,
-            fieldnames=("scenario", "state", "rep_count", "elapsed_ms", "frames_read", "message"),
+            fieldnames=fieldnames,
         )
-        if not has_header:
-            writer.writeheader()
-        writer.writerow(
-            {
-                "scenario": scenario,
-                "state": progress["state"],
-                "rep_count": progress["rep_count"],
-                "elapsed_ms": progress["elapsed_ms"],
-                "frames_read": camera.frames_read,
-                "message": progress.get("message") or "",
-            }
-        )
+        writer.writeheader()
+        for key in ("auto", "manual", "error"):
+            if key in results:
+                writer.writerow(results[key])
 
 
 def main() -> int:
@@ -193,7 +201,7 @@ def main() -> int:
     recorder = FakeRecorder(args.video)
 
     if args.scenario == "auto":
-        # 임시값: 샘플 평가 2회와 맞춰 자동 종료를 빠르게 확인한다.
+        # 임시값: 자동 종료를 빠르게 확인하려고 목표 횟수를 2회로 줄인다.
         policy = StopPolicy(target_reps=2, grace_ms=400)
     elif args.scenario == "manual":
         # 임시값: 버튼 종료를 시험하도록 자동 반복 종료를 늦춘다.
@@ -224,7 +232,7 @@ def main() -> int:
         if state == "recording":
             logged_terminal_state = None
         elif state in {"analyzing", "error"} and logged_terminal_state != state:
-            _append_result(args.scenario, progress, camera, results_path)
+            _save_result(args.scenario, progress, camera, results_path)
             logged_terminal_state = state
 
     def show_assessment(payload: tuple[dict, str | None]) -> None:
