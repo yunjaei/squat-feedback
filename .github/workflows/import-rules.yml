@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   import-rules:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest(26.04)에는 Python 3.12.10 설치 파일이 없어 고정한다
     steps:
       - name: 코드 받기
         uses: actions/checkout@v4
