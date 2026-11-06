@@ -6,7 +6,11 @@ from src.domain.models.pressure import PressureFrame
 
 
 class PressureSource(Protocol):
-    """압력 센서 실시간 수신. 구현은 adapters/pressure."""
+    """압력 센서 실시간 수신. 구현은 adapters/pressure.
+
+    open()·start()·read()는 아래 적은 OSError 말고 다른 오류를 내지 않는다. 형식이 틀린 패킷 같은
+    값 하나의 문제는 그 값을 버리고 다음 값을 기다린다. 다른 라이브러리 오류는 OSError로 바꿔 넘긴다.
+    """
 
     def open(self) -> None:
         """센서에 연결한다. 연결할 수 없으면 OSError를 일으킨다."""

@@ -3,6 +3,8 @@
 녹화·자세 인식과 따로 도는 흐름(threading)에서 실행한다(아키텍처 2절). 압력 읽기(최대 100ms)나
 부저 ACK 대기(최대 500ms) 때문에 녹화가 멈추지 않게 하려는 것이다.
 센서나 부저가 없거나 끊겨도 예외를 밖으로 내지 않는다. 촬영은 알림 없이 계속한다(D36).
+규약은 OSError만 내기로 했지만, 어댑터 실수로 다른 오류가 나도 촬영이 멈추지 않게 모든 오류를 잡아
+알림만 끄고 이유를 message에 남긴다(아키텍처 5절: 알림 장치 문제를 따로 표시).
 
 쓰는 순서:
 1. 실행 파일(bootstrap)이 프로그램을 켤 때 prepare()를 한 번 부른다. 부저 연결은 아두이노 재시작 때문에
@@ -89,14 +91,19 @@ class HeelLiftAlert:
         try:
             self._source.open()
             self._sensor_ready = True
-        except OSError as error:
+        except Exception as error:  # 규약은 OSError뿐이지만 어댑터 실수도 막는다
             self._sensor_ready = False
-            self._setup_message = f"압력 센서에 연결하지 못해 뒤꿈치 들림 알림 없이 촬영합니다. ({error})"
+            self._setup_message = f"압력 센서에 연결하지 못해 뒤꿈치 들림 알림 없이 촬영합니다. ({_describe(error)})"
             return False
         if self._buzzer is not None:
-            self._buzzer_ready = self._buzzer.connect()
-            if not self._buzzer_ready:
-                self._setup_message = "부저에 연결하지 못해 소리 없이 뒤꿈치 들림만 기록합니다."
+            try:
+                self._buzzer_ready = self._buzzer.connect() is True
+            except Exception as error:
+                self._buzzer_ready = False
+                self._setup_message = f"부저에 연결하지 못해 소리 없이 뒤꿈치 들림만 기록합니다. ({_describe(error)})"
+            else:
+                if not self._buzzer_ready:
+                    self._setup_message = "부저에 연결하지 못해 소리 없이 뒤꿈치 들림만 기록합니다."
         return True
 
     def start(self, origin_ns: int) -> None:
@@ -108,8 +115,8 @@ class HeelLiftAlert:
             return
         try:
             self._source.start(origin_ns)
-        except OSError as error:
-            run.message = f"압력 기록을 시작하지 못해 뒤꿈치 들림 알림 없이 촬영합니다. ({error})"
+        except Exception as error:  # 촬영하기의 step()까지 오류가 올라가 녹화가 멈추지 않게 한다
+            run.message = f"압력 기록을 시작하지 못해 뒤꿈치 들림 알림 없이 촬영합니다. ({_describe(error)})"
             return
         self._thread = threading.Thread(target=self._run, args=(run,), name="heel-lift-alert", daemon=True)
         self._thread.start()
@@ -127,9 +134,13 @@ class HeelLiftAlert:
     def close(self) -> None:
         """흐름을 멈추고 센서·부저를 닫는다. 여러 번 불러도 된다."""
         self.stop()
-        self._source.close()
-        if self._buzzer is not None:
-            self._buzzer.close()
+        for device in (self._source, self._buzzer):
+            if device is None:
+                continue
+            try:
+                device.close()
+            except Exception:  # 프로그램을 끄는 중이라 닫기 실패는 무시한다
+                pass
         self._sensor_ready = self._buzzer_ready = False
 
     def _run(self, run: _Run) -> None:
@@ -141,7 +152,10 @@ class HeelLiftAlert:
             try:
                 frame = self._source.read()
             except OSError as error:
-                run.message = f"압력 센서 연결이 끊겨 뒤꿈치 들림 알림을 멈췄습니다. ({error})"
+                run.message = f"압력 센서 연결이 끊겨 뒤꿈치 들림 알림을 멈췄습니다. ({_describe(error)})"
+                return
+            except Exception as error:  # 규약 밖의 오류. 흐름이 조용히 죽지 않게 이유를 남긴다
+                run.message = f"압력 센서에서 알 수 없는 오류가 나 뒤꿈치 들림 알림을 멈췄습니다. ({_describe(error)})"
                 return
             if frame is None or run.stop_event.is_set():  # 기다리는 동안 멈추라고 했으면 기록하지 않는다
                 continue
@@ -161,5 +175,17 @@ class HeelLiftAlert:
                     continue
             if detector.update(value):
                 run.lift_ms.append(frame.time_ms)
-                if self._buzzer_ready and self._buzzer is not None and self._buzzer.send_heel_lift():
-                    run.acked_ms.append(frame.time_ms)
+                if self._buzzer_ready and self._buzzer is not None:
+                    try:
+                        if self._buzzer.send_heel_lift() is True:
+                            run.acked_ms.append(frame.time_ms)
+                    except Exception as error:  # 규약 밖의 오류. 소리만 끄고 기록·감지는 계속한다
+                        self._buzzer_ready = False  # 다음 촬영에도 부저를 쓰지 않으므로 안내도 이어서 남긴다
+                        self._setup_message = run.message = (
+                            f"부저에서 오류가 나 이후로는 소리 없이 뒤꿈치 들림만 기록합니다. ({_describe(error)})"
+                        )
+
+
+def _describe(error: Exception) -> str:
+    """안내 문구에 붙일 오류 설명. 오류 종류도 함께 적어 11주차에 원인을 찾기 쉽게 한다."""
+    return f"{type(error).__name__}: {error}"
