@@ -15,6 +15,7 @@ class PressureSource(Protocol):
         """time.monotonic_ns() 값 origin_ns를 0ms로 두고 기록을 시작한다.
 
         촬영하기는 녹화 첫 장면을 받은 순간을 넘긴다(D39). 이 뒤에 받은 값만 read()가 돌려준다.
+        open()은 프로그램을 켤 때 한 번, start()는 촬영마다 부른다. 다시 부르면 그 전에 받은 값은 버린다.
         """
 
     def read(self) -> PressureFrame | None:
