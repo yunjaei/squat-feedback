@@ -14,6 +14,7 @@ from src.adapters.pressure.json_recorder import PressureJsonRecorder
 from src.adapters.pressure.snowforce_tcp import SnowForceTcpReceiver
 from src.domain.models.pressure import PressureFrame
 from src.domain.pressure.heel_lift import HeelLiftDetector
+from src.domain.pressure.pressure_value import calculate_pressure_sum
 
 
 SNOWFORCE_HOST = "127.0.0.1"
@@ -23,8 +24,8 @@ DEFAULT_JSON = Path(__file__).with_name("pressure_capture.json")
 
 
 def pressure_score(frame: PressureFrame) -> int:
-    """임시 판정값으로 원시 압력 행렬의 합계를 계산합니다."""
-    return sum(frame.values)
+    """D40의 전체 행렬 합계 계산을 도메인에 맡깁니다."""
+    return calculate_pressure_sum(frame)
 
 
 def choose_buzzer() -> HeelBuzzer | None:
@@ -62,6 +63,7 @@ def record_live(output: Path) -> None:
     """실시간 행렬을 JSON으로 저장하고 임시 들림 판정을 실행합니다."""
     buzzer = choose_buzzer()
     recorder = PressureJsonRecorder()
+    # 임시값: 들림 50%·회복 80%는 기존 비율을 유지합니다.
     detector = HeelLiftDetector(lift_ratio=0.50, recovery_ratio=0.80)
     baseline_samples: list[int] = []
     calibrated = False
@@ -136,6 +138,7 @@ def replay(path: Path) -> None:
     if not baseline_frames:
         raise ValueError("처음 2초 안에 기준 압력 프레임이 없습니다.")
 
+    # 임시값: 들림 50%·회복 80%는 기존 비율을 유지합니다.
     detector = HeelLiftDetector(lift_ratio=0.50, recovery_ratio=0.80)
     baseline = detector.calibrate(pressure_score(frame) for frame in baseline_frames)
     events: list[int] = []
