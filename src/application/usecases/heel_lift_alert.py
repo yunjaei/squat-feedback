@@ -43,6 +43,30 @@ class HeelLiftSummary:
     message: str | None  # 알림이 꺼졌거나 도중에 멈춘 이유. 문제가 없으면 None
 
 
+class _Run:
+    """촬영 한 번의 알림 흐름이 쓰는 멈춤 신호와 기록. 촬영마다 새로 만든다.
+
+    지난 촬영의 흐름이 늦게 끝나도 자기 신호만 보고 멈추고, 이번 촬영의 기록을 건드리지 않게 하려는 것이다.
+    """
+
+    def __init__(self, message: str | None) -> None:
+        self.stop_event = threading.Event()
+        self.frames: list[PressureFrame] = []
+        self.baseline: float | None = None
+        self.lift_ms: list[int] = []
+        self.acked_ms: list[int] = []
+        self.message = message
+
+    def summary(self) -> HeelLiftSummary:
+        return HeelLiftSummary(
+            frames=tuple(self.frames),
+            baseline=self.baseline,
+            lift_ms=tuple(self.lift_ms),
+            acked_ms=tuple(self.acked_ms),
+            message=self.message,
+        )
+
+
 class HeelLiftAlert:
     def __init__(
         self,
@@ -57,8 +81,7 @@ class HeelLiftAlert:
         self._buzzer_ready = False
         self._setup_message: str | None = None
         self._thread: threading.Thread | None = None
-        self._stop_event = threading.Event()
-        self._reset()
+        self._run_state = _Run(None)
 
     def prepare(self) -> bool:
         """센서와 부저를 연결한다. 센서가 연결되면 True. 부저 연결 실패는 알림 소리만 빠진다."""
@@ -79,33 +102,27 @@ class HeelLiftAlert:
     def start(self, origin_ns: int) -> None:
         """origin_ns(녹화 첫 장면을 받은 순간의 time.monotonic_ns())를 0ms로 두고 알림 흐름을 시작한다."""
         self.stop()  # 지난 촬영의 흐름이 남아 있으면 먼저 멈춘다
-        self._reset()
-        self._message = self._setup_message
+        run = _Run(self._setup_message)
+        self._run_state = run
         if not self._sensor_ready:
             return
         try:
             self._source.start(origin_ns)
         except OSError as error:
-            self._message = f"압력 기록을 시작하지 못해 뒤꿈치 들림 알림 없이 촬영합니다. ({error})"
+            run.message = f"압력 기록을 시작하지 못해 뒤꿈치 들림 알림 없이 촬영합니다. ({error})"
             return
-        self._stop_event.clear()
-        self._thread = threading.Thread(target=self._run, name="heel-lift-alert", daemon=True)
+        self._thread = threading.Thread(target=self._run, args=(run,), name="heel-lift-alert", daemon=True)
         self._thread.start()
 
     def stop(self) -> HeelLiftSummary:
         """알림 흐름을 멈추고 이번 촬영의 결과를 돌려준다. 장치는 닫지 않는다(다음 촬영에 다시 쓴다)."""
+        run = self._run_state
+        run.stop_event.set()
         thread = self._thread
         if thread is not None:
-            self._stop_event.set()
-            thread.join(_STOP_WAIT_SECONDS)
+            thread.join(_STOP_WAIT_SECONDS)  # 시간 안에 안 끝나도 그 흐름은 자기 신호를 보고 곧 멈춘다
             self._thread = None
-        return HeelLiftSummary(
-            frames=tuple(self._frames),
-            baseline=self._baseline,
-            lift_ms=tuple(self._lift_ms),
-            acked_ms=tuple(self._acked_ms),
-            message=self._message,
-        )
+        return run.summary()
 
     def close(self) -> None:
         """흐름을 멈추고 센서·부저를 닫는다. 여러 번 불러도 된다."""
@@ -115,41 +132,34 @@ class HeelLiftAlert:
             self._buzzer.close()
         self._sensor_ready = self._buzzer_ready = False
 
-    def _reset(self) -> None:
-        self._frames: list[PressureFrame] = []
-        self._baseline: float | None = None
-        self._lift_ms: list[int] = []
-        self._acked_ms: list[int] = []
-        self._message: str | None = None
-
-    def _run(self) -> None:
-        """따로 도는 흐름. 받은 값은 모두 기록하고, 기준값을 잰 뒤부터 들림을 판정한다."""
+    def _run(self, run: _Run) -> None:
+        """따로 도는 흐름. 받은 값은 모두 run에 기록하고, 기준값을 잰 뒤부터 들림을 판정한다."""
         detector = HeelLiftDetector()  # 임시값: 기준값의 50% 이하면 들림, 80% 이상이면 다음 알림 준비
         baseline_values: list[int] = []
         detecting = True  # 기준값을 잴 수 없으면 기록만 계속한다(L15 채점에는 기록이 필요하다)
-        while not self._stop_event.is_set():
+        while not run.stop_event.is_set():
             try:
                 frame = self._source.read()
             except OSError as error:
-                self._message = f"압력 센서 연결이 끊겨 뒤꿈치 들림 알림을 멈췄습니다. ({error})"
+                run.message = f"압력 센서 연결이 끊겨 뒤꿈치 들림 알림을 멈췄습니다. ({error})"
                 return
-            if frame is None:
+            if frame is None or run.stop_event.is_set():  # 기다리는 동안 멈추라고 했으면 기록하지 않는다
                 continue
-            self._frames.append(frame)
+            run.frames.append(frame)
             if not detecting:
                 continue
             value = heel_pressure(frame)
-            if self._baseline is None:
+            if run.baseline is None:
                 if frame.time_ms < self._baseline_ms:
                     baseline_values.append(value)
                     continue
                 try:
-                    self._baseline = detector.calibrate(baseline_values)
+                    run.baseline = detector.calibrate(baseline_values)
                 except ValueError as error:  # 처음 2초에 값이 없었거나 합계가 0(센서 위에 서 있지 않음)
-                    self._message = f"본인 기준값을 재지 못해 뒤꿈치 들림 알림 없이 기록만 합니다. ({error})"
+                    run.message = f"본인 기준값을 재지 못해 뒤꿈치 들림 알림 없이 기록만 합니다. ({error})"
                     detecting = False
                     continue
             if detector.update(value):
-                self._lift_ms.append(frame.time_ms)
+                run.lift_ms.append(frame.time_ms)
                 if self._buzzer_ready and self._buzzer is not None and self._buzzer.send_heel_lift():
-                    self._acked_ms.append(frame.time_ms)
+                    run.acked_ms.append(frame.time_ms)

@@ -5,6 +5,7 @@
    (l09_retake_calculation.json의 sensor_events_json_ms)과 같은지 본다. 기다리지 않고 바로 재생한다.
 2. 센서·부저가 없거나 끊기는 경우에도 예외 없이 끝나는지 본다(D36).
 3. 촬영하기(RecordSquat)에 붙였을 때 첫 장면에서 시작하고 촬영이 끝나면 멈추는지 본다.
+4. 지난 촬영의 흐름이 stop()의 기다림보다 늦게 끝나도 다음 촬영의 기록·부저와 섞이지 않는지 본다.
 """
 
 import json
@@ -20,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.application.policies.stop_policy import StopPolicy
 from src.application.ports.capture import VideoFrame
+import src.application.usecases.heel_lift_alert as heel_lift_alert
 from src.application.usecases.heel_lift_alert import HeelLiftAlert
 from src.application.usecases.record_squat import RecordSquat
 from src.domain.models.pressure import PressureFrame
@@ -34,6 +36,7 @@ class ReplaySource:
 
     def __init__(self, frames, *, fail_open=False, fail_after=None):
         self._frames = frames
+        self.delay = 0.0  # read()가 이만큼 늦게 돌아온다(규약보다 오래 기다리는 어댑터 흉내)
         self._fail_open = fail_open
         self._fail_after = fail_after  # 이만큼 내보낸 뒤 연결이 끊긴 것처럼 OSError
         self.finished = threading.Event()
@@ -50,6 +53,8 @@ class ReplaySource:
         self.finished.clear()
 
     def read(self):
+        if self.delay:
+            time.sleep(self.delay)
         if self._fail_after is not None and self._index >= self._fail_after:
             self.finished.set()
             raise OSError("가짜 센서: 연결 끊김")
@@ -181,12 +186,40 @@ def check_record_squat(frames):
         alert.close()
 
 
+def check_late_stop(frames):
+    heel_lift_alert._STOP_WAIT_SECONDS = 0.05  # 확인용으로 기다림을 짧게 줄여 늦게 끝나는 흐름을 만든다
+    source = ReplaySource(frames)
+    buzzer = FakeBuzzer()
+    alert = HeelLiftAlert(source, buzzer)
+    alert.prepare()
+    source.delay = 0.3
+    alert.start(time.monotonic_ns())
+    time.sleep(0.1)
+    first = alert.stop()  # 지난 흐름은 아직 read() 안에서 기다리는 중
+    old_threads = [t for t in threading.enumerate() if t.name == "heel-lift-alert"]
+    source.delay = 0.0
+    alert.start(time.monotonic_ns())
+    source.finished.wait(5)
+    second = alert.stop()
+    for thread in old_threads:
+        thread.join(1)
+    times = [frame.time_ms for frame in second.frames]
+    print(f"[지난 흐름이 늦게 끝남] 첫 촬영 stop() 때 흐름이 남아 있었음: {bool(old_threads)}, "
+          f"그 흐름이 결국 멈춤: {not any(t.is_alive() for t in old_threads)}")
+    print(f"    둘째 촬영 압력 {len(second.frames)}장(원본 {len(frames)}장), 시각이 겹치거나 거꾸로 된 곳 없음: "
+          f"{all(a < b for a, b in zip(times, times[1:]))}, 감지 {len(second.lift_ms)}번, "
+          f"부저 보냄 {buzzer.sent}번(첫 촬영 {len(first.lift_ms)}번 포함)")
+    alert.close()
+    heel_lift_alert._STOP_WAIT_SECONDS = 2.0
+
+
 def main():
     records = json.loads((L09 / "pressure_l09_retake.json").read_text(encoding="utf-8"))
     frames = [PressureFrame.from_dict(record) for record in records]
     check_l09(frames)
     check_failures(frames)
     check_record_squat(frames)
+    check_late_stop(frames)
 
 
 if __name__ == "__main__":
