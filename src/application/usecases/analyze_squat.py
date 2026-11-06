@@ -4,6 +4,7 @@ from typing import Literal
 
 from src.application.policies.retake_policy import RETAKE_MESSAGE, RetakePolicy
 from src.application.ports.analysis import SavedVideoPoseReader
+from src.application.usecases.analysis_report import AnalysisReport
 from src.application.usecases.progress import Progress
 from src.domain.assessment.evaluate import TemporaryCriteria, assess_repetitions
 from src.domain.models.assessment import AssessmentResult
@@ -16,6 +17,7 @@ class AnalyzeSquat:
 
     화면은 run()을 QThread에서 부르고 돌려받은 진행 상태만 표시한다(D39).
     분석을 마치면 state가 "done"이 되고 repetitions·results에 최종 반복과 평가가 남는다.
+    결과 화면에 넘길 묶음은 run() 뒤에 report()로 받는다(약속서 8절).
     결과 저장(Repository)은 Q13 결정 뒤에 붙인다.
     """
 
@@ -34,8 +36,21 @@ class AnalyzeSquat:
         self._retake_policy = retake_policy
         self.repetitions: list[Repetition] = []
         self.results: list[AssessmentResult] = []
+        self._video_path: str | None = None
+        self._progress: Progress | None = None
 
     def run(self, video_path: str) -> Progress:
+        self._progress = self._analyze(video_path)
+        self._video_path = video_path if self._progress.state == "done" else None
+        return self._progress
+
+    def report(self) -> AnalysisReport:
+        """마지막 run()의 결과 묶음. run() 전에 부르면 ValueError."""
+        if self._progress is None:
+            raise ValueError("run()을 먼저 불러야 합니다")
+        return AnalysisReport(self._progress, self._video_path, tuple(self.repetitions), tuple(self.results))
+
+    def _analyze(self, video_path: str) -> Progress:
         self.repetitions, self.results = [], []
         try:
             poses = self._reader.read(video_path)

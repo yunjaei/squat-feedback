@@ -1,0 +1,14 @@
+{
+  "progress": {"state": "done", "rep_count": 2, "elapsed_ms": 7200, "message": null},
+  "video_path": "recordings/sample.mp4",
+  "repetitions": [
+    {"rep_index": 1, "start_ms": 1200, "bottom_ms": 2300, "end_ms": 3400, "complete": true, "source": "final"},
+    {"rep_index": 2, "start_ms": 3900, "bottom_ms": 5000, "end_ms": 6100, "complete": true, "source": "final"},
+    {"rep_index": 3, "start_ms": 6600, "bottom_ms": null, "end_ms": null, "complete": false, "source": "final"}
+  ],
+  "assessments": [
+    {"rep_index": 1, "item": "depth", "status": "good", "measurement": {"name": "hip_knee_y_difference", "value": 0.01, "unit": "ratio"}, "reason": "엉덩이가 무릎과 거의 같은 높이까지 내려갔습니다.", "evidence": {"start_ms": 1200, "end_ms": 3400}},
+    {"rep_index": 1, "item": "hip_shoulder_rise", "status": "good", "measurement": {"name": "hip_shoulder_rise_difference", "value": 0.03, "unit": "ratio"}, "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.", "evidence": {"start_ms": 2600, "end_ms": 3000}},
+    {"rep_index": 1, "item": "heel_lift", "status": "withheld", "measurement": null, "reason": "뒤꿈치가 화면에서 잘 보이지 않아 판단하지 못했습니다.", "evidence": {"start_ms": 1200, "end_ms": 3400}}
+  ]
+}

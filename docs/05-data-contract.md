@@ -125,6 +125,7 @@ USB 시리얼 9600bps, 한 줄(`\n`)에 메시지 하나. 아두이노 `Serial.p
 - `ACK`가 오지 않은 `H`는 다시 보내지 않는다.
 - 장치가 응답하지 않거나 연결이 끊기면 그 촬영은 부저 없이 계속한다.
 - `ACK` 대기 시간 같은 수치는 개발하며 정한다(L01).
+- 응용은 부저 규약 `Buzzer`(`application/ports/pressure.py`)로 부른다. `connect()`는 ID 응답을 확인하면 `True`, `send_heel_lift()`는 `H`를 한 번 보내고 `ACK`를 받으면 `True`다. 둘 다 실패해도 예외를 일으키지 않고 `False`를 돌려준다.
 
 ## 6. 압력 값 — 압력 센서 어댑터 → 뒤꿈치 들림 판정
 
@@ -138,7 +139,9 @@ USB 시리얼 9600bps, 한 줄(`\n`)에 메시지 하나. 아두이노 `Serial.p
 
 - 받지 못한 값은 0으로 채우지 않고 **기록을 만들지 않는다**(1절의 "처리하지 않은 장면은 줄이 없다"와 같은 방식). 실제 측정값 0과 수신 누락을 섞지 않기 위해서다.
 - 녹화 없이 센서만 시험할 때는 수집 시작을 0으로 둔다.
-- 녹화 전에 잰 값(본인 기준값 등)을 다루는 방법과 영상 시각과 맞추는 방법(시작 동작, D16)은 구현하며 정한다.
+- 응용은 압력 수신 규약 `PressureSource`(`application/ports/pressure.py`)로 받는다. 촬영하기가 녹화 첫 장면을 받은 순간의 `time.monotonic_ns()` 값을 `start(origin_ns)`로 넘기고, 어댑터는 그 순간을 0으로 `time_ms`를 매긴다(D39). `start()` 전에 받은 값은 넘기지 않는다. 그래서 본인 기준값은 녹화를 시작한 뒤 가만히 선 구간으로 잰다(L09와 같은 방식).
+- `read()`는 새 값을 최대 100ms(임시값) 기다리고, 없으면 `None`을 돌려준다. 쌓인 값이 여러 장이면 받은 순서대로 한 장씩 돌려준다. `OSError`는 연결이 닫히거나 끊겼을 때만 일으키고, 값이 늦게 오는 것은 끊김으로 보지 않는다. 들림 알림은 녹화와 따로 돌기 때문에, 기다림에 끝이 있어야 촬영이 끝날 때 알림 흐름도 멈출 수 있다.
+- 영상 시각과 맞추는 방법(시작 동작, D16)은 구현하며 정한다.
 
 ## 7. 영상 프레임 — 영상 입력 → 자세 인식·촬영 관리
 
@@ -153,3 +156,29 @@ USB 시리얼 9600bps, 한 줄(`\n`)에 메시지 하나. 아두이노 `Serial.p
 
 - MediaPipe에 넣기 전 RGB로 바꾸는 일은 자세 인식(`adapters/pose`)이 맡는다.
 - `frame`은 자세 인식을 했는지와 상관없이 카메라에서 받은 장면마다 1씩 늘린다. 그래야 1절의 "처리하지 않은 장면"을 번호가 빈 곳으로 알아볼 수 있다.
+
+## 8. 화면용 형식 — 촬영하기·분석하기 → 화면
+
+화면은 `application.usecases`만 import하고 `cv2`·`numpy`를 쓰지 않으므로, 응용이 아래 형식으로 바꿔 넘긴다. 프로그램 안에서만 넘기는 데이터다.
+
+**미리보기** (`usecases/preview.py`의 `PreviewFrame`): 촬영 중 `RecordSquat.latest_preview()`가 돌려준다. 촬영 중이 아니거나 아직 장면이 없으면 `None`. 화면은 `step()`을 부르는 흐름에서 받아 가장 최근 것만 그린다(D39). 갱신 주기는 화면이 정한다.
+
+| 필드 | 형식 | 설명 |
+|---|---|---|
+| `frame`, `time_ms` | 정수 | 가장 최근 장면의 번호와 시각(7절) |
+| `width`, `height` | 정수 | 장면 픽셀 크기. 세로 촬영이면 720·1280(D38) |
+| `image_bgr` | 바이트 | 위 줄부터 한 줄씩, 점마다 B·G·R 1바이트씩. 길이는 `width × height × 3`. PySide6에서는 `QImage(image_bgr, width, height, width * 3, QImage.Format.Format_BGR888)`로 그린다 |
+| `pose_time_ms` | 정수 또는 `None` | `points`를 인식한 장면의 시각. 인식을 건너뛴 장면이 있으면 `time_ms`보다 이전일 수 있다 |
+| `points` | `{landmark, x, y, visibility}` 목록 | **카메라와 가까운 쪽 관절만**(D38): 어깨·팔꿈치·손목·엉덩이·무릎·발목·뒤꿈치·발끝. 좌표는 1절과 같다. 사람을 못 찾았으면 빈 목록 |
+| `connections` | 관절 번호 쌍 목록 | 선으로 이을 관절. 두 점이 모두 `points`에 있을 때만 긋는다 |
+
+**분석 결과** (`usecases/analysis_report.py`의 `AnalysisReport`): `AnalyzeSquat.run()` 뒤에 `report()`가 돌려준다. `to_dict()`는 아래 dict를 만든다.
+
+| 필드 | 형식 | 설명 |
+|---|---|---|
+| `progress` | 4절 진행 상태 | `done` 또는 `error`. 재촬영 안내는 `message`에 담긴다 |
+| `video_path` | 문자열 또는 `null` | 근거 구간을 재생할 녹화 영상. 오류면 `null` |
+| `repetitions` | 2절 반복 정보 목록 | 저장 영상으로 확정한 반복(`source: "final"`) |
+| `assessments` | 3절 평가 결과 목록 | 완전한 반복의 평가 결과 |
+
+- 예시: [`samples/analysis_report.json`](../samples/analysis_report.json)
