@@ -5,7 +5,8 @@ from typing import Literal
 
 from src.application.policies.capture_session import CaptureSession
 from src.application.policies.stop_policy import StopPolicy, StopReason
-from src.application.ports.capture import Camera, PoseRecognizer, Recorder
+from src.application.ports.capture import Camera, PoseRecognizer, Recorder, VideoFrame
+from src.application.usecases.preview import PreviewFrame, build_preview
 from src.application.usecases.progress import Progress
 from src.domain.models.pose import PoseLandmark
 from src.domain.repetition.count_reps import count_reps
@@ -21,6 +22,7 @@ class RecordSquat:
     """화면(또는 bootstrap)이 start()를 한 번 부르고, 촬영 중인 동안 step()을 반복해 부른다.
 
     촬영을 마치면 state가 "analyzing"이 되고 video_path에 영상 위치가 남는다.
+    미리보기는 step()과 같은 흐름에서 latest_preview()로 받는다(D39).
     저장 영상 분석은 분석하기 UseCase(analyze_squat.py)가 video_path를 받아 이어받는다.
     뒤꿈치 들림 알림은 센서 판정 검증(L09) 뒤에 따로 붙인다(D15).
     """
@@ -42,11 +44,15 @@ class RecordSquat:
         self._side = side
         self._session: CaptureSession | None = None
         self._pending: list[PoseLandmark] = []  # 마지막 완료 반복 뒤의 관절 행
+        self._latest_frame: VideoFrame | None = None  # 미리보기용 가장 최근 장면
+        self._latest_landmarks: list[PoseLandmark] | None = None  # 가장 최근에 인식한 장면의 관절
         self.video_path: str | None = None
 
     def start(self) -> Progress:
         self._session = CaptureSession(session_id=uuid.uuid4().hex)
         self._pending = []
+        self._latest_frame = None
+        self._latest_landmarks = None
         self.video_path = None
         try:
             self._camera.open(self._session.session_id)
@@ -75,8 +81,10 @@ class RecordSquat:
             except OSError as error:
                 return self._fail(f"영상을 저장하지 못했습니다. ({error})")
             session.elapsed_ms = frame.time_ms
+            self._latest_frame = frame
             landmarks = self._recognizer.recognize(frame)
-            if landmarks is not None:
+            if landmarks is not None:  # None은 인식을 건너뛴 장면. 직전 관절을 그대로 둔다
+                self._latest_landmarks = landmarks
                 self._count(landmarks)
         reason = self._policy.stop_reason(
             session.rep_count, session.last_rep_end_ms, session.elapsed_ms,
@@ -91,6 +99,16 @@ class RecordSquat:
         if session is None:
             return Progress("ready", 0, 0, None)
         return Progress(session.state, session.rep_count, session.elapsed_ms, session.message)
+
+    def latest_preview(self) -> PreviewFrame | None:
+        """가장 최근 장면과 가까운 쪽 관절(D38·D39). 촬영 중이 아니거나 아직 장면이 없으면 None.
+
+        부를 때마다 장면을 화면용 바이트로 바꾸므로, 화면이 그릴 때만 부른다.
+        """
+        if self._session is None or self._session.state != "recording" or self._latest_frame is None:
+            return None
+        frame = self._latest_frame
+        return build_preview(frame.frame, frame.time_ms, frame.image, self._latest_landmarks, self._side)
 
     def _count(self, landmarks: list[PoseLandmark]) -> None:
         self._pending.extend(landmarks)
