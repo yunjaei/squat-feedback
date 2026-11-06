@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from src.domain.models.pressure import PressureFrame
 from src.domain.pressure.heel_lift import HeelLiftDetector
+from src.domain.pressure.pressure_value import calculate_pressure_sum
 
 FPS = 30
 BASELINE_MS = 2000  # 기존 기록기의 기준 측정 구간
@@ -52,8 +53,8 @@ def main() -> None:
         raise ValueError('압력 기록이 비어 있거나 시간 순서가 잘못됐습니다.')
     detector = HeelLiftDetector(lift_ratio=LIFT_RATIO, recovery_ratio=RECOVERY_RATIO)
     baseline_frames = [f for f in frames if f.time_ms < BASELINE_MS]
-    baseline = detector.calibrate(sum(f.values) for f in baseline_frames)
-    events = [f.time_ms for f in frames if f.time_ms >= BASELINE_MS and detector.update(sum(f.values))]
+    baseline = detector.calibrate(calculate_pressure_sum(f) for f in baseline_frames)
+    events = [f.time_ms for f in frames if f.time_ms >= BASELINE_MS and detector.update(calculate_pressure_sum(f))]
     if not events:
         raise ValueError('시작 동작에 대응할 센서 감지가 없습니다.')
 

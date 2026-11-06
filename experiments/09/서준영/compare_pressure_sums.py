@@ -13,6 +13,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.domain.models.pressure import PressureFrame
 from src.domain.pressure.heel_lift import HeelLiftDetector
+from src.domain.pressure.pressure_value import calculate_pressure_sum
 
 BASELINE_MS = 2_000
 LIFT_RATIO = 0.50  # 임시값: 들림 기준 비율
@@ -29,7 +30,7 @@ HEEL_CELLS = tuple((row, column) for row in (9, 10) for column in range(5))
 
 def pressure_sum(frame: PressureFrame) -> int:
     """전체 압력 행렬의 원시값 합계를 반환합니다."""
-    return sum(frame.values)
+    return calculate_pressure_sum(frame)
 
 
 def heel_cell_sum(frame: PressureFrame) -> int:

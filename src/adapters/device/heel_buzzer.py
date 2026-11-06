@@ -47,14 +47,13 @@ class HeelBuzzer:
                 timeout=self.timeout,
                 write_timeout=1.0,
             )
-        except (serial.SerialException, OSError):
+        except Exception:  # 규약: 라이브러리 실패는 예외 대신 False로 처리합니다.
             return False
 
         self._connection = connection
-        deadline = time.monotonic() + self.identify_timeout
-        next_identify = 0.0
-
         try:
+            deadline = time.monotonic() + self.identify_timeout
+            next_identify = 0.0
             while time.monotonic() < deadline:
                 now = time.monotonic()
                 if now >= next_identify:
@@ -65,7 +64,7 @@ class HeelBuzzer:
                 response = connection.readline().decode("ascii", errors="replace").strip()
                 if response == DEVICE_ID:
                     return True
-        except (serial.SerialException, OSError):
+        except Exception:  # 규약: 라이브러리 실패는 예외 대신 False로 처리합니다.
             self.close()
             return False
 
@@ -74,12 +73,12 @@ class HeelBuzzer:
 
     def send_heel_lift(self) -> bool:
         """H를 한 번 보내고 최대 500ms ACK를 기다린다. 시간 초과 시 재전송하지 않는다."""
-        if not self.is_connected or self._connection is None:
-            return False
-
         connection = self._connection
-        original_timeout = connection.timeout
+        original_timeout = None
         try:
+            if not self.is_connected or connection is None:
+                return False
+            original_timeout = connection.timeout
             connection.write(b"H\n")
             connection.flush()
             deadline = time.monotonic() + self.ack_timeout
@@ -91,14 +90,14 @@ class HeelBuzzer:
                 response = connection.readline().decode("ascii", errors="replace").strip()
                 if response == "ACK":
                     return True
-        except (serial.SerialException, OSError):
+        except Exception:  # 규약: 라이브러리 실패는 예외 대신 False로 처리합니다.
             self.close()
         finally:
-            if self._connection is connection and connection.is_open:
-                try:
+            try:
+                if connection is not None and self._connection is connection and connection.is_open:
                     connection.timeout = original_timeout
-                except (serial.SerialException, OSError):
-                    self.close()
+            except Exception:
+                self.close()
 
         return False
 
@@ -108,7 +107,7 @@ class HeelBuzzer:
             try:
                 if self._connection.is_open:
                     self._connection.close()
-            except (serial.SerialException, OSError):
+            except Exception:  # 규약: 라이브러리 실패는 예외 대신 False로 처리합니다.
                 pass
             finally:
                 self._connection = None
