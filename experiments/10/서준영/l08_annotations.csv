@@ -1,0 +1,12 @@
+﻿repetition,kind,start_ms,end_ms,gap_ms,contact_ms,buzzer_ms,video_reviewed,audio_reviewed,gap_status,note
+0,sync,,,3967,4633,3800,yes,yes,gap,시작 동작의 반복 시작·끝은 제공되지 않음. 일반 반복 평가에서 제외.
+1,normal,6500,8000,,,,yes,yes,no_gap,사용자 확인: 영상 틈 없음·부저음 없음.
+2,normal,10667,12233,,,,yes,yes,no_gap,사용자 확인: 영상 틈 없음·부저음 없음.
+3,normal,14233,15833,,,,yes,yes,no_gap,사용자 확인: 영상 틈 없음·부저음 없음.
+4,normal,18000,19733,,,,yes,yes,no_gap,사용자 확인: 영상 틈 없음·부저음 없음.
+5,normal,21967,23567,,,,yes,yes,no_gap,사용자 확인: 영상 틈 없음·부저음 없음.
+6,lift,25533,27333,26033,26867,26200,yes,yes,gap,사용자 확인: 정상 표기는 오타이며 들림 반복임.
+7,lift,29133,30967,29800,30600,29867,yes,yes,gap,
+8,lift,32733,34633,33600,34500,33633,yes,yes,gap,
+9,lift,36367,38100,37233,37700,37000,yes,yes,gap,
+10,lift,40133,41867,40733,41633,40867,yes,yes,gap,
