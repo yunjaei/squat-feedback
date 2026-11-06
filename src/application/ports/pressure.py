@@ -6,7 +6,11 @@ from src.domain.models.pressure import PressureFrame
 
 
 class PressureSource(Protocol):
-    """압력 센서 실시간 수신. 구현은 adapters/pressure."""
+    """압력 센서 실시간 수신. 구현은 adapters/pressure.
+
+    open()·start()·read()는 아래 적은 OSError 말고 다른 오류를 내지 않는다. 형식이 틀린 패킷 같은
+    값 하나의 문제는 그 값을 버리고 다음 값을 기다린다. 다른 라이브러리 오류는 OSError로 바꿔 넘긴다.
+    """
 
     def open(self) -> None:
         """센서에 연결한다. 연결할 수 없으면 OSError를 일으킨다."""
@@ -15,6 +19,7 @@ class PressureSource(Protocol):
         """time.monotonic_ns() 값 origin_ns를 0ms로 두고 기록을 시작한다.
 
         촬영하기는 녹화 첫 장면을 받은 순간을 넘긴다(D39). 이 뒤에 받은 값만 read()가 돌려준다.
+        open()은 프로그램을 켤 때 한 번, start()는 촬영마다 부른다. 다시 부르면 그 전에 받은 값은 버린다.
         """
 
     def read(self) -> PressureFrame | None:
