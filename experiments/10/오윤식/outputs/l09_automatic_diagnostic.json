@@ -1,0 +1,825 @@
+[
+  {
+    "automatic": {
+      "rep_index": 1,
+      "start_ms": 7633,
+      "bottom_ms": 8333,
+      "end_ms": 8967,
+      "complete": true,
+      "source": "final"
+    },
+    "overlapping_manual_indices": [],
+    "assessment": [
+      {
+        "rep_index": 1,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.11241269111633301,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 7933,
+          "end_ms": 8333
+        }
+      },
+      {
+        "rep_index": 1,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 36.112084522355175,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 8033,
+          "end_ms": 8433
+        }
+      },
+      {
+        "rep_index": 1,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.00022439801921130095,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 8333,
+          "end_ms": 8700
+        }
+      },
+      {
+        "rep_index": 1,
+        "item": "heel_lift",
+        "status": "good",
+        "measurement": {
+          "name": "heel_lift_height",
+          "value": 0.09882454540154702,
+          "unit": "ratio"
+        },
+        "reason": "발끝에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 8433,
+          "end_ms": 8833
+        }
+      }
+    ]
+  },
+  {
+    "automatic": {
+      "rep_index": 2,
+      "start_ms": 12967,
+      "bottom_ms": 13333,
+      "end_ms": 14100,
+      "complete": true,
+      "source": "final"
+    },
+    "overlapping_manual_indices": [
+      1
+    ],
+    "assessment": [
+      {
+        "rep_index": 2,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.0985792875289917,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 13033,
+          "end_ms": 13433
+        }
+      },
+      {
+        "rep_index": 2,
+        "item": "trunk_lean",
+        "status": "improve",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 40.12824873232345,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기를 조금 줄여 보세요.",
+        "evidence": {
+          "start_ms": 13367,
+          "end_ms": 13767
+        }
+      },
+      {
+        "rep_index": 2,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.030119023397368994,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 13433,
+          "end_ms": 13833
+        }
+      },
+      {
+        "rep_index": 2,
+        "item": "heel_lift",
+        "status": "improve",
+        "measurement": {
+          "name": "heel_lift_height",
+          "value": 0.2508386643552993,
+          "unit": "ratio"
+        },
+        "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+        "evidence": {
+          "start_ms": 12967,
+          "end_ms": 13867
+        }
+      }
+    ]
+  },
+  {
+    "automatic": {
+      "rep_index": 3,
+      "start_ms": 17367,
+      "bottom_ms": 17767,
+      "end_ms": 18333,
+      "complete": true,
+      "source": "final"
+    },
+    "overlapping_manual_indices": [
+      2
+    ],
+    "assessment": [
+      {
+        "rep_index": 3,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.09284162521362305,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 17500,
+          "end_ms": 17900
+        }
+      },
+      {
+        "rep_index": 3,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 33.91434735306948,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 17567,
+          "end_ms": 17967
+        }
+      },
+      {
+        "rep_index": 3,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.0013660878489967104,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 17767,
+          "end_ms": 18100
+        }
+      },
+      {
+        "rep_index": 3,
+        "item": "heel_lift",
+        "status": "good",
+        "measurement": {
+          "name": "heel_lift_height",
+          "value": 0.07999553499377367,
+          "unit": "ratio"
+        },
+        "reason": "발끝에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 18033,
+          "end_ms": 18333
+        }
+      }
+    ]
+  },
+  {
+    "automatic": {
+      "rep_index": 4,
+      "start_ms": 21533,
+      "bottom_ms": 21933,
+      "end_ms": 22467,
+      "complete": true,
+      "source": "final"
+    },
+    "overlapping_manual_indices": [
+      3
+    ],
+    "assessment": [
+      {
+        "rep_index": 4,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.11577242612838745,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 21533,
+          "end_ms": 21867
+        }
+      },
+      {
+        "rep_index": 4,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 33.71018534020212,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 21700,
+          "end_ms": 22100
+        }
+      },
+      {
+        "rep_index": 4,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.008596013051466449,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 21967,
+          "end_ms": 22367
+        }
+      },
+      {
+        "rep_index": 4,
+        "item": "heel_lift",
+        "status": "good",
+        "measurement": {
+          "name": "heel_lift_height",
+          "value": 0.07833678915090936,
+          "unit": "ratio"
+        },
+        "reason": "발끝에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 22233,
+          "end_ms": 22467
+        }
+      }
+    ]
+  },
+  {
+    "automatic": {
+      "rep_index": 5,
+      "start_ms": 25867,
+      "bottom_ms": 26233,
+      "end_ms": 26900,
+      "complete": true,
+      "source": "final"
+    },
+    "overlapping_manual_indices": [
+      4
+    ],
+    "assessment": [
+      {
+        "rep_index": 5,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.10602563619613647,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 26033,
+          "end_ms": 26433
+        }
+      },
+      {
+        "rep_index": 5,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 37.90133154672808,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 26100,
+          "end_ms": 26500
+        }
+      },
+      {
+        "rep_index": 5,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.005705756026836461,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 26233,
+          "end_ms": 26500
+        }
+      },
+      {
+        "rep_index": 5,
+        "item": "heel_lift",
+        "status": "improve",
+        "measurement": {
+          "name": "heel_lift_height",
+          "value": 0.22941065753065837,
+          "unit": "ratio"
+        },
+        "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+        "evidence": {
+          "start_ms": 25867,
+          "end_ms": 26867
+        }
+      }
+    ]
+  },
+  {
+    "automatic": {
+      "rep_index": 6,
+      "start_ms": 31133,
+      "bottom_ms": 31433,
+      "end_ms": 31833,
+      "complete": true,
+      "source": "final"
+    },
+    "overlapping_manual_indices": [
+      5
+    ],
+    "assessment": [
+      {
+        "rep_index": 6,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.11304980516433716,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 31133,
+          "end_ms": 31533
+        }
+      },
+      {
+        "rep_index": 6,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 33.18416426729446,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 31133,
+          "end_ms": 31533
+        }
+      },
+      {
+        "rep_index": 6,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.0,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 31433,
+          "end_ms": 31633
+        }
+      },
+      {
+        "rep_index": 6,
+        "item": "heel_lift",
+        "status": "good",
+        "measurement": {
+          "name": "heel_lift_height",
+          "value": 0.06506595501437928,
+          "unit": "ratio"
+        },
+        "reason": "발끝에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 31600,
+          "end_ms": 31833
+        }
+      }
+    ]
+  },
+  {
+    "automatic": {
+      "rep_index": 7,
+      "start_ms": 35967,
+      "bottom_ms": 36300,
+      "end_ms": 37233,
+      "complete": true,
+      "source": "final"
+    },
+    "overlapping_manual_indices": [
+      6
+    ],
+    "assessment": [
+      {
+        "rep_index": 7,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.11760491132736206,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 35967,
+          "end_ms": 36267
+        }
+      },
+      {
+        "rep_index": 7,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 35.81012019254992,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 36567,
+          "end_ms": 36967
+        }
+      },
+      {
+        "rep_index": 7,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.026249403791626366,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 36533,
+          "end_ms": 36933
+        }
+      },
+      {
+        "rep_index": 7,
+        "item": "heel_lift",
+        "status": "good",
+        "measurement": {
+          "name": "heel_lift_height",
+          "value": 0.054164457713746436,
+          "unit": "ratio"
+        },
+        "reason": "발끝에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 37000,
+          "end_ms": 37233
+        }
+      }
+    ]
+  },
+  {
+    "automatic": {
+      "rep_index": 8,
+      "start_ms": 40633,
+      "bottom_ms": 41233,
+      "end_ms": 41700,
+      "complete": true,
+      "source": "final"
+    },
+    "overlapping_manual_indices": [
+      7
+    ],
+    "assessment": [
+      {
+        "rep_index": 8,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.11759674549102783,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 40633,
+          "end_ms": 40967
+        }
+      },
+      {
+        "rep_index": 8,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 35.53221556744424,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 40833,
+          "end_ms": 41233
+        }
+      },
+      {
+        "rep_index": 8,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.00014893971037667906,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 41233,
+          "end_ms": 41467
+        }
+      },
+      {
+        "rep_index": 8,
+        "item": "heel_lift",
+        "status": "good",
+        "measurement": {
+          "name": "heel_lift_height",
+          "value": 0.11113813555791778,
+          "unit": "ratio"
+        },
+        "reason": "발끝에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 40633,
+          "end_ms": 40833
+        }
+      }
+    ]
+  },
+  {
+    "automatic": {
+      "rep_index": 9,
+      "start_ms": 46400,
+      "bottom_ms": 46867,
+      "end_ms": 47267,
+      "complete": true,
+      "source": "final"
+    },
+    "overlapping_manual_indices": [
+      8
+    ],
+    "assessment": [
+      {
+        "rep_index": 9,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.12421947717666626,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 46667,
+          "end_ms": 47067
+        }
+      },
+      {
+        "rep_index": 9,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 33.44955820148159,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 46733,
+          "end_ms": 47133
+        }
+      },
+      {
+        "rep_index": 9,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.0,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 46867,
+          "end_ms": 47067
+        }
+      },
+      {
+        "rep_index": 9,
+        "item": "heel_lift",
+        "status": "good",
+        "measurement": {
+          "name": "heel_lift_height",
+          "value": 0.03159949235108285,
+          "unit": "ratio"
+        },
+        "reason": "발끝에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 46400,
+          "end_ms": 46733
+        }
+      }
+    ]
+  },
+  {
+    "automatic": {
+      "rep_index": 10,
+      "start_ms": 50933,
+      "bottom_ms": 51267,
+      "end_ms": 51700,
+      "complete": true,
+      "source": "final"
+    },
+    "overlapping_manual_indices": [
+      9
+    ],
+    "assessment": [
+      {
+        "rep_index": 10,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.12071406841278076,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 50933,
+          "end_ms": 51300
+        }
+      },
+      {
+        "rep_index": 10,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 35.318727174050835,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 51100,
+          "end_ms": 51500
+        }
+      },
+      {
+        "rep_index": 10,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.0004856781346966266,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 51267,
+          "end_ms": 51500
+        }
+      },
+      {
+        "rep_index": 10,
+        "item": "heel_lift",
+        "status": "good",
+        "measurement": {
+          "name": "heel_lift_height",
+          "value": 0.049980223900600466,
+          "unit": "ratio"
+        },
+        "reason": "발끝에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 50933,
+          "end_ms": 51333
+        }
+      }
+    ]
+  },
+  {
+    "automatic": {
+      "rep_index": 11,
+      "start_ms": 55500,
+      "bottom_ms": 55800,
+      "end_ms": 56200,
+      "complete": true,
+      "source": "final"
+    },
+    "overlapping_manual_indices": [
+      10
+    ],
+    "assessment": [
+      {
+        "rep_index": 11,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.12332957983016968,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 55600,
+          "end_ms": 56000
+        }
+      },
+      {
+        "rep_index": 11,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 35.46669116623776,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 55700,
+          "end_ms": 56100
+        }
+      },
+      {
+        "rep_index": 11,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.02172327977645909,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 55800,
+          "end_ms": 56100
+        }
+      },
+      {
+        "rep_index": 11,
+        "item": "heel_lift",
+        "status": "good",
+        "measurement": {
+          "name": "heel_lift_height",
+          "value": 0.13228932885975597,
+          "unit": "ratio"
+        },
+        "reason": "발끝에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 55500,
+          "end_ms": 55700
+        }
+      }
+    ]
+  }
+]

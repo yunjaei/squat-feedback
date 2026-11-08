@@ -4,6 +4,7 @@ import math
 from collections.abc import Iterable
 from dataclasses import dataclass
 from numbers import Real
+from statistics import median
 from typing import Literal
 
 from src.domain.assessment.measurements import depth_difference, hip_shoulder_rise_difference, trunk_angle
@@ -29,6 +30,8 @@ class TemporaryCriteria:
     # 임시값: 최저점 몸통 길이의 10%를 기능 확인용 경계로 선택했다.
     # 검증으로 구한 자세 기준이 아니다. 관절 튐과 실제 상대 움직임을 구분하지 못한다.
     hip_shoulder_rise_max: float = 0.10
+    # 임시값: 시작 시점 발 길이의 20%를 기능 확인용 경계로 사용한다.
+    heel_lift_max: float = 0.20
 
 
 def _finite(value: object) -> bool:
@@ -52,6 +55,8 @@ def _validate_settings(width, height, side, criteria):
         raise ValueError("관측 최대 공백은 양의 정수 ms여야 합니다.")
     if not _finite(criteria.hip_shoulder_rise_max) or criteria.hip_shoulder_rise_max < 0:
         raise ValueError("상승 차이의 임시 문턱값은 유한한 0 이상의 수여야 합니다.")
+    if not _finite(criteria.heel_lift_max) or criteria.heel_lift_max < 0:
+        raise ValueError("뒤꿈치 들림의 임시 문턱값은 유한한 0 이상의 수여야 합니다.")
 
 
 def _frames(landmarks: Iterable[PoseLandmark]):
@@ -173,6 +178,49 @@ def _assess_item(selected, rep, item, side, width, height, criteria):
     return AssessmentResult(rep.rep_index, item, status, Measurement(name, value, unit), reason, evidence)
 
 
+def _assess_heel_lift(selected, rep, side, width, height, criteria):
+    heel, toe = (29, 31) if side == "left" else (30, 32)
+    valid = []
+    for time_ms, points in selected:
+        foot = (points.get(heel), points.get(toe))
+        if not all(point is not None and point.visibility is not None
+                   and all(_finite(v) and 0 <= v <= 1 for v in (point.x, point.y, point.visibility))
+                   and point.visibility >= criteria.min_visibility for point in foot):
+            continue
+        back, front = foot
+        dy = (front.y - back.y) * height
+        length = math.hypot((front.x - back.x) * width, dy)
+        if length > 0 and math.isfinite(length):
+            valid.append((time_ms, dy, length))
+
+    times = [rep.start_ms, *(time_ms for time_ms, _, _ in valid), rep.end_ms]
+    gap, gap_start, gap_end = max((b - a, a, b) for a, b in zip(times, times[1:]))
+    # 임시값: 시작 150ms 안에서 관측 세 개 이상으로 시작 자세를 잡는다.
+    baseline = [sample for sample in valid if sample[0] - rep.start_ms <= 150]
+    ratio = len(valid) / len(selected) if selected else 0.0
+    if len(baseline) < 3 or ratio < criteria.min_valid_ratio or gap > criteria.max_gap_ms:
+        evidence = (Evidence(gap_start, gap_end) if gap > criteria.max_gap_ms
+                    else Evidence(rep.start_ms, rep.end_ms))
+        reason = ("동작 시작의 뒤꿈치와 발끝을 충분히 확인할 수 없어 판단을 보류했습니다."
+                  if len(baseline) < 3 else
+                  "뒤꿈치와 발끝의 움직임을 충분히 확인할 수 없어 판단을 보류했습니다.")
+        return AssessmentResult(rep.rep_index, "heel_lift", "withheld", None, reason, evidence)
+
+    baseline_height = median(dy for _, dy, _ in baseline)
+    baseline_length = median(length for _, _, length in baseline)
+    peak_ms, peak_height, _ = max(valid, key=lambda sample: sample[1])
+    value = (peak_height - baseline_height) / baseline_length
+    status = "good" if value <= criteria.heel_lift_max else "improve"
+    reason = ("발끝에 비해 뒤꿈치가 올라가는 움직임이 적었습니다." if status == "good"
+              else "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.")
+    # 개선 근거에서는 측정 기준인 시작 자세부터 최대 상승 장면까지 비교할 수 있게 한다.
+    evidence_start = rep.start_ms if status == "improve" else max(rep.start_ms, peak_ms - criteria.max_gap_ms)
+    evidence = Evidence(evidence_start,
+                        min(rep.end_ms, peak_ms + criteria.max_gap_ms))
+    return AssessmentResult(rep.rep_index, "heel_lift", status,
+                            Measurement("heel_lift_height", value, "ratio"), reason, evidence)
+
+
 def assess_repetitions(
     landmarks: Iterable[PoseLandmark],
     repetitions: Iterable[Repetition],
@@ -182,10 +230,9 @@ def assess_repetitions(
     side: Literal["left", "right"],
     criteria: TemporaryCriteria = TemporaryCriteria(),
 ) -> list[AssessmentResult]:
-    """완전한 반복마다 depth·trunk_lean·hip_shoulder_rise 결과를 반환한다.
+    """완전한 반복마다 depth·trunk_lean·hip_shoulder_rise·heel_lift 결과를 반환한다.
 
-    호출 인수는 8주차와 같다. 기존 호출로 세 항목을 모두 평가한다.
-    heel_lift는 아직 구현하지 않았다. 상승 관계는 #122 댓글로 공유했고 이름은 PR #127 리뷰에 맞췄다.
+    기존 호출로 네 항목을 모두 평가한다.
     영상 크기·신체 방향은 호출자가 명시한다. 구간은 임시로 시작 포함·끝 제외다.
     깊이·상체 기울기 두 항목은 bottom_ms를 각각의 극값 시각과 같다고 가정하지 않는다.
     상승 관계는 bottom_ms를 기준으로 사용한다. 자동 대체·보간은 없다.
@@ -215,6 +262,7 @@ def assess_repetitions(
                 Measurement("hip_shoulder_rise_difference", diagnostic.value, "ratio"),
                 reason, diagnostic.evidence,
             ))
+        results.append(_assess_heel_lift(selected, rep, side, width, height, criteria))
     return results
 
 

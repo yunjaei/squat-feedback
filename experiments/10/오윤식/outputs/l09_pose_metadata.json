@@ -1,0 +1,21 @@
+{
+  "python": "3.12.10",
+  "mediapipe": "1.0.1",
+  "opencv": "5.0.0",
+  "video": "09_test2.mp4",
+  "video_sha256": "89cce5cc4138cbe0ef16d32f04064da542de78a1ffb3d072e8aa7c727ac0b83a",
+  "model": "pose_landmarker_full.task",
+  "model_sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+  "width": 720,
+  "height": 1280,
+  "reported_fps": 30.01751313485114,
+  "reported_frames": 1714,
+  "decoded_frames": 1713,
+  "detected_frames": 1713,
+  "undetected_frames": 0,
+  "csv_rows": 56529,
+  "last_time_ms": 57067,
+  "max_difference_from_average_fps_ms": 33.294437961885706,
+  "inference_clock": "iter_video_landmarks의 평균 fps 기반 시각",
+  "csv_clock": "영상 디코더의 프레임 시각을 정수 ms로 반올림"
+}
