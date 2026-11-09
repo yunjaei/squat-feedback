@@ -12,14 +12,14 @@ class Recorder:
     """입력 시간에 맞춰 고정 fps 칸을 채운다. 원본 입력보다 fps가 낮으면 일부 장면이 빠진다.
 
     시험 영상은 입력 fps와 같은 값을 넘겨 장면 수와 시간축을 함께 확인한다.
-    실시간 처리 분리와 최종 기록 방식은 Q15에서 정한다.
+    실제 촬영은 MP4·30fps로 기록하고 빈 시간 칸은 직전 장면으로 채운다(D39).
     """
 
     def __init__(self, output_dir: str | Path, fps: float = 30.0):
         if not math.isfinite(fps) or not 0 < fps <= 1000:
             raise ValueError("녹화 fps는 0 초과 1000 이하여야 합니다.")
         self._output_dir = Path(output_dir)
-        self._fps = fps  # 임시값: 기본 30fps. 최종 형식·fps는 Q15에서 정한다
+        self._fps = fps  # D39의 촬영 기준은 30fps다.
         self._session_id = None
         self._writer = None
 
@@ -29,7 +29,7 @@ class Recorder:
         if not session_id or any(char in session_id for char in '/\\:') or session_id in ('.', '..'):
             raise OSError("촬영 식별자는 파일 이름으로 사용할 수 있어야 합니다.")
         self._output_dir.mkdir(parents=True, exist_ok=True)
-        # 임시값: mp4 컨테이너·mp4v 코덱. 최종 녹화 형식은 Q15에서 정한다
+        # D39의 mp4 컨테이너·mp4v 코덱을 쓴다.
         self._path = self._output_dir / f"{session_id}.mp4"
         if self._path.exists():
             raise OSError("동일한 촬영 파일이 이미 있습니다.")

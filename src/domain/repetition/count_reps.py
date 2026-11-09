@@ -1,24 +1,53 @@
 """카메라와 가까운 쪽 엉덩이 높이로 반복을 계산한다."""
 
+from statistics import median
 from typing import Literal
 
 from src.domain.models.pose import PoseLandmark
 from src.domain.models.repetition import Repetition
 
-# 임시값: 7주차 시연 기준. 최종 반복 판정 기준은 Q07에서 정한다.
+# 임시값: 서 있을 때 엉덩이~발목의 세로 길이 대비 내려간 비율(Q07).
+ENTER_DROP = 0.17
+EXIT_DROP = 0.08
+REFERENCE_FRAMES = 8
+CONFIRM_FRAMES = 3
+
+# 임시값: 영상 앞부분에 서 있는 기준을 구할 관절이 부족할 때 쓰는 기존 문턱.
 ENTER_Y = 0.60
 EXIT_Y = 0.58
-CONFIRM_FRAMES = 3
+
+
+def _thresholds(
+    first_frames: list[dict[int | None, PoseLandmark]], hip_index: int,
+) -> tuple[float, float]:
+    hip_heights = []
+    leg_heights = []
+    for rows in first_frames:
+        hip, knee, ankle = (rows.get(hip_index + offset) for offset in (0, 2, 4))
+        if None in rows or hip is None or knee is None or ankle is None:
+            continue
+        if (hip.y is None or knee.y is None or ankle.y is None
+                or not hip.y < knee.y < ankle.y):
+            continue
+        hip_heights.append(hip.y)
+        leg_heights.append(ankle.y - hip.y)
+
+    if len(hip_heights) < CONFIRM_FRAMES:
+        return ENTER_Y, EXIT_Y
+    standing_hip = median(hip_heights)
+    standing_leg = median(leg_heights)
+    return standing_hip + ENTER_DROP * standing_leg, standing_hip + EXIT_DROP * standing_leg
 
 
 def count_reps(
     landmarks: list[PoseLandmark],
     source: Literal["live", "final"] = "final",
-    side: Literal["left", "right"] = "left",  # 임시값, Q04에서 정함
+    side: Literal["left", "right"] = "left",  # D38: 기본 촬영은 왼쪽 측면이다.
 ) -> list[Repetition]:
     """관절 행 목록을 받아 반복 목록을 반환한다. 파일·화면을 사용하지 않는다.
 
     시작은 내려감 문턱을 연속 통과한 첫 장면, 끝은 올라옴 확정 장면이다.
+    서 있는 상태에서 시작한 영상의 처음 관측으로 두 문턱을 정한다.
     최저점은 그 구간의 가까운 쪽 엉덩이 y가 최대인 첫 장면이다.
     미검출·가까운 쪽 엉덩이 누락은 연속 확인을 끊는다. 건너뛴 장면은
     입력에 없으므로 연속 처리 장면 사이에 가상의 미검출을 넣지 않는다.
@@ -44,14 +73,17 @@ def count_reps(
     in_down_phase = False
     previous_ms = -1
 
-    for frame in sorted(frames):
+    ordered = sorted(frames)
+    hip_index = 23 if side == "left" else 24
+    enter_y, exit_y = _thresholds([frames[frame] for frame in ordered[:REFERENCE_FRAMES]], hip_index)
+    for frame in ordered:
         rows = frames[frame]
         time_ms = next(iter(rows.values())).time_ms
         if time_ms < previous_ms:
             raise ValueError("장면 순서에 따라 time_ms가 감소했습니다")
         previous_ms = time_ms
         # 가까운 쪽이 없더라도 먼 쪽 관절로 대체하거나 평균 내지 않는다.
-        hip = rows.get(23 if side == "left" else 24)
+        hip = rows.get(hip_index)
         if None in rows or hip is None or hip.y is None:
             down_count = up_count = 0
             if not in_down_phase:
@@ -60,7 +92,7 @@ def count_reps(
             continue
         hip_y = hip.y
         if not in_down_phase:
-            if hip_y < ENTER_Y:
+            if hip_y < enter_y:
                 down_count = 0
                 start_ms = bottom_ms = None
                 max_y = float("-inf")
@@ -76,7 +108,7 @@ def count_reps(
         else:
             if hip_y > max_y:
                 max_y, bottom_ms = hip_y, time_ms
-            up_count = up_count + 1 if hip_y <= EXIT_Y else 0
+            up_count = up_count + 1 if hip_y <= exit_y else 0
             if up_count >= CONFIRM_FRAMES:
                 results.append(Repetition(
                     len(results) + 1, start_ms, bottom_ms, time_ms, True, source,
