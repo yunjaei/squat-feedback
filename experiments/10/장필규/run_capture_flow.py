@@ -35,8 +35,7 @@ from src.application.ports.capture import VideoFrame
 from src.application.usecases.analyze_squat import AnalyzeSquat
 from src.application.usecases.record_squat import RecordSquat
 from src.domain.models.pose import PoseLandmark
-from src.presentation.capture_screen import AnalysisWorker, CaptureWindow
-from src.presentation.result_screen import ResultWindow
+from src.presentation.capture_flow import CaptureFlow
 
 
 WIDTH, HEIGHT = 720, 1280  # 세로 미리보기(D38)
@@ -156,6 +155,7 @@ class RecordedCsvReader:
         finally:
             capture.release()
 
+        time.sleep(3)  # 임시값: 분석 중에도 화면이 반응하는지 확인하려고 대기
         landmarks = [row for row in self._landmarks if row.time_ms <= duration_ms]
         return SavedVideoPoses(WIDTH, HEIGHT, landmarks)
 
@@ -245,9 +245,7 @@ def main() -> int:
     analyze_squat = AnalyzeSquat(RecordedCsvReader(frames), side="left")
 
     app = QApplication([sys.argv[0]])
-    capture_window = CaptureWindow(record_squat)
-    result_windows: list[ResultWindow] = []
-    analysis_workers: list[AnalysisWorker] = []
+    flow = CaptureFlow(record_squat, analyze_squat)
     terminal_capture: dict | None = None
     error_saved = False
 
@@ -271,9 +269,8 @@ def main() -> int:
         if progress["state"] == "analyzing":
             terminal_capture = progress
 
-    def on_analysis_completed(report: dict, result_window: ResultWindow) -> None:
+    def on_analysis_completed(report: dict) -> None:
         progress = report["progress"]
-        video_path = report.get("video_path")
         _save_result(
             args.scenario,
             {
@@ -286,51 +283,13 @@ def main() -> int:
                     terminal_capture.get("message") if terminal_capture else None
                 ) or progress.get("message"),
             },
-            video_path,
+            report.get("video_path"),
             RESULT_PATH,
         )
-        if progress["state"] == "done" and video_path:
-            result_window.set_analysis_result(
-                report["assessments"],
-                progress["rep_count"],
-                progress["elapsed_ms"],
-                video_path,
-                progress.get("message"),
-            )
-        else:
-            result_window.set_analysis_error(
-                progress.get("message") or "분석 결과를 만들지 못했습니다."
-            )
 
-    def on_recording_finished(payload: tuple[dict, str | None]) -> None:
-        progress, video_path = payload
-        capture_window.hide()
-        result_window = ResultWindow(
-            {
-                "state": "analyzing",
-                "rep_count": progress["rep_count"],
-                "elapsed_ms": progress["elapsed_ms"],
-                "message": "영상을 분석하고 있습니다.",
-            },
-            [],
-        )
-        result_window.set_analysis_running(True)
-        result_windows.append(result_window)
-        result_window.show()
-        if video_path is None:
-            result_window.set_analysis_error("녹화 영상 경로가 없습니다.")
-            return
-
-        worker = AnalysisWorker(analyze_squat, video_path)
-        worker.completed.connect(
-            lambda report, window=result_window: on_analysis_completed(report, window)
-        )
-        analysis_workers.append(worker)
-        worker.start()
-
-    capture_window.progress_updated.connect(on_progress)
-    capture_window.recording_finished.connect(on_recording_finished)
-    capture_window.show()
+    flow.progress_updated.connect(on_progress)
+    flow.analysis_completed.connect(on_analysis_completed)
+    flow.show()
     exit_code = app.exec()
     recorder_dir.cleanup()
     return exit_code
