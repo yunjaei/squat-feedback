@@ -1,0 +1,4 @@
+﻿scenario,capture_state,capture_rep_count,capture_elapsed_ms,analysis_state,analysis_rep_count,video_duration_ms,message
+auto,analyzing,2,7774,done,2,7800,
+manual,analyzing,1,3136,done,1,3167,직접 종료했습니다.
+error,error,0,0,not_started,0,0,카메라나 녹화를 시작하지 못했습니다. (가짜 카메라 시작 실패)
