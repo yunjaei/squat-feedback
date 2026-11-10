@@ -19,19 +19,12 @@ from dataclasses import dataclass
 from src.application.ports.pressure import Buzzer, PressureSource
 from src.domain.models.pressure import PressureFrame
 from src.domain.pressure.heel_lift import HeelLiftDetector
+from src.domain.pressure.pressure_value import calculate_pressure_sum
 
 # 임시값: 녹화 시작 뒤 처음 2초를 센서 위에 가만히 선 구간으로 보고 본인 기준값을 잰다(L09와 같은 구간).
 # 그래서 녹화가 시작될 때 이미 센서 위에 서 있어야 한다.
 BASELINE_MS = 2000
 _STOP_WAIT_SECONDS = 2.0  # 임시값: stop()이 흐름이 끝나기를 기다리는 최대 시간(읽기 100ms + ACK 500ms보다 넉넉히)
-
-
-def heel_pressure(frame: PressureFrame) -> int:
-    """뒤꿈치 압력 값: 센서 전체 행렬의 합계(D40).
-
-    서준영의 압력 합계 계산(domain/pressure)이 머지되면 그 함수로 바꿔 끼운다.
-    """
-    return sum(frame.values)
 
 
 @dataclass(frozen=True)
@@ -84,6 +77,11 @@ class HeelLiftAlert:
         self._setup_message: str | None = None
         self._thread: threading.Thread | None = None
         self._run_state = _Run(None)
+
+    @property
+    def setup_message(self) -> str | None:
+        """prepare()에서 센서나 부저를 연결하지 못한 이유. 모두 연결됐으면 None."""
+        return self._setup_message
 
     def prepare(self) -> bool:
         """센서와 부저를 연결한다. 센서가 연결되면 True. 부저 연결 실패는 알림 소리만 빠진다."""
@@ -162,7 +160,7 @@ class HeelLiftAlert:
             run.frames.append(frame)
             if not detecting:
                 continue
-            value = heel_pressure(frame)
+            value = calculate_pressure_sum(frame)  # 뒤꿈치 압력 값: 센서 전체 행렬의 합계(D40)
             if run.baseline is None:
                 if frame.time_ms < self._baseline_ms:
                     baseline_values.append(value)
