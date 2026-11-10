@@ -8,7 +8,7 @@
 
 이 파일은 부품을 만들어 넘기기만 한다(아키텍처 2절). 촬영 끝 → 분석 → 결과 화면 전환은 화면의
 CaptureFlow가, 종료 판단·분석·들림 알림은 응용 UseCase가 맡는다.
-촬영 한 번이 끝나면 --output-dir 폴더에 세션 번호로 시작하는 파일 4개가 생긴다(_save_session 참고).
+촬영 한 번이 끝나면 --output-dir 폴더에 세션 번호로 시작하는 파일 4개가 생긴다(_save_alert·_save_analysis 참고).
 결과 저장(Repository)은 Q13 결정 전이라, 그때까지 이 파일이 JSON으로 남긴다.
 """
 
@@ -83,35 +83,38 @@ def build_flow(args: argparse.Namespace, heel_alert: HeelLiftAlert | None) -> tu
     return CaptureFlow(record_squat, analyze_squat), record_squat, recognizer
 
 
-def _save_session(report: dict, heel_lift: HeelLiftSummary | None) -> list[Path]:
-    """녹화 영상 옆에 결과 파일을 남긴다. 영상을 만들지 못한 촬영은 남기지 않는다.
+def _save_alert(video_path: str, heel_lift: HeelLiftSummary) -> list[Path]:
+    """촬영이 끝나 영상을 마감한 순간에 압력 기록과 들림 알림 결과를 녹화 영상 옆에 남긴다.
 
+    분석과 따로 남겨, 분석이 실패하거나 분석 중에 창을 닫아도 센서 기록은 남게 한다.
     <세션>.mp4            녹화 영상(녹화 부품이 만든다)
-    <세션>_analysis.json  분석 결과(약속서 2·3·4절, 결과 화면이 받은 것과 같다)
-    <세션>_pressure.json  압력 기록(약속서 6절, 시각은 녹화 첫 장면 기준). 센서를 쓰지 않았으면 없다
+    <세션>_pressure.json  압력 기록(약속서 6절, 시각은 녹화 첫 장면 기준)
     <세션>_alert.json     본인 기준값, 들림 감지 시각, 부저 ACK 시각, 알림이 꺼진 이유
     """
-    video_path = report.get("video_path")
-    if not video_path:
-        return []
     video = Path(video_path)
-    saved = [video]
+    pressure = video.with_name(f"{video.stem}_pressure.json")
+    pressure.write_text(json.dumps([frame.to_dict() for frame in heel_lift.frames],
+                                   separators=(",", ":")) + "\n", encoding="utf-8")
+    alert = video.with_name(f"{video.stem}_alert.json")
+    alert.write_text(json.dumps({
+        "baseline": heel_lift.baseline,
+        "lift_ms": list(heel_lift.lift_ms),
+        "acked_ms": list(heel_lift.acked_ms),
+        "message": heel_lift.message,
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    return [pressure, alert]
+
+
+def _save_analysis(video_path: str, report: dict) -> Path:
+    """분석이 끝나면 <세션>_analysis.json(약속서 2·3·4절, 결과 화면이 받은 것과 같다)을 남긴다.
+
+    분석이 오류로 끝나면 report의 video_path는 null이므로(약속서 8절) 촬영하기가 마감한 영상 위치를 받는다.
+    오류 결과도 남겨 무엇이 실패했는지 볼 수 있게 한다.
+    """
+    video = Path(video_path)
     analysis = video.with_name(f"{video.stem}_analysis.json")
     analysis.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    saved.append(analysis)
-    if heel_lift is not None:
-        pressure = video.with_name(f"{video.stem}_pressure.json")
-        pressure.write_text(json.dumps([frame.to_dict() for frame in heel_lift.frames],
-                                       separators=(",", ":")) + "\n", encoding="utf-8")
-        alert = video.with_name(f"{video.stem}_alert.json")
-        alert.write_text(json.dumps({
-            "baseline": heel_lift.baseline,
-            "lift_ms": list(heel_lift.lift_ms),
-            "acked_ms": list(heel_lift.acked_ms),
-            "message": heel_lift.message,
-        }, ensure_ascii=False, indent=2), encoding="utf-8")
-        saved += [pressure, alert]
-    return saved
+    return analysis
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -133,17 +136,22 @@ def main(argv: list[str] | None = None) -> int:
 
     def on_progress(progress: dict) -> None:
         if progress["state"] == "error":
-            print(f"촬영 오류: {progress.get('message')}")
+            print(f"촬영 오류: {progress.get('message')}")  # 영상을 마감하지 못한 촬영이라 파일을 남기지 않는다
+        elif progress["state"] == "analyzing":
+            # 촬영하기는 알림을 멈춰 heel_lift를 채우고 영상을 마감한 뒤에 analyzing으로 바뀐다
+            print(f"촬영 끝: {progress['rep_count']}회, 영상 {record_squat.video_path}")
+            heel_lift = record_squat.heel_lift
+            if heel_lift is not None and record_squat.video_path:
+                print(f"뒤꿈치 들림: 기준값 {heel_lift.baseline}, 감지 {list(heel_lift.lift_ms)}ms, "
+                      f"부저 ACK {list(heel_lift.acked_ms)}ms, 안내 {heel_lift.message}")
+                for path in _save_alert(record_squat.video_path, heel_lift):
+                    print(f"저장: {path}")
 
     def on_analysis_completed(report: dict) -> None:
         progress = report["progress"]
         print(f"분석 {progress['state']}: 반복 {progress['rep_count']}회, 안내 {progress.get('message')}")
-        heel_lift = record_squat.heel_lift
-        if heel_lift is not None:
-            print(f"뒤꿈치 들림: 기준값 {heel_lift.baseline}, 감지 {list(heel_lift.lift_ms)}ms, "
-                  f"부저 ACK {list(heel_lift.acked_ms)}ms, 안내 {heel_lift.message}")
-        for path in _save_session(report, heel_lift):
-            print(f"저장: {path}")
+        if record_squat.video_path:
+            print(f"저장: {_save_analysis(record_squat.video_path, report)}")
 
     flow.progress_updated.connect(on_progress)
     flow.analysis_completed.connect(on_analysis_completed)
