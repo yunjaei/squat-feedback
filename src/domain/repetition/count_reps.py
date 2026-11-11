@@ -1,5 +1,6 @@
 """카메라와 가까운 쪽 엉덩이 높이로 반복을 계산한다."""
 
+from bisect import bisect_left, bisect_right
 from statistics import median
 from typing import Literal
 
@@ -12,16 +13,28 @@ EXIT_DROP = 0.08
 REFERENCE_FRAMES = 8
 CONFIRM_FRAMES = 3
 
+# 임시값: 내려감 문턱에 닿기 전 이미 크게 숙인 준비 동작을 거른다(Q07).
+PREP_LOOKBACK_MS = (500, 333)
+PREP_LEAN_RATIO = 0.25
+
 # 임시값: 영상 앞부분에 서 있는 기준을 구할 관절이 부족할 때 쓰는 기존 문턱.
 ENTER_Y = 0.60
 EXIT_Y = 0.58
 
 
+def _lean(rows: dict[int | None, PoseLandmark], hip_index: int) -> float | None:
+    shoulder, hip = rows.get(hip_index - 12), rows.get(hip_index)
+    if None in rows or shoulder is None or hip is None or shoulder.x is None or hip.x is None:
+        return None
+    return shoulder.x - hip.x
+
+
 def _thresholds(
     first_frames: list[dict[int | None, PoseLandmark]], hip_index: int,
-) -> tuple[float, float]:
+) -> tuple[float, float, float | None, float]:
     hip_heights = []
     leg_heights = []
+    standing_leans = []
     for rows in first_frames:
         hip, knee, ankle = (rows.get(hip_index + offset) for offset in (0, 2, 4))
         if None in rows or hip is None or knee is None or ankle is None:
@@ -31,12 +44,17 @@ def _thresholds(
             continue
         hip_heights.append(hip.y)
         leg_heights.append(ankle.y - hip.y)
+        lean = _lean(rows, hip_index)
+        if lean is not None:
+            standing_leans.append(lean)
 
     if len(hip_heights) < CONFIRM_FRAMES:
-        return ENTER_Y, EXIT_Y
+        return ENTER_Y, EXIT_Y, None, 0.0
     standing_hip = median(hip_heights)
     standing_leg = median(leg_heights)
-    return standing_hip + ENTER_DROP * standing_leg, standing_hip + EXIT_DROP * standing_leg
+    standing_lean = median(standing_leans) if len(standing_leans) >= CONFIRM_FRAMES else None
+    return (standing_hip + ENTER_DROP * standing_leg, standing_hip + EXIT_DROP * standing_leg,
+            standing_lean, PREP_LEAN_RATIO * standing_leg)
 
 
 def count_reps(
@@ -75,10 +93,12 @@ def count_reps(
 
     ordered = sorted(frames)
     hip_index = 23 if side == "left" else 24
-    enter_y, exit_y = _thresholds([frames[frame] for frame in ordered[:REFERENCE_FRAMES]], hip_index)
-    for frame in ordered:
+    enter_y, exit_y, standing_lean, prep_lean_limit = _thresholds(
+        [frames[frame] for frame in ordered[:REFERENCE_FRAMES]], hip_index,
+    )
+    times = [next(iter(frames[frame].values())).time_ms for frame in ordered]
+    for frame, time_ms in zip(ordered, times):
         rows = frames[frame]
-        time_ms = next(iter(rows.values())).time_ms
         if time_ms < previous_ms:
             raise ValueError("장면 순서에 따라 time_ms가 감소했습니다")
         previous_ms = time_ms
@@ -110,9 +130,19 @@ def count_reps(
                 max_y, bottom_ms = hip_y, time_ms
             up_count = up_count + 1 if hip_y <= exit_y else 0
             if up_count >= CONFIRM_FRAMES:
-                results.append(Repetition(
-                    len(results) + 1, start_ms, bottom_ms, time_ms, True, source,
-                ))
+                is_preparation = False
+                if standing_lean is not None:
+                    earlier, later = PREP_LOOKBACK_MS
+                    first = bisect_left(times, start_ms - earlier)
+                    last = bisect_right(times, start_ms - later)
+                    deviations = [abs(lean - standing_lean) for candidate in ordered[first:last]
+                                  if (lean := _lean(frames[candidate], hip_index)) is not None]
+                    is_preparation = (len(deviations) >= CONFIRM_FRAMES
+                                      and median(deviations) > prep_lean_limit)
+                if not is_preparation:
+                    results.append(Repetition(
+                        len(results) + 1, start_ms, bottom_ms, time_ms, True, source,
+                    ))
                 in_down_phase = False
                 down_count = up_count = 0
                 start_ms = bottom_ms = None
