@@ -30,8 +30,9 @@ class TemporaryCriteria:
     # 임시값: 최저점 몸통 길이의 10%를 기능 확인용 경계로 선택했다.
     # 검증으로 구한 자세 기준이 아니다. 관절 튐과 실제 상대 움직임을 구분하지 못한다.
     hip_shoulder_rise_max: float = 0.10
-    # 임시값: 시작 시점 발 길이의 20%를 기능 확인용 경계로 사용한다.
-    heel_lift_max: float = 0.20
+    # 임시값: 반복 전 발 길이의 23%. L09 조정 자료의 정상·들림 범위 사이에서 골랐다.
+    # L08은 두 범위가 겹친다. 다른 영상에서의 정확도를 보장하는 기준이 아니다.
+    heel_lift_max: float = 0.23
 
 
 def _finite(value: object) -> bool:
@@ -178,7 +179,8 @@ def _assess_item(selected, rep, item, side, width, height, criteria):
     return AssessmentResult(rep.rep_index, item, status, Measurement(name, value, unit), reason, evidence)
 
 
-def _assess_heel_lift(selected, rep, side, width, height, criteria):
+def _heel_samples(selected, side, width, height, criteria):
+    """발끝은 기준 발 길이에 쓰고, 현재 발끝 높이로 뒤꿈치 상승을 상쇄하지 않는다."""
     heel, toe = (29, 31) if side == "left" else (30, 32)
     valid = []
     for time_ms, points in selected:
@@ -191,34 +193,52 @@ def _assess_heel_lift(selected, rep, side, width, height, criteria):
         dy = (front.y - back.y) * height
         length = math.hypot((front.x - back.x) * width, dy)
         if length > 0 and math.isfinite(length):
-            valid.append((time_ms, dy, length))
+            valid.append((time_ms, back.y * height, length))
+    return valid
 
+
+def _assess_heel_lift(frames, rep, side, width, height, criteria):
+    # 임시값: 자동 구간 시작이 실제 내려감보다 늦는 L09 관찰을 반영한다.
+    # 시작 1,000 ~ 500ms 전의 500ms를 기준으로 쓴다. 서 있는지는 별도로 판정하지 않는다.
+    # 기준이 없으면 이미 들린 반복 시작 자세로 대체하지 않고 보류한다.
+    baseline_start, baseline_end = rep.start_ms - 1000, rep.start_ms - 500
+    baseline_frames = [(t, points) for t, points in frames if baseline_start <= t < baseline_end]
+    baseline = _heel_samples(baseline_frames, side, width, height, criteria)
+    baseline_times = [max(0, baseline_start), *(t for t, _, _ in baseline), max(0, baseline_end)]
+    baseline_gap = max(b - a for a, b in zip(baseline_times, baseline_times[1:]))
+    baseline_ratio = len(baseline) / len(baseline_frames) if baseline_frames else 0.0
+    if (baseline_start < 0 or len(baseline) < 3 or baseline_ratio < criteria.min_valid_ratio
+            or baseline_gap > criteria.max_gap_ms):
+        return AssessmentResult(
+            rep.rep_index, "heel_lift", "withheld", None,
+            "동작 전의 뒤꿈치와 발끝을 충분히 확인할 수 없어 판단을 보류했습니다.",
+            Evidence(max(0, baseline_start), rep.end_ms),
+        )
+
+    selected = [(t, points) for t, points in frames if rep.start_ms <= t < rep.end_ms]
+    valid = _heel_samples(selected, side, width, height, criteria)
     times = [rep.start_ms, *(time_ms for time_ms, _, _ in valid), rep.end_ms]
     gap, gap_start, gap_end = max((b - a, a, b) for a, b in zip(times, times[1:]))
-    # 임시값: 시작 150ms 안에서 관측 세 개 이상으로 시작 자세를 잡는다.
-    baseline = [sample for sample in valid if sample[0] - rep.start_ms <= 150]
     ratio = len(valid) / len(selected) if selected else 0.0
-    if len(baseline) < 3 or ratio < criteria.min_valid_ratio or gap > criteria.max_gap_ms:
+    if not valid or ratio < criteria.min_valid_ratio or gap > criteria.max_gap_ms:
         evidence = (Evidence(gap_start, gap_end) if gap > criteria.max_gap_ms
                     else Evidence(rep.start_ms, rep.end_ms))
-        reason = ("동작 시작의 뒤꿈치와 발끝을 충분히 확인할 수 없어 판단을 보류했습니다."
-                  if len(baseline) < 3 else
-                  "뒤꿈치와 발끝의 움직임을 충분히 확인할 수 없어 판단을 보류했습니다.")
+        reason = "뒤꿈치와 발끝의 움직임을 충분히 확인할 수 없어 판단을 보류했습니다."
         return AssessmentResult(rep.rep_index, "heel_lift", "withheld", None, reason, evidence)
 
-    baseline_height = median(dy for _, dy, _ in baseline)
+    baseline_height = median(y for _, y, _ in baseline)
     baseline_length = median(length for _, _, length in baseline)
-    peak_ms, peak_height, _ = max(valid, key=lambda sample: sample[1])
-    value = (peak_height - baseline_height) / baseline_length
+    peak_ms, peak_height, _ = min(valid, key=lambda sample: sample[1])
+    value = max(0.0, (baseline_height - peak_height) / baseline_length)
     status = "good" if value <= criteria.heel_lift_max else "improve"
-    reason = ("발끝에 비해 뒤꿈치가 올라가는 움직임이 적었습니다." if status == "good"
+    reason = ("동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다." if status == "good"
               else "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.")
     # 개선 근거에서는 측정 기준인 시작 자세부터 최대 상승 장면까지 비교할 수 있게 한다.
-    evidence_start = rep.start_ms if status == "improve" else max(rep.start_ms, peak_ms - criteria.max_gap_ms)
+    evidence_start = baseline_start if status == "improve" else max(rep.start_ms, peak_ms - criteria.max_gap_ms)
     evidence = Evidence(evidence_start,
                         min(rep.end_ms, peak_ms + criteria.max_gap_ms))
     return AssessmentResult(rep.rep_index, "heel_lift", status,
-                            Measurement("heel_lift_height", value, "ratio"), reason, evidence)
+                            Measurement("heel_vertical_rise", value, "ratio"), reason, evidence)
 
 
 def assess_repetitions(
@@ -236,6 +256,8 @@ def assess_repetitions(
     영상 크기·신체 방향은 호출자가 명시한다. 구간은 임시로 시작 포함·끝 제외다.
     깊이·상체 기울기 두 항목은 bottom_ms를 각각의 극값 시각과 같다고 가정하지 않는다.
     상승 관계는 bottom_ms를 기준으로 사용한다. 자동 대체·보간은 없다.
+    뒤꿈치 들림은 반복 전 1,000 ~ 500ms의 기준 관측도 필요하므로 전체 영상 좌표를 받는다.
+    고정 카메라에서 뒤꿈치의 수직 상승을 재며, 기준 관측이 없으면 보류한다.
     구조가 모순된 입력은 ValueError, 관측 부족은 항목별 withheld로 구분한다.
     """
     _validate_settings(width, height, side, criteria)
@@ -262,7 +284,7 @@ def assess_repetitions(
                 Measurement("hip_shoulder_rise_difference", diagnostic.value, "ratio"),
                 reason, diagnostic.evidence,
             ))
-        results.append(_assess_heel_lift(selected, rep, side, width, height, criteria))
+        results.append(_assess_heel_lift(frames, rep, side, width, height, criteria))
     return results
 
 

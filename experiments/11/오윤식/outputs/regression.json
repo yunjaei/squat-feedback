@@ -1,0 +1,401 @@
+{
+  "기존 세 항목 일치 수": {
+    "l09": 36,
+    "l08": 33,
+    "6주차 기존 세 항목": 36
+  },
+  "세로 참고 결과": {
+    "세로_깊게": {
+      "repetitions": [
+        {
+          "rep_index": 1,
+          "start_ms": 4967,
+          "bottom_ms": 5933,
+          "end_ms": 7133,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 2,
+          "start_ms": 8700,
+          "bottom_ms": 9767,
+          "end_ms": 10733,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 3,
+          "start_ms": 12933,
+          "bottom_ms": 13700,
+          "end_ms": 14967,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 4,
+          "start_ms": 17133,
+          "bottom_ms": 17967,
+          "end_ms": 19100,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 5,
+          "start_ms": 21100,
+          "bottom_ms": 21833,
+          "end_ms": 23000,
+          "complete": true,
+          "source": "final"
+        }
+      ],
+      "depth_trunk": [
+        {
+          "rep_index": 1,
+          "item": "depth",
+          "status": "good",
+          "measurement": {
+            "name": "hip_knee_y_difference",
+            "value": -0.04224598407745361,
+            "unit": "ratio"
+          },
+          "reason": "엉덩이가 충분히 내려갔습니다.",
+          "evidence": {
+            "start_ms": 5900,
+            "end_ms": 6300
+          }
+        },
+        {
+          "rep_index": 1,
+          "item": "trunk_lean",
+          "status": "improve",
+          "measurement": {
+            "name": "trunk_angle_from_vertical",
+            "value": 48.80826747859651,
+            "unit": "deg"
+          },
+          "reason": "상체 기울기를 조금 줄여 보세요.",
+          "evidence": {
+            "start_ms": 6233,
+            "end_ms": 6633
+          }
+        },
+        {
+          "rep_index": 2,
+          "item": "depth",
+          "status": "good",
+          "measurement": {
+            "name": "hip_knee_y_difference",
+            "value": -0.053972721099853516,
+            "unit": "ratio"
+          },
+          "reason": "엉덩이가 충분히 내려갔습니다.",
+          "evidence": {
+            "start_ms": 9633,
+            "end_ms": 10033
+          }
+        },
+        {
+          "rep_index": 2,
+          "item": "trunk_lean",
+          "status": "improve",
+          "measurement": {
+            "name": "trunk_angle_from_vertical",
+            "value": 45.84184766217289,
+            "unit": "deg"
+          },
+          "reason": "상체 기울기를 조금 줄여 보세요.",
+          "evidence": {
+            "start_ms": 9933,
+            "end_ms": 10333
+          }
+        },
+        {
+          "rep_index": 3,
+          "item": "depth",
+          "status": "good",
+          "measurement": {
+            "name": "hip_knee_y_difference",
+            "value": -0.0418473482131958,
+            "unit": "ratio"
+          },
+          "reason": "엉덩이가 충분히 내려갔습니다.",
+          "evidence": {
+            "start_ms": 13567,
+            "end_ms": 13967
+          }
+        },
+        {
+          "rep_index": 3,
+          "item": "trunk_lean",
+          "status": "improve",
+          "measurement": {
+            "name": "trunk_angle_from_vertical",
+            "value": 50.78932586809972,
+            "unit": "deg"
+          },
+          "reason": "상체 기울기를 조금 줄여 보세요.",
+          "evidence": {
+            "start_ms": 14167,
+            "end_ms": 14567
+          }
+        },
+        {
+          "rep_index": 4,
+          "item": "depth",
+          "status": "good",
+          "measurement": {
+            "name": "hip_knee_y_difference",
+            "value": -0.03838610649108887,
+            "unit": "ratio"
+          },
+          "reason": "엉덩이가 충분히 내려갔습니다.",
+          "evidence": {
+            "start_ms": 17900,
+            "end_ms": 18300
+          }
+        },
+        {
+          "rep_index": 4,
+          "item": "trunk_lean",
+          "status": "improve",
+          "measurement": {
+            "name": "trunk_angle_from_vertical",
+            "value": 47.08028686277141,
+            "unit": "deg"
+          },
+          "reason": "상체 기울기를 조금 줄여 보세요.",
+          "evidence": {
+            "start_ms": 18167,
+            "end_ms": 18567
+          }
+        },
+        {
+          "rep_index": 5,
+          "item": "depth",
+          "status": "good",
+          "measurement": {
+            "name": "hip_knee_y_difference",
+            "value": -0.03467607498168945,
+            "unit": "ratio"
+          },
+          "reason": "엉덩이가 충분히 내려갔습니다.",
+          "evidence": {
+            "start_ms": 21633,
+            "end_ms": 22033
+          }
+        },
+        {
+          "rep_index": 5,
+          "item": "trunk_lean",
+          "status": "improve",
+          "measurement": {
+            "name": "trunk_angle_from_vertical",
+            "value": 46.61745830095542,
+            "unit": "deg"
+          },
+          "reason": "상체 기울기를 조금 줄여 보세요.",
+          "evidence": {
+            "start_ms": 22133,
+            "end_ms": 22533
+          }
+        }
+      ]
+    },
+    "세로_얕게": {
+      "repetitions": [
+        {
+          "rep_index": 1,
+          "start_ms": 5733,
+          "bottom_ms": 5933,
+          "end_ms": 7033,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 2,
+          "start_ms": 10300,
+          "bottom_ms": 10567,
+          "end_ms": 11867,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 3,
+          "start_ms": 15133,
+          "bottom_ms": 15500,
+          "end_ms": 16633,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 4,
+          "start_ms": 19433,
+          "bottom_ms": 19933,
+          "end_ms": 20800,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 5,
+          "start_ms": 23600,
+          "bottom_ms": 24000,
+          "end_ms": 24933,
+          "complete": true,
+          "source": "final"
+        }
+      ],
+      "depth_trunk": [
+        {
+          "rep_index": 1,
+          "item": "depth",
+          "status": "improve",
+          "measurement": {
+            "name": "hip_knee_y_difference",
+            "value": 0.09753453731536865,
+            "unit": "ratio"
+          },
+          "reason": "엉덩이를 조금 더 내려 보세요.",
+          "evidence": {
+            "start_ms": 5733,
+            "end_ms": 6133
+          }
+        },
+        {
+          "rep_index": 1,
+          "item": "trunk_lean",
+          "status": "good",
+          "measurement": {
+            "name": "trunk_angle_from_vertical",
+            "value": 32.10387538661612,
+            "unit": "deg"
+          },
+          "reason": "상체 기울기가 적절했습니다.",
+          "evidence": {
+            "start_ms": 6800,
+            "end_ms": 7033
+          }
+        },
+        {
+          "rep_index": 2,
+          "item": "depth",
+          "status": "improve",
+          "measurement": {
+            "name": "hip_knee_y_difference",
+            "value": 0.0900954008102417,
+            "unit": "ratio"
+          },
+          "reason": "엉덩이를 조금 더 내려 보세요.",
+          "evidence": {
+            "start_ms": 10367,
+            "end_ms": 10767
+          }
+        },
+        {
+          "rep_index": 2,
+          "item": "trunk_lean",
+          "status": "good",
+          "measurement": {
+            "name": "trunk_angle_from_vertical",
+            "value": 30.551305016736183,
+            "unit": "deg"
+          },
+          "reason": "상체 기울기가 적절했습니다.",
+          "evidence": {
+            "start_ms": 11233,
+            "end_ms": 11633
+          }
+        },
+        {
+          "rep_index": 3,
+          "item": "depth",
+          "status": "improve",
+          "measurement": {
+            "name": "hip_knee_y_difference",
+            "value": 0.08452028036117554,
+            "unit": "ratio"
+          },
+          "reason": "엉덩이를 조금 더 내려 보세요.",
+          "evidence": {
+            "start_ms": 15300,
+            "end_ms": 15700
+          }
+        },
+        {
+          "rep_index": 3,
+          "item": "trunk_lean",
+          "status": "good",
+          "measurement": {
+            "name": "trunk_angle_from_vertical",
+            "value": 35.06142788978888,
+            "unit": "deg"
+          },
+          "reason": "상체 기울기가 적절했습니다.",
+          "evidence": {
+            "start_ms": 16000,
+            "end_ms": 16400
+          }
+        },
+        {
+          "rep_index": 4,
+          "item": "depth",
+          "status": "good",
+          "measurement": {
+            "name": "hip_knee_y_difference",
+            "value": 0.07783538103103638,
+            "unit": "ratio"
+          },
+          "reason": "엉덩이가 충분히 내려갔습니다.",
+          "evidence": {
+            "start_ms": 19867,
+            "end_ms": 20267
+          }
+        },
+        {
+          "rep_index": 4,
+          "item": "trunk_lean",
+          "status": "good",
+          "measurement": {
+            "name": "trunk_angle_from_vertical",
+            "value": 32.04138851949134,
+            "unit": "deg"
+          },
+          "reason": "상체 기울기가 적절했습니다.",
+          "evidence": {
+            "start_ms": 19633,
+            "end_ms": 20033
+          }
+        },
+        {
+          "rep_index": 5,
+          "item": "depth",
+          "status": "improve",
+          "measurement": {
+            "name": "hip_knee_y_difference",
+            "value": 0.09607437252998352,
+            "unit": "ratio"
+          },
+          "reason": "엉덩이를 조금 더 내려 보세요.",
+          "evidence": {
+            "start_ms": 24133,
+            "end_ms": 24533
+          }
+        },
+        {
+          "rep_index": 5,
+          "item": "trunk_lean",
+          "status": "good",
+          "measurement": {
+            "name": "trunk_angle_from_vertical",
+            "value": 34.60730186316643,
+            "unit": "deg"
+          },
+          "reason": "상체 기울기가 적절했습니다.",
+          "evidence": {
+            "start_ms": 23800,
+            "end_ms": 24200
+          }
+        }
+      ]
+    }
+  }
+}
