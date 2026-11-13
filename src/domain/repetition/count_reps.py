@@ -15,7 +15,7 @@ CONFIRM_FRAMES = 3
 
 # 임시값: 내려감 문턱에 닿기 전 이미 크게 숙인 준비 동작을 거른다(Q07).
 PREP_LOOKBACK_MS = (500, 333)
-PREP_LEAN_RATIO = 0.25
+PREP_LEAN_RATIO = 0.28
 
 # 임시값: 영상 앞부분에 서 있는 기준을 구할 관절이 부족할 때 쓰는 기존 문턱.
 ENTER_Y = 0.60
