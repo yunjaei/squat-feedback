@@ -57,10 +57,23 @@ def _thresholds(
             standing_lean, PREP_LEAN_RATIO * standing_leg)
 
 
+def _preparation_ratio(frames, ordered, times, start_ms, hip_index, standing_lean, limit):
+    if standing_lean is None:
+        return None
+    earlier, later = PREP_LOOKBACK_MS
+    first = bisect_left(times, start_ms - earlier)
+    last = bisect_right(times, start_ms - later)
+    deviations = [abs(lean - standing_lean) for candidate in ordered[first:last]
+                  if (lean := _lean(frames[candidate], hip_index)) is not None]
+    return median(deviations) / limit if len(deviations) >= CONFIRM_FRAMES else None
+
+
 def count_reps(
     landmarks: list[PoseLandmark],
     source: Literal["live", "final"] = "final",
     side: Literal["left", "right"] = "left",  # D38: 기본 촬영은 왼쪽 측면이다.
+    *,
+    standing_reference: list[PoseLandmark] | None = None,
 ) -> list[Repetition]:
     """관절 행 목록을 받아 반복 목록을 반환한다. 파일·화면을 사용하지 않는다.
 
@@ -96,6 +109,13 @@ def count_reps(
     enter_y, exit_y, standing_lean, prep_lean_limit = _thresholds(
         [frames[frame] for frame in ordered[:REFERENCE_FRAMES]], hip_index,
     )
+    if standing_reference is not None:
+        reference_frames = {}
+        for point in standing_reference:
+            reference_frames.setdefault(point.frame, {})[point.landmark] = point
+        _, _, standing_lean, prep_lean_limit = _thresholds(
+            list(reference_frames.values())[:REFERENCE_FRAMES], hip_index,
+        )
     times = [next(iter(frames[frame].values())).time_ms for frame in ordered]
     for frame, time_ms in zip(ordered, times):
         rows = frames[frame]
@@ -130,16 +150,9 @@ def count_reps(
                 max_y, bottom_ms = hip_y, time_ms
             up_count = up_count + 1 if hip_y <= exit_y else 0
             if up_count >= CONFIRM_FRAMES:
-                is_preparation = False
-                if standing_lean is not None:
-                    earlier, later = PREP_LOOKBACK_MS
-                    first = bisect_left(times, start_ms - earlier)
-                    last = bisect_right(times, start_ms - later)
-                    deviations = [abs(lean - standing_lean) for candidate in ordered[first:last]
-                                  if (lean := _lean(frames[candidate], hip_index)) is not None]
-                    is_preparation = (len(deviations) >= CONFIRM_FRAMES
-                                      and median(deviations) > prep_lean_limit)
-                if not is_preparation:
+                ratio = _preparation_ratio(frames, ordered, times, start_ms, hip_index,
+                                           standing_lean, prep_lean_limit)
+                if ratio is None or ratio <= 1:
                     results.append(Repetition(
                         len(results) + 1, start_ms, bottom_ms, time_ms, True, source,
                     ))
