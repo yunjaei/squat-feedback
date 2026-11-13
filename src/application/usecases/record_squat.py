@@ -11,7 +11,7 @@ from src.application.usecases.heel_lift_alert import HeelLiftAlert, HeelLiftSumm
 from src.application.usecases.preview import PreviewFrame, build_preview
 from src.application.usecases.progress import Progress
 from src.domain.models.pose import PoseLandmark
-from src.domain.repetition.count_reps import count_reps
+from src.domain.repetition.count_reps import REFERENCE_FRAMES, count_reps
 
 _STOP_MESSAGES: dict[StopReason, str | None] = {
     "target_reps": None,
@@ -48,6 +48,8 @@ class RecordSquat:
         self._side = side
         self._session: CaptureSession | None = None
         self._pending: list[PoseLandmark] = []  # 마지막 완료 반복 뒤의 관절 행
+        self._standing_reference: list[PoseLandmark] = []
+        self._reference_frame_count = 0
         self._latest_frame: VideoFrame | None = None  # 미리보기용 가장 최근 장면
         self._latest_landmarks: list[PoseLandmark] | None = None  # 가장 최근에 인식한 장면의 관절
         self._heel_alert = heel_alert
@@ -58,6 +60,8 @@ class RecordSquat:
     def start(self) -> Progress:
         self._session = CaptureSession(session_id=uuid.uuid4().hex)
         self._pending = []
+        self._standing_reference = []
+        self._reference_frame_count = 0
         self._latest_frame = None
         self._latest_landmarks = None
         self._alert_running = False
@@ -124,8 +128,14 @@ class RecordSquat:
         return build_preview(frame.frame, frame.time_ms, frame.image, self._latest_landmarks, self._side)
 
     def _count(self, landmarks: list[PoseLandmark]) -> None:
+        if landmarks and self._reference_frame_count < REFERENCE_FRAMES:
+            self._standing_reference.extend(landmarks)
+            self._reference_frame_count += 1
         self._pending.extend(landmarks)
-        completed = [rep for rep in count_reps(self._pending, source="live", side=self._side) if rep.complete]
+        completed = [rep for rep in count_reps(
+            self._pending, source="live", side=self._side,
+            standing_reference=self._standing_reference,
+        ) if rep.complete]
         if not completed:
             return
         last = completed[-1]
