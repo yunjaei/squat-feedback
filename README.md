@@ -65,7 +65,7 @@
 | 웹캠 + 센서 + 부저 | `python -m src.bootstrap.run_app --buzzer-port COM3` (COM3 자리에 확인한 번호) |
 | 웹캠 + 센서 (부저 없음) | `python -m src.bootstrap.run_app` |
 | 웹캠만 (센서 없음) | `python -m src.bootstrap.run_app --pressure none` |
-| 장치 없이 시험 (압력 기록 재생) | `python -m src.bootstrap.run_app --pressure replay` |
+| 웹캠 + 압력 기록 재생 (센서·부저 없이 시험) | `python -m src.bootstrap.run_app --pressure replay` |
 | 고를 수 있는 값 전체 보기 | `python -m src.bootstrap.run_app --help` |
 
 1. 처음에 `압력 센서 연결: 됨, 부저: COM3`이 나오는지 본다. `안내:` 줄이 나오면 연결하지 못한 이유다.
