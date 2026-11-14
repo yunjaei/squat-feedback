@@ -11,6 +11,7 @@ import json
 import math
 import os
 import platform
+import re
 import subprocess
 from pathlib import Path
 
@@ -18,6 +19,20 @@ from .compare_heel import ROOT, save
 from .prepare_l15 import build_comparison, _integer
 
 SESSIONS = {"05": ("⑤", "05_normal_scoring"), "06": ("⑥", "06_heel_lift_scoring")}
+
+
+def verify_analysis_ref(reference):
+    """실행할 분석 코드가 지정한 40자 커밋과 같은지 확인한다."""
+    if not re.fullmatch(r"[0-9a-f]{40}", reference):
+        raise ValueError("분석 기준 커밋은 생략하지 않은 40자 소문자 SHA로 지정하세요.")
+    resolved = subprocess.check_output(["git", "rev-parse", "--verify", reference + "^{commit}"],
+                                       cwd=ROOT, text=True).strip()
+    changed = subprocess.run(["git", "diff", "--quiet", resolved, "--", "src/"], cwd=ROOT).returncode
+    untracked = subprocess.check_output(["git", "ls-files", "--others", "--exclude-standard", "--", "src/"],
+                                        cwd=ROOT, text=True).strip()
+    if changed or untracked:
+        raise ValueError("현재 src가 지정한 채점 기준 커밋과 다릅니다. 기준을 바꾸지 말고 실행 환경을 확인하세요.")
+    return resolved
 
 
 def read_annotations(path, marker):
@@ -129,7 +144,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-dir", required=True, type=Path)
     parser.add_argument("--annotations", required=True, type=Path)
-    parser.add_argument("--annotations-ref", required=True, help="예: PR150@커밋SHA (확정 전임을 기록)")
+    parser.add_argument("--annotations-ref", required=True, help="예: 커밋SHA:사람표경로")
+    parser.add_argument("--analysis-ref", help="src를 고정할 40자 커밋 SHA. --analyze 실행 시 필수")
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--model", type=Path)
     parser.add_argument("--analyze", action="store_true")
@@ -139,6 +155,16 @@ def main():
     model = args.model.resolve() if args.model else None
     if args.analyze and (model is None or not model.is_file()):
         parser.error("--analyze에는 실제 모델 파일 --model이 필요합니다.")
+    if args.analyze and not args.analysis_ref:
+        parser.error("--analyze에는 고정 코드 확인을 위한 --analysis-ref가 필요합니다.")
+    analysis_ref = verify_analysis_ref(args.analysis_ref) if args.analysis_ref else None
+    annotations_verified = None
+    if analysis_ref and annotations.is_relative_to(ROOT):
+        relative = annotations.relative_to(ROOT).as_posix()
+        original = subprocess.check_output(["git", "show", analysis_ref + ":" + relative], cwd=ROOT)
+        annotations_verified = original.replace(b"\r\n", b"\n") == annotations.read_bytes().replace(b"\r\n", b"\n")
+        if not annotations_verified:
+            raise ValueError("사람 표시 표가 지정한 기준 커밋과 다릅니다. 확정된 표 버전을 확인하세요.")
     # 원본 파일을 출력 경로로 덮어쓰지 않는다.
     if output == input_dir:
         parser.error("출력 폴더를 원본 입력 폴더와 다르게 지정하세요.")
@@ -148,8 +174,9 @@ def main():
                     ROOT / "src/application/usecases/analyze_squat.py", ROOT / "src/adapters/pose/pose_landmarker.py"]
     code = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
             for p in source_paths}
-    summary = {"purpose": "팀원 PR 확정 전 준비 실행. 최종 L15 채점 아님.", "complete": False,
+    summary = {"purpose": "고정 코드와 확정 자료의 재분석 준비 실행. 최종 제출 전 확인용.", "complete": False,
                "head_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+               "analysis_commit": analysis_ref, "annotations_match_analysis_commit": annotations_verified,
                "annotations_ref": args.annotations_ref, "annotations_sha256": hashlib.sha256(annotations.read_bytes()).hexdigest(),
                "source_sha256": code, "python": platform.python_version(), "sensor_extra_offset_ms": 0,
                "sessions": {}}
@@ -168,6 +195,7 @@ def main():
         if any(t >= info["duration_ms"] for t in alert["lift_ms"]):
             warnings.append("영상 길이 밖의 센서 감지 시각이 있습니다. 원문을 유지합니다.")
         packet = {"purpose": summary["purpose"], "annotations_ref": args.annotations_ref,
+                  "analysis_commit": analysis_ref,
                   "session": session, "video": info, "human_count": len(labels), "labels": labels,
                   "L02 동일 장면 구간": "미확인. 팀원 L02 표가 확정되면 해당 반복에 반영할 것.",
                   "sensor_available": available, "sensor_baseline": alert["baseline"],

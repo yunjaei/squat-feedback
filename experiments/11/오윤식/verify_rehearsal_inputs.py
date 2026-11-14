@@ -3,10 +3,12 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
 from pathlib import Path
 
 from .compare_heel import HERE
-from .rehearse_l15 import read_annotations, read_alert
+from .rehearse_l15 import read_annotations, read_alert, verify_analysis_ref
 
 
 class RehearsalInputTests(unittest.TestCase):
@@ -75,6 +77,23 @@ class RehearsalInputTests(unittest.TestCase):
     def test_buzzer_ack_blocks_scoring_input(self):
         with self.assertRaises(ValueError):
             self.alert(lift_ms=[100], acked_ms=[100])
+
+    def test_analysis_reference_requires_full_commit(self):
+        for reference in ("develop", "5302d72", "--help"):
+            with self.subTest(reference=reference), self.assertRaises(ValueError):
+                verify_analysis_ref(reference)
+
+    def test_changed_src_blocks_pinned_analysis(self):
+        with patch("subprocess.check_output", side_effect=["a"*40, ""]), \
+                patch("subprocess.run", return_value=SimpleNamespace(returncode=1)):
+            with self.assertRaises(ValueError):
+                verify_analysis_ref("a"*40)
+
+    def test_untracked_src_blocks_pinned_analysis(self):
+        with patch("subprocess.check_output", side_effect=["a"*40, "src/untracked.py"]), \
+                patch("subprocess.run", return_value=SimpleNamespace(returncode=0)):
+            with self.assertRaises(ValueError):
+                verify_analysis_ref("a"*40)
 
 
 if __name__ == "__main__":
