@@ -13,6 +13,7 @@ import os
 import platform
 import re
 import subprocess
+from dataclasses import asdict
 from pathlib import Path
 
 from .compare_heel import ROOT, save
@@ -117,7 +118,7 @@ def inspect_video(path):
             "inference_clock": "팀 저장 영상 어댑터의 평균 fps 시각", "opencv": cv2.__version__}
 
 
-def analyze_video(video, model):
+def analyze_video(video, model, pose_output=None):
     import mediapipe
     if mediapipe.__version__ != "1.0.1":
         raise ValueError("팀 MediaPipe 1.0.1 환경에서 준비 재분석을 실행하세요.")
@@ -127,7 +128,23 @@ def analyze_video(video, model):
     try:
         # Windows MediaPipe 모델 로더의 한글 절대 경로 문제를 피한다.
         os.chdir(model.parent)
-        analysis = AnalyzeSquat(SavedVideoPoseReader(model.name), side="left")
+        reader = SavedVideoPoseReader(model.name)
+        if pose_output is not None:
+            class RecordingReader:
+                """같은 분석에 전달한 좌표를 재현 자료로 보존한다."""
+
+                def read(self, video_path):
+                    poses = reader.read(video_path)
+                    with pose_output.open("w", encoding="utf-8", newline="") as stream:
+                        writer = csv.DictWriter(stream, fieldnames=list(asdict(poses.landmarks[0])))
+                        writer.writeheader()
+                        writer.writerows(asdict(point) for point in poses.landmarks)
+                    return poses
+
+            reader_for_analysis = RecordingReader()
+        else:
+            reader_for_analysis = reader
+        analysis = AnalyzeSquat(reader_for_analysis, side="left")
         progress = analysis.run(str(video))
         if progress.state != "done":
             raise ValueError(progress.message)
@@ -136,11 +153,11 @@ def analyze_video(video, model):
         os.chdir(previous)
     # 개인 절대 경로 대신 입력 해시와 파일명으로 연결한다.
     report["video_path"] = video.name
-    report["preparation_mediapipe_version"] = mediapipe.__version__
+    report["mediapipe_version"] = mediapipe.__version__
     return report
 
 
-def main():
+def main(*, submission=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-dir", required=True, type=Path)
     parser.add_argument("--annotations", required=True, type=Path)
@@ -148,7 +165,7 @@ def main():
     parser.add_argument("--analysis-ref", help="src를 고정할 40자 커밋 SHA. --analyze 실행 시 필수")
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--model", type=Path)
-    parser.add_argument("--analyze", action="store_true")
+    parser.add_argument("--analyze", action="store_true", default=submission)
     args = parser.parse_args()
     input_dir, output = args.input_dir.resolve(), args.output_dir.resolve()
     annotations = args.annotations.resolve()
@@ -174,13 +191,16 @@ def main():
                     ROOT / "src/application/usecases/analyze_squat.py", ROOT / "src/adapters/pose/pose_landmarker.py"]
     code = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
             for p in source_paths}
-    summary = {"purpose": "고정 코드와 확정 자료의 재분석 준비 실행. 최종 제출 전 확인용.", "complete": False,
+    purpose = ("L15 채점 제출 결과. 분석 코드는 지정 커밋으로 고정하고 자동 대응 누락을 별도 집계함."
+               if submission else "고정 코드와 확정 자료의 재분석 준비 실행. 최종 제출 전 확인용.")
+    summary = {"purpose": purpose, "complete": False,
                "head_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                "analysis_commit": analysis_ref, "annotations_match_analysis_commit": annotations_verified,
                "annotations_ref": args.annotations_ref, "annotations_sha256": hashlib.sha256(annotations.read_bytes()).hexdigest(),
                "source_sha256": code, "python": platform.python_version(), "sensor_extra_offset_ms": 0,
                "sessions": {}}
-    summary_path = output / ("rehearsal_summary.json" if args.analyze else "preflight_summary.json")
+    suffix = "l15" if submission else "rehearsal" if args.analyze else "preflight"
+    summary_path = output / f"{suffix}_summary.json"
     # 중간에 실패하면 과거 성공 보고서를 이번 실행의 성공으로 오해하지 않게 한다.
     save(summary_path, summary)
     for session, (marker, stem) in SESSIONS.items():
@@ -200,19 +220,27 @@ def main():
                   "L02 동일 장면 구간": "미확인. 팀원 L02 표가 확정되면 해당 반복에 반영할 것.",
                   "sensor_available": available, "sensor_baseline": alert["baseline"],
                   "sensor_message": alert["message"], "warnings": warnings,
-                  "input_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (video, alert_path)}}
+                  "input_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (video, alert_path)},
+                  "input_normalized_sha256": {alert_path.name: hashlib.sha256(
+                      alert_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()}}
         if args.analyze:
-            camera = analyze_video(video, model)
+            pose_output = output / f"{stem}_pose.csv" if submission else None
+            camera = analyze_video(video, model, pose_output)
             comparison = build_comparison(labels, camera["repetitions"], camera["assessments"],
                                           alert["lift_ms"], sensor_available=available)
             packet.update(comparison)
             packet["camera_reanalysis"] = camera
             packet["model"] = {"name": model.name, "sha256": hashlib.sha256(model.read_bytes()).hexdigest()}
-            with (output / f"{stem}_rehearsal.csv").open("w", encoding="utf-8-sig", newline="") as stream:
+            if pose_output is not None:
+                packet["pose_csv"] = {"name": pose_output.name,
+                                      "sha256": hashlib.sha256(pose_output.read_bytes()).hexdigest(),
+                                      "normalized_sha256": hashlib.sha256(
+                                          pose_output.read_bytes().replace(b"\r\n", b"\n")).hexdigest()}
+            with (output / f"{stem}_{suffix}.csv").open("w", encoding="utf-8-sig", newline="") as stream:
                 writer = csv.DictWriter(stream, fieldnames=list(comparison["rows"][0]))
                 writer.writeheader()
                 writer.writerows(comparison["rows"])
-        save(output / f"{stem}_{'rehearsal' if args.analyze else 'preflight'}.json", packet)
+        save(output / f"{stem}_{suffix}.json", packet)
         summary["sessions"][session] = packet
         print(f"{marker}: 사람 표시 {len(labels)}회, 디코딩 {info['decoded_frames']}장면, 주의 {len(warnings)}건")
     summary["complete"] = True

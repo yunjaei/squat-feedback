@@ -1,0 +1,235 @@
+{
+  "purpose": "반복 누락 원인 확인용. 이전 코드로 최종 채점을 대체하지 않음.",
+  "analysis_commit": "5302d725c56dc9e590d1bcbc6a5c9b0c41056326",
+  "previous_commit": "7952b4c26f767f788bac06bf43038c8b8a9f64d1",
+  "previous_counter_sha256": "b92b4bbaa9a2752344e13b8251c6803c6567505fdcb7d63c0ff32820a6401171",
+  "sessions": {
+    "05": {
+      "human_count": 5,
+      "before_count": 5,
+      "after_count": 0,
+      "before": [
+        {
+          "rep_index": 1,
+          "start_ms": 2067,
+          "bottom_ms": 2333,
+          "end_ms": 2733,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 2,
+          "start_ms": 5067,
+          "bottom_ms": 5367,
+          "end_ms": 5800,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 3,
+          "start_ms": 7867,
+          "bottom_ms": 8167,
+          "end_ms": 8567,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 4,
+          "start_ms": 10933,
+          "bottom_ms": 11200,
+          "end_ms": 11567,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 5,
+          "start_ms": 14200,
+          "bottom_ms": 14533,
+          "end_ms": 14933,
+          "complete": true,
+          "source": "final"
+        }
+      ],
+      "after": [],
+      "standing_lean": 0.0798218846321106,
+      "preparation_limit": 0.12184661388397218,
+      "enter_y": 0.5099079573154449,
+      "exit_y": 0.47074297428131107,
+      "candidates": [
+        {
+          "사람 반복 후보": "1",
+          "시작(ms)": 2067,
+          "최저점(ms)": 2333,
+          "끝(ms)": 2733,
+          "준비 동작 비율": 1.0364380094271974,
+          "현재 유지": false
+        },
+        {
+          "사람 반복 후보": "2",
+          "시작(ms)": 5067,
+          "최저점(ms)": 5367,
+          "끝(ms)": 5800,
+          "준비 동작 비율": 1.0846616350110654,
+          "현재 유지": false
+        },
+        {
+          "사람 반복 후보": "3",
+          "시작(ms)": 7867,
+          "최저점(ms)": 8167,
+          "끝(ms)": 8567,
+          "준비 동작 비율": 1.1833986046382574,
+          "현재 유지": false
+        },
+        {
+          "사람 반복 후보": "4",
+          "시작(ms)": 10933,
+          "최저점(ms)": 11200,
+          "끝(ms)": 11567,
+          "준비 동작 비율": 1.2520422190086073,
+          "현재 유지": false
+        },
+        {
+          "사람 반복 후보": "5",
+          "시작(ms)": 14200,
+          "최저점(ms)": 14533,
+          "끝(ms)": 14933,
+          "준비 동작 비율": 1.1281858528482291,
+          "현재 유지": false
+        }
+      ],
+      "pose_sha256": "9e81c3a6a40197cd73717f856b38e7ca94b9350f05375e21a745090d1da26735",
+      "video_sha256": null,
+      "model_sha256": null
+    },
+    "06": {
+      "human_count": 6,
+      "before_count": 5,
+      "after_count": 4,
+      "before": [
+        {
+          "rep_index": 1,
+          "start_ms": 8567,
+          "bottom_ms": 8800,
+          "end_ms": 9033,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 2,
+          "start_ms": 11433,
+          "bottom_ms": 11600,
+          "end_ms": 11967,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 3,
+          "start_ms": 13733,
+          "bottom_ms": 13900,
+          "end_ms": 14200,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 4,
+          "start_ms": 16267,
+          "bottom_ms": 16433,
+          "end_ms": 16867,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 5,
+          "start_ms": 18900,
+          "bottom_ms": 19300,
+          "end_ms": 19667,
+          "complete": true,
+          "source": "final"
+        }
+      ],
+      "after": [
+        {
+          "rep_index": 1,
+          "start_ms": 11433,
+          "bottom_ms": 11600,
+          "end_ms": 11967,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 2,
+          "start_ms": 13733,
+          "bottom_ms": 13900,
+          "end_ms": 14200,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 3,
+          "start_ms": 16267,
+          "bottom_ms": 16433,
+          "end_ms": 16867,
+          "complete": true,
+          "source": "final"
+        },
+        {
+          "rep_index": 4,
+          "start_ms": 18900,
+          "bottom_ms": 19300,
+          "end_ms": 19667,
+          "complete": true,
+          "source": "final"
+        }
+      ],
+      "standing_lean": 0.018133148550987244,
+      "preparation_limit": 0.12988157331943515,
+      "enter_y": 0.49585390850901606,
+      "exit_y": 0.4541062599420548,
+      "candidates": [
+        {
+          "사람 반복 후보": "2",
+          "시작(ms)": 8567,
+          "최저점(ms)": 8800,
+          "끝(ms)": 9033,
+          "준비 동작 비율": 1.2487579399292774,
+          "현재 유지": false
+        },
+        {
+          "사람 반복 후보": "3",
+          "시작(ms)": 11433,
+          "최저점(ms)": 11600,
+          "끝(ms)": 11967,
+          "준비 동작 비율": 0.7056542512371702,
+          "현재 유지": true
+        },
+        {
+          "사람 반복 후보": "4",
+          "시작(ms)": 13733,
+          "최저점(ms)": 13900,
+          "끝(ms)": 14200,
+          "준비 동작 비율": 0.8794311447136662,
+          "현재 유지": true
+        },
+        {
+          "사람 반복 후보": "5",
+          "시작(ms)": 16267,
+          "최저점(ms)": 16433,
+          "끝(ms)": 16867,
+          "준비 동작 비율": 0.5392642883321681,
+          "현재 유지": true
+        },
+        {
+          "사람 반복 후보": "6",
+          "시작(ms)": 18900,
+          "최저점(ms)": 19300,
+          "끝(ms)": 19667,
+          "준비 동작 비율": 0.656970907076571,
+          "현재 유지": true
+        }
+      ],
+      "pose_sha256": "60ca05cc56f5072f746ebfd67f3ea64fd435def96c5255222ebd35e45c4391d8",
+      "video_sha256": null,
+      "model_sha256": null
+    }
+  }
+}

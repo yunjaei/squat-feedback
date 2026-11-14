@@ -1,0 +1,214 @@
+{
+  "purpose": "L15 채점 제출 결과. 분석 코드는 지정 커밋으로 고정하고 자동 대응 누락을 별도 집계함.",
+  "annotations_ref": "5302d725c56dc9e590d1bcbc6a5c9b0c41056326:experiments/11/서준영/l15_human_annotations.md",
+  "analysis_commit": "5302d725c56dc9e590d1bcbc6a5c9b0c41056326",
+  "session": "05",
+  "video": {
+    "width": 720,
+    "height": 1280,
+    "reported_fps": 30.0,
+    "reported_frames": 489,
+    "decoded_frames": 489,
+    "last_frame_ms": 16267,
+    "duration_ms": 16300,
+    "inference_clock": "팀 저장 영상 어댑터의 평균 fps 시각",
+    "opencv": "5.0.0"
+  },
+  "human_count": 5,
+  "labels": [
+    {
+      "index": 1,
+      "start": 1667,
+      "end": 3267,
+      "gap": null,
+      "contact": null,
+      "kind": "정상",
+      "sensor_note": "사람 표시 원문 유지"
+    },
+    {
+      "index": 2,
+      "start": 4633,
+      "end": 6100,
+      "gap": null,
+      "contact": null,
+      "kind": "정상",
+      "sensor_note": "사람 표시 원문 유지"
+    },
+    {
+      "index": 3,
+      "start": 7467,
+      "end": 8767,
+      "gap": null,
+      "contact": null,
+      "kind": "정상",
+      "sensor_note": "사람 표시 원문 유지"
+    },
+    {
+      "index": 4,
+      "start": 10433,
+      "end": 11867,
+      "gap": null,
+      "contact": null,
+      "kind": "정상",
+      "sensor_note": "사람 표시 원문 유지"
+    },
+    {
+      "index": 5,
+      "start": 13733,
+      "end": 15267,
+      "gap": null,
+      "contact": null,
+      "kind": "정상",
+      "sensor_note": "사람 표시 원문 유지"
+    }
+  ],
+  "L02 동일 장면 구간": "미확인. 팀원 L02 표가 확정되면 해당 반복에 반영할 것.",
+  "sensor_available": true,
+  "sensor_baseline": 1641.095238095238,
+  "sensor_message": null,
+  "warnings": [],
+  "input_sha256": {
+    "05_normal_scoring.mp4": "56e33d8eb0df2b5b1b66a54ffc291e0c2c4d17c2e3ba1d349abbd4a7e3a431b0",
+    "05_normal_scoring_alert.json": "8a2d4baf5e7ae7fc7376a9e2a736169eed1ff9601a95a2fa2c8e98d24b722604"
+  },
+  "input_normalized_sha256": {
+    "05_normal_scoring_alert.json": "b8dfaf5000833b875c3ea0cfa18d44cb91fbbcec4184bc2ddec1e40d0a6a35c1"
+  },
+  "rows": [
+    {
+      "사람 반복": 1,
+      "사람 표시": "정상",
+      "사람 시작(ms)": 1667,
+      "사람 끝(ms)": 3267,
+      "첫 틈(ms)": null,
+      "재접촉(ms)": null,
+      "자동 반복 후보": "",
+      "자동 시작(ms)": null,
+      "자동 끝(ms)": null,
+      "카메라 판정": null,
+      "근거 시작(ms)": null,
+      "근거 끝(ms)": null,
+      "카메라 설명": null,
+      "센서 구간 내 감지(ms)": "",
+      "센서 판정": "들림 없음",
+      "카메라-센서 비교": "대응 없음",
+      "센서-사람 참고 비교": "일치",
+      "기존 사람 표의 센서 결과 메모": "사람 표시 원문 유지"
+    },
+    {
+      "사람 반복": 2,
+      "사람 표시": "정상",
+      "사람 시작(ms)": 4633,
+      "사람 끝(ms)": 6100,
+      "첫 틈(ms)": null,
+      "재접촉(ms)": null,
+      "자동 반복 후보": "",
+      "자동 시작(ms)": null,
+      "자동 끝(ms)": null,
+      "카메라 판정": null,
+      "근거 시작(ms)": null,
+      "근거 끝(ms)": null,
+      "카메라 설명": null,
+      "센서 구간 내 감지(ms)": "",
+      "센서 판정": "들림 없음",
+      "카메라-센서 비교": "대응 없음",
+      "센서-사람 참고 비교": "일치",
+      "기존 사람 표의 센서 결과 메모": "사람 표시 원문 유지"
+    },
+    {
+      "사람 반복": 3,
+      "사람 표시": "정상",
+      "사람 시작(ms)": 7467,
+      "사람 끝(ms)": 8767,
+      "첫 틈(ms)": null,
+      "재접촉(ms)": null,
+      "자동 반복 후보": "",
+      "자동 시작(ms)": null,
+      "자동 끝(ms)": null,
+      "카메라 판정": null,
+      "근거 시작(ms)": null,
+      "근거 끝(ms)": null,
+      "카메라 설명": null,
+      "센서 구간 내 감지(ms)": "",
+      "센서 판정": "들림 없음",
+      "카메라-센서 비교": "대응 없음",
+      "센서-사람 참고 비교": "일치",
+      "기존 사람 표의 센서 결과 메모": "사람 표시 원문 유지"
+    },
+    {
+      "사람 반복": 4,
+      "사람 표시": "정상",
+      "사람 시작(ms)": 10433,
+      "사람 끝(ms)": 11867,
+      "첫 틈(ms)": null,
+      "재접촉(ms)": null,
+      "자동 반복 후보": "",
+      "자동 시작(ms)": null,
+      "자동 끝(ms)": null,
+      "카메라 판정": null,
+      "근거 시작(ms)": null,
+      "근거 끝(ms)": null,
+      "카메라 설명": null,
+      "센서 구간 내 감지(ms)": "",
+      "센서 판정": "들림 없음",
+      "카메라-센서 비교": "대응 없음",
+      "센서-사람 참고 비교": "일치",
+      "기존 사람 표의 센서 결과 메모": "사람 표시 원문 유지"
+    },
+    {
+      "사람 반복": 5,
+      "사람 표시": "정상",
+      "사람 시작(ms)": 13733,
+      "사람 끝(ms)": 15267,
+      "첫 틈(ms)": null,
+      "재접촉(ms)": null,
+      "자동 반복 후보": "",
+      "자동 시작(ms)": null,
+      "자동 끝(ms)": null,
+      "카메라 판정": null,
+      "근거 시작(ms)": null,
+      "근거 끝(ms)": null,
+      "카메라 설명": null,
+      "센서 구간 내 감지(ms)": "",
+      "센서 판정": "들림 없음",
+      "카메라-센서 비교": "대응 없음",
+      "센서-사람 참고 비교": "일치",
+      "기존 사람 표의 센서 결과 메모": "사람 표시 원문 유지"
+    }
+  ],
+  "summary": {
+    "일치": 0,
+    "불일치": 0,
+    "보류": 0,
+    "대응 없음": 5,
+    "대응 모호": 0,
+    "카메라 결과 없음": 0,
+    "센서 확인 불가": 0,
+    "사람 반복 수": 5,
+    "이진 비교 가능 수": 0,
+    "센서-사람 불일치 반복": []
+  },
+  "사람 구간과 겹치지 않는 자동 반복": [],
+  "사람 구간 밖 센서 감지(ms)": [],
+  "camera_reanalysis": {
+    "progress": {
+      "state": "done",
+      "rep_count": 0,
+      "elapsed_ms": 16267,
+      "message": "자세를 충분히 확인하지 못했습니다. 전신과 관절이 잘 보이도록 카메라 위치와 장애물을 확인한 뒤 다시 촬영해 주세요."
+    },
+    "video_path": "05_normal_scoring.mp4",
+    "repetitions": [],
+    "assessments": [],
+    "mediapipe_version": "1.0.1"
+  },
+  "model": {
+    "name": "pose_landmarker_full.task",
+    "sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1"
+  },
+  "pose_csv": {
+    "name": "05_normal_scoring_pose.csv",
+    "sha256": "9e81c3a6a40197cd73717f856b38e7ca94b9350f05375e21a745090d1da26735",
+    "normalized_sha256": "ce9e40c5dfb5b2961a3746798e5e25a8fe1c4fa6fc6f95339e3ec1f8f7fa6430"
+  }
+}
