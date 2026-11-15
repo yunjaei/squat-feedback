@@ -169,9 +169,7 @@ class ResultWindow(QMainWindow):
         self.result_heading_widget = QWidget()
         result_heading = QHBoxLayout(self.result_heading_widget)
         result_heading.setContentsMargins(0, 0, 0, 0)
-        self.summary_label = QLabel()
-        self.summary_label.setWordWrap(True)
-        result_heading.addWidget(self.summary_label, 1)
+        result_heading.addStretch(1)
         self.measurement_checkbox = QCheckBox("측정값 표시")
         self.measurement_checkbox.toggled.connect(self._set_measurements_visible)
         result_heading.addWidget(self.measurement_checkbox)
@@ -331,14 +329,6 @@ class ResultWindow(QMainWindow):
         )
 
     def _show_assessments(self, assessments: list[dict]) -> None:
-        counts = {
-            status: sum(assessment.get("status") == status for assessment in assessments)
-            for status in _STATUS_NAMES
-        }
-        self.summary_label.setText(
-            f"항목별 평가: 잘함 {counts['good']}개 · 개선할 점 {counts['improve']}개 · "
-            f"판단 보류 {counts['withheld']}개"
-        )
         self.results_table.setRowCount(len(assessments))
         # 화면의 행만 시간순으로 배치한다. 입력 목록과 판정·근거 시각은 바꾸지 않는다.
         ordered = sorted(

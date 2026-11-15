@@ -1,0 +1,3 @@
+﻿확인,타이머주기_ms,타이머횟수,경과_ms,닫기시도,닫기차단,차단안내표시,분석상태,스레드종료,완료후정상닫기
+3초 대기 분석,30,98,3218,True,True,True,done,True,True
+분석 오류,30,0,16,False,False,False,error,True,True
