@@ -1,0 +1,9 @@
+﻿영상,확인,반복,항목,시작_ms,끝_ms,정지위치_ms,저장값_유지
+01_start_marker_normal,근거 구간 재생,1,heel_lift,4367,4767,4767,True
+01_start_marker_normal,근거 구간 재생,3,hip_shoulder_rise,11967,12267,12267,True
+01_start_marker_normal,근거 구간 재생,5,heel_lift,18000,18400,18400,True
+01_start_marker_normal,영상 끝난 뒤 재생,1,heel_lift,4367,4767,4767,True
+02_heel_lift,근거 구간 재생,1,depth,3233,3567,3567,True
+02_heel_lift,근거 구간 재생,3,hip_shoulder_rise,11700,12000,12000,True
+02_heel_lift,근거 구간 재생,5,heel_lift,16667,17067,17067,True
+02_heel_lift,영상 끝난 뒤 재생,1,depth,3233,3567,3567,True
