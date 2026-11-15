@@ -1,13 +1,13 @@
 {
   "purpose": "L15 채점 제출 결과. 분석 코드는 지정 커밋으로 고정하고 자동 대응 누락을 별도 집계함.",
   "complete": true,
-  "head_commit": "85446e1f6c4bab07c759c8ae08e0102b1f81bc27",
+  "head_commit": "72fb4b7a5052c2d8c3b28ac394df271425cb0f58",
   "analysis_commit": "5302d725c56dc9e590d1bcbc6a5c9b0c41056326",
   "annotations_match_analysis_commit": true,
   "annotations_ref": "5302d725c56dc9e590d1bcbc6a5c9b0c41056326:experiments/11/서준영/l15_human_annotations.md",
   "annotations_sha256": "5c7facaa28a188ca9d08383db40c08fe4dc206feaaf72ce1a4a5861d593c4a95",
   "source_sha256": {
-    "experiments/11/오윤식/rehearse_l15.py": "72b45a3b9f461b8b838ba6af7c377e164ac4dd708368336619ced79ffadb4abb",
+    "experiments/11/오윤식/rehearse_l15.py": "4ffca438871d25c901cbf75fd739703162003462aef8c4a8dc4c601eb5509bbb",
     "experiments/11/오윤식/prepare_l15.py": "7d6325bcc8150e2d8adf367937ad2190259abfb8d3fc2ad995abc993dc6897fe",
     "src/domain/assessment/evaluate.py": "477b31286a4ba2fc164a52cba115579b1ae95a86fbc94b2c8de34195a8e1e4bb",
     "src/domain/repetition/count_reps.py": "cf5afee36e2cc821b8db1c4594d5b4c2c18aed841abc411c56e1dcdd62481d57",
