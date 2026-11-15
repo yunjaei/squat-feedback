@@ -32,6 +32,7 @@ class CaptureFlow(QObject):
         self._analyze_squat = analyze_squat
         self.result_window: ResultWindow | None = None
         self._analysis_worker: AnalysisWorker | None = None
+        self._pending_report: dict | None = None
 
     def show(self) -> None:
         """촬영 화면을 표시한다."""
@@ -48,6 +49,7 @@ class CaptureFlow(QObject):
                 "message": "영상을 분석하고 있습니다.",
             },
             [],
+            view_only=True,
         )
         self.result_window.set_analysis_running(True)
         self.result_window.show()
@@ -56,10 +58,22 @@ class CaptureFlow(QObject):
             return
 
         self._analysis_worker = AnalysisWorker(self._analyze_squat, video_path)
+        self._pending_report = None
         self._analysis_worker.completed.connect(self._on_analysis_completed)
+        self._analysis_worker.finished.connect(self._on_analysis_finished)
         self._analysis_worker.start()
 
     def _on_analysis_completed(self, report: dict) -> None:
+        # completed는 run() 안에서 나오므로 스레드가 끝났다는 뜻은 아니다.
+        self._pending_report = report
+
+    def _on_analysis_finished(self) -> None:
+        """스레드 종료 뒤 결과와 저장 신호를 전달하고 창 닫기를 허용한다."""
+        report = self._pending_report
+        self._pending_report = None
+        if report is None:
+            self.result_window.set_analysis_error("분석 결과를 받지 못했습니다.")
+            return
         progress = report["progress"]
         video_path = report.get("video_path")
         if progress["state"] == "done" and video_path:
