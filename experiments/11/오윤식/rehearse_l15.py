@@ -12,6 +12,7 @@ import math
 import os
 import platform
 import re
+import shutil
 import subprocess
 from dataclasses import asdict
 from pathlib import Path
@@ -205,6 +206,12 @@ def main(*, submission=False):
     save(summary_path, summary)
     for session, (marker, stem) in SESSIONS.items():
         video, alert_path = input_dir / f"{stem}.mp4", input_dir / f"{stem}_alert.json"
+        if submission:
+            # 분석과 검증이 바이트가 같은 센서 원본을 사용하도록 저장 후 읽는다.
+            saved_alert = output / "inputs" / alert_path.name
+            saved_alert.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(alert_path, saved_alert)
+            alert_path = saved_alert
         labels, warnings = read_annotations(annotations, marker)
         alert, available = read_alert(alert_path)
         info = inspect_video(video)
