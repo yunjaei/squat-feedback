@@ -111,6 +111,11 @@ class RecordSquat:
             self._finish(reason)
         return self.progress()
 
+    @property
+    def session_id(self) -> str | None:
+        """지금(또는 마지막) 촬영의 세션 번호. 녹화 파일 이름과 같다. 촬영 전이면 None."""
+        return self._session.session_id if self._session is not None else None
+
     def progress(self) -> Progress:
         session = self._session
         if session is None:
