@@ -18,7 +18,7 @@ class AnalyzeSquat:
     화면은 run()을 QThread에서 부르고 돌려받은 진행 상태만 표시한다(D39).
     분석을 마치면 state가 "done"이 되고 repetitions·results에 최종 반복과 평가가 남는다.
     결과 화면에 넘길 묶음은 run() 뒤에 report()로 받는다(약속서 8절).
-    결과 저장(Repository)은 Q13 결정 뒤에 붙인다.
+    결과 파일 저장은 실행 구성(bootstrap)이 한다. Repository는 두지 않는다(D43).
     """
 
     def __init__(

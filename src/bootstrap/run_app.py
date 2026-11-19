@@ -9,7 +9,7 @@
 이 파일은 부품을 만들어 넘기기만 한다(아키텍처 2절). 촬영 끝 → 분석 → 결과 화면 전환은 화면의
 CaptureFlow가, 종료 판단·분석·들림 알림은 응용 UseCase가 맡는다.
 촬영 한 번이 끝나면 --output-dir 폴더에 세션 번호로 시작하는 파일 4개가 생긴다(_save_alert·_save_analysis 참고).
-결과 저장(Repository)은 Q13 결정 전이라, 그때까지 이 파일이 JSON으로 남긴다.
+결과 저장은 Repository를 두지 않고 이 파일이 JSON으로 남긴다(D43).
 """
 
 import argparse
