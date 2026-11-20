@@ -1,0 +1,427 @@
+{
+  "input": {
+    "name": "02_shallow.mp4",
+    "sha256": "637e679e9e9f8e1d659cfc0a94d5f7f910aae0f56ca52bfdd8c9d83e7d77db58",
+    "width": 1280,
+    "height": 720,
+    "fps": 29.97002997002997,
+    "reported_frames": 652
+  },
+  "python": "3.12.10",
+  "head_commit": "c9d8b437e34095972166d9dc257351c0302d0bd7",
+  "script_sha256": "c62395547858b615ca652f11640a0900798a312f6b416377b8050c8d2d130738",
+  "time_basis": "round(frame * 1000 / fps), 첫 장면 0ms",
+  "source_sha256": {
+    "src/__init__.py": "16b32a13e1ab60e59f49359bbac40625e19404ab3f1ead2f4e415c36fea2a261",
+    "src/adapters/__init__.py": "a9ffed0c620d39ed010d38c0dfb8428073b34912961af39ca6c65d8d19baab2d",
+    "src/adapters/device/__init__.py": "61c53f5543dcbf08fb7e867977c806c4ab87e2822facdf877fcc28c2535d950e",
+    "src/adapters/device/heel_buzzer.py": "b86c77260bb2c7d67084835120c0829f3592296e817cc8b5d4e77fc471ad1272",
+    "src/adapters/pose/__init__.py": "25a3df5f65fa8a09d57fbda06a661239c368236069f1dd1eaee3e881cf5a787f",
+    "src/adapters/pose/live_pose.py": "011123ea043f59ed919853705df77f3d06a07c5596c11d1702accb7fa043b1be",
+    "src/adapters/pose/pose_landmarker.py": "925bd419fc156d700d76afc7bb35a719836836df3127e9d76c42fbeeae898420",
+    "src/adapters/pressure/__init__.py": "0e30ce022f21221872251de316e252f9456f113b27bf3d7599a46ce06ae451c4",
+    "src/adapters/pressure/json_recorder.py": "14b9fb8ee01f6e98de835730d68918691424bc95b329de323fb5659cebccedc3",
+    "src/adapters/pressure/snowforce_tcp.py": "cf587757e55ea57790525f054f03daaaf9bb9cea47a2bef151d9015117781520",
+    "src/adapters/repository/__init__.py": "0207315b4c65f24b5cf510c7e464fa1fe04aa3448aab36de0d167754df16eea4",
+    "src/adapters/video/__init__.py": "2e7364f23acacf761fafd06f8da996e6917a1104727e597a841d03ba9101a49c",
+    "src/adapters/video/camera.py": "9a0cc1e5a4c2b2f84898c3b3c9168a0b9f3719d1b2be9d6edd6789cbdc0d2bc5",
+    "src/adapters/video/recorder.py": "ccc23ef4d9243e9a440b6d2b8c78f2cc2a67436126a5e5a6048b748fab2a6084",
+    "src/application/__init__.py": "f30169fb3caec223e83734d71feece8477937412acc354bcfcd3082668d8cb07",
+    "src/application/policies/__init__.py": "6b144e514f7c4c4628a63167c75a90346b201c41da6f50c65085fd1f589530eb",
+    "src/application/policies/capture_session.py": "65172cbc40bbc099146d79f93dbde4e90d76ae173a50c654dac656d938b1740f",
+    "src/application/policies/retake_policy.py": "f4315008335815287c827a6abb45dfbb8d5ffa1ca947a04b5ee5baf9e698a990",
+    "src/application/policies/stop_policy.py": "4ae3069b83bf24ba622b4fa25cb377b7a15b533f37f7711fc076a9e09617e16b",
+    "src/application/ports/__init__.py": "ca53df27a052de91785bedcbd2ef8587701dbe158cc16cbe9a7acc40f49248a4",
+    "src/application/ports/analysis.py": "c65ab45f13fb12c00a10c0838cca1956e71207fa90cf0142f719c8b92262ac06",
+    "src/application/ports/capture.py": "38ff13f58be4f4a42c00efe74d24219f4d8edadf627c1e577939e39b5d215ead",
+    "src/application/ports/pressure.py": "e0e5b07ebddcc23c09259f0d51f9531b192225197db70da998e3038b54a008ff",
+    "src/application/usecases/__init__.py": "7a21dbdad89b77a9b1205cbafa7ccbee0438704e0f524c007e96f360387c87c0",
+    "src/application/usecases/analysis_report.py": "bdbef99886a747b72b2ce0479d17bfb7833136744fa261839bab4964bdac8c7e",
+    "src/application/usecases/analyze_squat.py": "13d7479f7f2a59e737072552cc969ce9128941a73c9a534b5b2b3727e9cb1e20",
+    "src/application/usecases/heel_lift_alert.py": "dee9cb8119df51083fba18a1391db0ac095b66b4fc832b9af6fb183203611991",
+    "src/application/usecases/preview.py": "a84628251b3934c95274d20d3ab90809cb05cf709625e041552920347af966c0",
+    "src/application/usecases/progress.py": "2b9104dbb83c624a61adc9e47014d2576262cf729a5ba555c5cf70299b2d99c3",
+    "src/application/usecases/record_squat.py": "e5b5bc787100651aafae0c2c77473e16b8a091c014b2471215e103c169f87071",
+    "src/bootstrap/__init__.py": "139c27618fe4636d92b35f4428b38144c1a4650510e5fe9bcf6fce3b172c0850",
+    "src/bootstrap/replay_pressure.py": "be2274727d6445c1c6ab7c7157bf92301e14834f8e0801393c80ae5e767c95aa",
+    "src/bootstrap/run_app.py": "904a61fc2c9b6c98cb705632243459dd01e9bc8a9a4c40cb0c9b0839262d6f67",
+    "src/domain/__init__.py": "37f1a2accb819fb3c8efaf8b714daa591131ac2b2a306b6ecbaae7b8656b0962",
+    "src/domain/assessment/__init__.py": "c40203588572c75a7375df9ea67abb7059a334a17c94c33f69f5034313042f73",
+    "src/domain/assessment/evaluate.py": "10d8f2b48148813aca72e7eed51ade7fb2c107c39c8bfbd19882b58962fe87ca",
+    "src/domain/assessment/measurements.py": "c29b8cc1e9452dbd18f6fa6d3e0191e88761452f03773069a2151824efa4ca59",
+    "src/domain/models/__init__.py": "518defa44ed35a8460cac8bbd96ca6c85f2aa32f3272c65fcbc59a79414d9e37",
+    "src/domain/models/assessment.py": "184093eb1e871e04a36f48f16d740ba31bfd35e343ca3fad184835d6b4ef9774",
+    "src/domain/models/pose.py": "837da6ba240abd19a8b19c33169d89045b9b7c7f2f75de368cbe963ba42e3419",
+    "src/domain/models/pressure.py": "8a56c5820e43e05e38563a4839c892b50fba7ccb6ae44afd1828a001abcb4215",
+    "src/domain/models/repetition.py": "5db873e613cd22ea0424a8d18c1a7f0c2d0cce3ba8ff83e0664a154cf2ae7ee4",
+    "src/domain/pressure/__init__.py": "df47d0a58bb98ba66fcb2566984ea36b2652846735747559406ef550adee0271",
+    "src/domain/pressure/heel_lift.py": "f75cae3152a5c34716e843ce6848f42ff9f13d1397f81e815bf5006b06139d52",
+    "src/domain/pressure/pressure_value.py": "2bf7feed3424c2901db1c168352da53ce7b1b2317436b17109ea7201e66163cb",
+    "src/domain/repetition/__init__.py": "9fbc033a0924287970bc866e46ce1c0abea18effa86c5f116676bd669842aee6",
+    "src/domain/repetition/count_reps.py": "8b2e5d27043324a09a626f8bc28e0d4e671ff523b36d7acb1ac887b850a9ed13",
+    "src/presentation/__init__.py": "ce267ee2323f862f69d74989791c674b0004038b7e403bf80e3e467327715007",
+    "src/presentation/capture_flow.py": "939997d9d60917018fe3feb4f306e1f4a720b6ed7428b661b3e364026f17fe81",
+    "src/presentation/capture_screen.py": "f6addf1902402af88153bf1f34944edecad6e35d37d764cd266c75cb48a07e0a",
+    "src/presentation/result_screen.py": "956e3136eb54c66dc699e37b3ea97b9eb555ee755a39437d2116f8fb68c14232"
+  },
+  "model_sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+  "decoded_frames": 652,
+  "kind": "team",
+  "mediapipe": "1.0.1",
+  "opencv": "5.0.0",
+  "side": "left",
+  "report": {
+    "progress": {
+      "state": "done",
+      "rep_count": 5,
+      "elapsed_ms": 21722,
+      "message": null
+    },
+    "video_path": "02_shallow.mp4",
+    "repetitions": [
+      {
+        "rep_index": 1,
+        "start_ms": 1134,
+        "bottom_ms": 2169,
+        "end_ms": 2936,
+        "complete": true,
+        "source": "final"
+      },
+      {
+        "rep_index": 2,
+        "start_ms": 5772,
+        "bottom_ms": 6773,
+        "end_ms": 7441,
+        "complete": true,
+        "source": "final"
+      },
+      {
+        "rep_index": 3,
+        "start_ms": 9843,
+        "bottom_ms": 10878,
+        "end_ms": 11778,
+        "complete": true,
+        "source": "final"
+      },
+      {
+        "rep_index": 4,
+        "start_ms": 14248,
+        "bottom_ms": 15249,
+        "end_ms": 16483,
+        "complete": true,
+        "source": "final"
+      },
+      {
+        "rep_index": 5,
+        "start_ms": 19253,
+        "bottom_ms": 20187,
+        "end_ms": 21388,
+        "complete": true,
+        "source": "final"
+      }
+    ],
+    "assessments": [
+      {
+        "rep_index": 1,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.11959367990493774,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 2002,
+          "end_ms": 2402
+        }
+      },
+      {
+        "rep_index": 1,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 22.017111544090653,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 1268,
+          "end_ms": 1668
+        }
+      },
+      {
+        "rep_index": 1,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.0,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 2169,
+          "end_ms": 2369
+        }
+      },
+      {
+        "rep_index": 1,
+        "item": "heel_lift",
+        "status": "good",
+        "measurement": {
+          "name": "heel_vertical_rise",
+          "value": 0.11098322208395756,
+          "unit": "ratio"
+        },
+        "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 1134,
+          "end_ms": 1368
+        }
+      },
+      {
+        "rep_index": 2,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.11800384521484375,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 6540,
+          "end_ms": 6940
+        }
+      },
+      {
+        "rep_index": 2,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 19.938274690509658,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 6540,
+          "end_ms": 6940
+        }
+      },
+      {
+        "rep_index": 2,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.0,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 6773,
+          "end_ms": 6973
+        }
+      },
+      {
+        "rep_index": 2,
+        "item": "heel_lift",
+        "status": "good",
+        "measurement": {
+          "name": "heel_vertical_rise",
+          "value": 0.10816510680338477,
+          "unit": "ratio"
+        },
+        "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 6040,
+          "end_ms": 6440
+        }
+      },
+      {
+        "rep_index": 3,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.11918920278549194,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 10644,
+          "end_ms": 11044
+        }
+      },
+      {
+        "rep_index": 3,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 21.79707886341859,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 10778,
+          "end_ms": 11178
+        }
+      },
+      {
+        "rep_index": 3,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.004270336913223511,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 10878,
+          "end_ms": 11111
+        }
+      },
+      {
+        "rep_index": 3,
+        "item": "heel_lift",
+        "status": "good",
+        "measurement": {
+          "name": "heel_vertical_rise",
+          "value": 0.057218045277881616,
+          "unit": "ratio"
+        },
+        "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 9977,
+          "end_ms": 10377
+        }
+      },
+      {
+        "rep_index": 4,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.10752815008163452,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 15115,
+          "end_ms": 15515
+        }
+      },
+      {
+        "rep_index": 4,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 24.023614426192538,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 15115,
+          "end_ms": 15515
+        }
+      },
+      {
+        "rep_index": 4,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.004261041533915693,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 15416,
+          "end_ms": 15816
+        }
+      },
+      {
+        "rep_index": 4,
+        "item": "heel_lift",
+        "status": "good",
+        "measurement": {
+          "name": "heel_vertical_rise",
+          "value": 0.00151645180165752,
+          "unit": "ratio"
+        },
+        "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 14248,
+          "end_ms": 14548
+        }
+      },
+      {
+        "rep_index": 5,
+        "item": "depth",
+        "status": "improve",
+        "measurement": {
+          "name": "hip_knee_y_difference",
+          "value": 0.11560827493667603,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이를 조금 더 내려 보세요.",
+        "evidence": {
+          "start_ms": 19653,
+          "end_ms": 20053
+        }
+      },
+      {
+        "rep_index": 5,
+        "item": "trunk_lean",
+        "status": "good",
+        "measurement": {
+          "name": "trunk_angle_from_vertical",
+          "value": 25.808002772503162,
+          "unit": "deg"
+        },
+        "reason": "상체 기울기가 적절했습니다.",
+        "evidence": {
+          "start_ms": 19920,
+          "end_ms": 20320
+        }
+      },
+      {
+        "rep_index": 5,
+        "item": "hip_shoulder_rise",
+        "status": "good",
+        "measurement": {
+          "name": "hip_shoulder_rise_difference",
+          "value": 0.0,
+          "unit": "ratio"
+        },
+        "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 20187,
+          "end_ms": 20387
+        }
+      },
+      {
+        "rep_index": 5,
+        "item": "heel_lift",
+        "status": "good",
+        "measurement": {
+          "name": "heel_vertical_rise",
+          "value": 0.06348143710510581,
+          "unit": "ratio"
+        },
+        "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+        "evidence": {
+          "start_ms": 19753,
+          "end_ms": 20153
+        }
+      }
+    ]
+  },
+  "elapsed_seconds": 38.690674299999955
+}

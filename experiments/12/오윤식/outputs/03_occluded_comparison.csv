@@ -1,0 +1,4 @@
+﻿video,match,example_index,example_start_ms,example_end_ms,example_status,example_warnings,team_index,team_start_ms,team_end_ms,depth,trunk_lean,hip_shoulder_rise,heel_lift
+03_occluded.mp4,구간 대응 후보,1,868,4838,Incorrect,KNEE FALLING OVER TOE | LOWER YOUR HIPS,1,1068,4905,good,improve,good,withheld
+03_occluded.mp4,구간 대응 후보,2,6874,9543,Incorrect,KNEE FALLING OVER TOE | LOWER YOUR HIPS,2,7207,9610,improve,good,good,withheld
+03_occluded.mp4,구간 대응 후보,3,12145,15182,Incorrect,KNEE FALLING OVER TOE | LOWER YOUR HIPS,3,12412,15115,good,good,good,withheld

@@ -1,0 +1,6 @@
+﻿video,match,example_index,example_start_ms,example_end_ms,example_status,example_warnings,team_index,team_start_ms,team_end_ms,depth,trunk_lean,hip_shoulder_rise,heel_lift
+02_shallow.mp4,구간 대응 후보,1,834,2769,Incorrect,,1,1134,2936,improve,good,good,good
+02_shallow.mp4,구간 대응 후보,2,5606,7307,Incorrect,,2,5772,7441,improve,good,good,good
+02_shallow.mp4,구간 대응 후보,3,9743,11578,Incorrect,,3,9843,11778,improve,good,good,good
+02_shallow.mp4,구간 대응 후보,4,14081,16316,Incorrect,LOWER YOUR HIPS,4,14248,16483,improve,good,good,good
+02_shallow.mp4,구간 대응 후보,5,19119,21221,Incorrect,LOWER YOUR HIPS,5,19253,21388,improve,good,good,good
