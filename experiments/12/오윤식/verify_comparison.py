@@ -1,5 +1,6 @@
 """저장된 비교 자료의 입력 일치·집계 사건·누락 보존을 확인한다. 정확도 검사가 아니다."""
 
+import csv
 import importlib
 import json
 import unittest
@@ -31,6 +32,10 @@ class ComparisonChecks(unittest.TestCase):
                     before = now
                 self.assertEqual(reconstructed, [(e["frame"], e["status"]) for e in example["events"]])
                 rows = compare.comparison(example, team)
+                with (OUTPUT / f"{name}_comparison.csv").open(encoding="utf-8-sig", newline="") as stream:
+                    stored = list(csv.DictReader(stream))
+                self.assertEqual(stored, [{key: "" if value is None else str(value)
+                                           for key, value in row.items()} for row in rows])
                 self.assertCountEqual([r["example_index"] for r in rows if r["example_index"] is not None],
                                       [e["index"] for e in example["events"]])
                 self.assertCountEqual([r["team_index"] for r in rows if r["team_index"] is not None],

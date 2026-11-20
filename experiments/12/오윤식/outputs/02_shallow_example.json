@@ -8,8 +8,8 @@
     "reported_frames": 652
   },
   "python": "3.12.10",
-  "head_commit": "c9d8b437e34095972166d9dc257351c0302d0bd7",
-  "script_sha256": "c62395547858b615ca652f11640a0900798a312f6b416377b8050c8d2d130738",
+  "head_commit": "1707776cd400d74fb5c2b0bc2688f2ba6019fe55",
+  "script_sha256": "f19a39c656108a815e4969224801dda39d40709ec9fb6bd2bc5f8a3648038a64",
   "time_basis": "round(frame * 1000 / fps), 첫 장면 0ms",
   "kind": "example",
   "mediapipe": "0.10.21",
@@ -5500,5 +5500,5 @@
     }
   ],
   "decoded_frames": 652,
-  "elapsed_seconds": 47.4461956999985
+  "elapsed_seconds": 49.463416899998265
 }

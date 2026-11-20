@@ -124,6 +124,9 @@ def run_example(video, example_dir):
                                        "warnings": sorted(warnings)})
                         warnings.clear()
                         start_ms = None
+                # 집계 없는 s1 복귀도 대기 구간을 끝낸다. 집계 사건은 위에서 기존 시작으로 먼저 기록한다.
+                if not tracker["state_seq"]:
+                    start_ms = None
                 previous = current
                 number += 1
     finally:
