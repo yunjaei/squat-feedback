@@ -1,0 +1,14 @@
+[2026-11-20 04:13:21] 실행 값: 카메라 0, 회전 -90, 압력 snowforce, 부저 COM7, 모델 C:\Users\seojy\Downloads\pose_landmarker_full.task
+[2026-11-20 04:13:22] 압력 센서 연결: 됨, 부저: COM7
+[2026-11-20 04:13:34] 촬영 시작: 세션 1da36f455b6544e2aa26bacf6def180a
+[2026-11-20 04:13:43] 촬영 중 횟수: 1회 (녹화 9094ms)
+[2026-11-20 04:13:45] 촬영 중 횟수: 2회 (녹화 11485ms)
+[2026-11-20 04:13:48] 촬영 중 횟수: 3회 (녹화 14016ms)
+[2026-11-20 04:13:50] 촬영 중 횟수: 4회 (녹화 16250ms)
+[2026-11-20 04:13:53] 촬영 중 횟수: 5회 (녹화 18641ms)
+[2026-11-20 04:13:54] 촬영 끝: 5회, 영상 C:\Users\seojy\squat-feedback-records\1da36f455b6544e2aa26bacf6def180a.mp4, 안내 None
+[2026-11-20 04:13:54] 뒤꿈치 들림: 기준값 1709.2439024390244, 감지 []ms, 부저 ACK []ms, 안내 None
+[2026-11-20 04:13:54] 저장: C:\Users\seojy\squat-feedback-records\1da36f455b6544e2aa26bacf6def180a_pressure.json
+[2026-11-20 04:13:54] 저장: C:\Users\seojy\squat-feedback-records\1da36f455b6544e2aa26bacf6def180a_alert.json
+[2026-11-20 04:14:11] 분석 done: 반복 5회, 안내 None
+[2026-11-20 04:14:11] 저장: C:\Users\seojy\squat-feedback-records\1da36f455b6544e2aa26bacf6def180a_analysis.json
