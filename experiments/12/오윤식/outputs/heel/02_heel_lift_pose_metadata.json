@@ -1,0 +1,20 @@
+{
+  "python": "3.12.10",
+  "mediapipe": "1.0.1",
+  "opencv": "5.0.0",
+  "video": "02_heel_lift.mp4",
+  "video_sha256": "250b88a7e0c75c996fa85572982993634928671b1b0fdafd3b86a599e7992c8c",
+  "model": "pose_landmarker_full.task",
+  "model_sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+  "width": 720,
+  "height": 1280,
+  "reported_fps": 30.0,
+  "reported_frames": 556,
+  "decoded_frames": 556,
+  "detected_frames": 556,
+  "csv_rows": 18348,
+  "last_time_ms": 18500,
+  "inference_clock": "iter_video_landmarks의 평균 fps 시각",
+  "csv_clock": "디코더 영상 시각을 정수 ms로 반올림",
+  "max_difference_from_average_fps_ms": 3.637978807091713e-12
+}
