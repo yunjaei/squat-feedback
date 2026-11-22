@@ -1,7 +1,7 @@
 {
   "purpose": "문턱값만 조정할 때의 트레이드오프. 같은 조정 자료에서의 결과이며 정확도 추정이 아님.",
-  "generator_sha256": "822f3d0b65ce78cf32987b9f9e0de42824bb502254715a8ce5f4a773f749bd74",
-  "current_json_sha256": "eccd4144c577bff77f0b89c4a3aa29d4c5f8ddc9b8062d767d0bc46738180ce8",
+  "generator_sha256": "a513b55e31a1aee4302f926684449897d34828c66857bb89352b78d5e0ead986",
+  "current_json_sha256": "8226dfeb7a9f3bbfacfaed9b670105c815739290334f72a487ff4e6399bc0433",
   "rows": 56,
   "candidates": [
     {

@@ -1,6 +1,6 @@
 {
   "purpose": "12주차 조정 자료 재평가. 최종 정확도 검증이 아님.",
-  "head_commit": "f47ae97a9d4f99acd72b86781a3d56da0317cc4d",
+  "head_commit": "75d1135c7b89dcaf49599027574848076a216c96",
   "criteria": {
     "depth_max": 0.08,
     "trunk_max_deg": 40.0,
@@ -10,8 +10,15 @@
     "hip_shoulder_rise_max": 0.1,
     "heel_lift_max": 0.23
   },
+  "analysis_settings": {
+    "side": "left",
+    "repetition_source": "final",
+    "interval_start_inclusive": true,
+    "interval_end_exclusive": true,
+    "sensor_extra_offset_ms": 0
+  },
   "source_sha256": {
-    "experiments/12/오윤식/recalibrate_heel.py": "8fcd70870e9abece2f70bc4c90cc48790fca6ff4bbba6771ab8a2d138b24cd03",
+    "experiments/12/오윤식/recalibrate_heel.py": "91c8534635369431187ba23a1aa648b031bf823a2a943fba5588166ae4307d35",
     "src/domain/assessment/__init__.py": "c40203588572c75a7375df9ea67abb7059a334a17c94c33f69f5034313042f73",
     "src/domain/assessment/evaluate.py": "10d8f2b48148813aca72e7eed51ade7fb2c107c39c8bfbd19882b58962fe87ca",
     "src/domain/assessment/measurements.py": "c29b8cc1e9452dbd18f6fa6d3e0191e88761452f03773069a2151824efa4ca59",
@@ -6757,5 +6764,19 @@
     "#162 시도 4·5(나)는 시작 2초에 움직여 기준 압력을 오염시킬 수 있으므로 센서 판정 비교에서 제외함.",
     "⑥ 센서 15797ms는 사람 5회 시작 15833ms보다 36ms 앞임. 경계를 이동하지 않음.",
     "모든 자료는 조정용으로 열어 본 자료이며 독립 정확도 평가가 아님."
-  ]
+  ],
+  "analysis_source_sha256": {
+    "src/domain/assessment/evaluate.py": "10d8f2b48148813aca72e7eed51ade7fb2c107c39c8bfbd19882b58962fe87ca",
+    "src/domain/assessment/measurements.py": "c29b8cc1e9452dbd18f6fa6d3e0191e88761452f03773069a2151824efa4ca59",
+    "src/domain/repetition/count_reps.py": "24296a0c30e7a991192ef14eef26ed195b725f490edab2ed1096da25f97dc30f"
+  },
+  "generation_source_sha256": {
+    "experiments/12/오윤식/recalibrate_heel.py": "91c8534635369431187ba23a1aa648b031bf823a2a943fba5588166ae4307d35",
+    "src/domain/assessment/__init__.py": "c40203588572c75a7375df9ea67abb7059a334a17c94c33f69f5034313042f73",
+    "src/adapters/pose/pose_landmarker.py": "925bd419fc156d700d76afc7bb35a719836836df3127e9d76c42fbeeae898420",
+    "experiments/11/오윤식/extract_poses.py": "b7323333baf660e3edb968f078a21419dd959e219e3bc15542e037015db16ab3",
+    "experiments/11/오윤식/compare_heel.py": "0ddead1c19bd529c427edb356d6b0f5672cf61eed921cb7c5a439e6cc3ea4a77",
+    "experiments/11/오윤식/rehearse_l15.py": "9c4ab84e2fed07d7d511f00403e794fa1880406744d86e2191f54e299722ccea",
+    "experiments/11/오윤식/prepare_l15.py": "28f2af81ee04c7a1f082f77c4af46d1b2dbf730487183bcc34313e75b0ad2bc9"
+  }
 }

@@ -1,5 +1,6 @@
 """문턱값 후보의 정상 오검출·들림 누락을 나란히 기록한다. 운영 기준을 자동 선택하지 않는다."""
 
+import argparse
 import csv
 import json
 from collections import defaultdict
@@ -31,7 +32,12 @@ def evaluate(rows, threshold):
 
 
 def main():
-    source = OUT/'current.json'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output-dir', type=Path, default=OUT,
+                        help='current.json을 읽고 후보 분석 결과를 쓸 폴더')
+    args = parser.parse_args()
+    output_dir = args.output_dir.resolve()
+    source = output_dir/'current.json'
     rows = labelled_rows(read(source))
     values = sorted({r['value'] for r in rows if r['value'] is not None})
     # 판정 경계는 good <= limit, improve > limit이다. 0 및 모든 관측값으로 가능한 분할을 모두 검사한다.
@@ -53,8 +59,8 @@ def main():
               'normal25_range': [min(normals), max(normals)],
               'detect_all_six_requires_threshold_below': min(lifts),
               'avoid_all_normal25_false_positives_requires_threshold_at_least': max(normals)}
-    (OUT/'threshold_candidates.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    with (OUT/'threshold_candidates.csv').open('w', encoding='utf-8-sig', newline='') as stream:
+    (output_dir/'threshold_candidates.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    with (output_dir/'threshold_candidates.csv').open('w', encoding='utf-8-sig', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(flat[0]))
         writer.writeheader()
         writer.writerows(flat)
@@ -80,7 +86,7 @@ def main():
                          'old_rep': old['rep_index'] if old else None, 'all_four_assessments_equal_except_index': unchanged if old else None})
         history[name] = {'previous_file_sha256': sha(previous_path), 'previous_summary': previous['summary'],
                          'current_summary': now['comparison']['summary'], 'rows': changed_rows}
-    (OUT/'l15_changes.json').write_text(json.dumps(history, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    (output_dir/'l15_changes.json').write_text(json.dumps(history, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     print('비교 자료',len(rows),'회',report['decision'])
     for c in candidates:
         if c['threshold'] in (0, .1, .13, .15, .18, .20, .23, .3, .4, .6):

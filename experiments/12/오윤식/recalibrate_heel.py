@@ -17,6 +17,13 @@ from src.domain.repetition.count_reps import count_reps
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 OUT = HERE / 'outputs/heel'
+# 비교할 운영 분석 코드와 결과 생성 도구의 출처를 구분한다.
+ANALYSIS_SOURCES = ('src/domain/assessment/evaluate.py',
+                    'src/domain/assessment/measurements.py',
+                    'src/domain/repetition/count_reps.py')
+ANALYSIS_SETTINGS = {'side': 'left', 'repetition_source': 'final',
+                     'interval_start_inclusive': True, 'interval_end_exclusive': True,
+                     'sensor_extra_offset_ms': 0}
 old = importlib.import_module('experiments.11.오윤식.compare_heel')
 l15 = importlib.import_module('experiments.11.오윤식.rehearse_l15')
 compare = importlib.import_module('experiments.11.오윤식.prepare_l15').build_comparison
@@ -77,14 +84,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--phase', required=True, choices=['before', 'current'])
     parser.add_argument('--limit', type=float, default=None)
+    parser.add_argument('--output-dir', type=Path, default=OUT,
+                        help='생성 결과 폴더. 좌표 입력과 before.json은 기존 폴더에서 읽습니다.')
     args = parser.parse_args()
-    output = OUT / (args.phase + '.json')
+    output_dir = args.output_dir.resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output = output_dir / (args.phase + '.json')
     if args.phase == 'before' and (output.exists() or subprocess.run(
             ['git', 'diff', '--quiet', 'HEAD', '--', 'src/domain/assessment'], cwd=ROOT).returncode):
         raise RuntimeError('수정 전 결과는 변경 없는 코드로 한 번만 저장합니다.')
     report = {'purpose': '12주차 조정 자료 재평가. 최종 정확도 검증이 아님.',
               'head_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
               'criteria': asdict(TemporaryCriteria() if args.limit is None else TemporaryCriteria(heel_lift_max=args.limit)),
+              'analysis_settings': dict(ANALYSIS_SETTINGS),
               'source_sha256': {}, 'datasets': {},
               'interval_rule': '시작 포함·끝 제외 [start_ms, end_ms)',
               'sensor_extra_offset_ms': 0,
@@ -99,6 +111,9 @@ def main():
                  ROOT/'experiments/11/오윤식/extract_poses.py',
                  Path(old.__file__), Path(l15.__file__), Path(importlib.import_module('experiments.11.오윤식.prepare_l15').__file__)]:
         report['source_sha256'][path.relative_to(ROOT).as_posix()] = sha(path)
+    report['analysis_source_sha256'] = {name: report['source_sha256'][name] for name in ANALYSIS_SOURCES}
+    report['generation_source_sha256'] = {name: value for name, value in report['source_sha256'].items()
+                                          if name not in ANALYSIS_SOURCES}
     flat = []
     for name, pose, metadata, labels, sensor in datasets():
         video_folder = ROOT.parent / '영상확인'
@@ -111,8 +126,8 @@ def main():
         if sha(video_folder/'pose_landmarker_full.task') != metadata['model_sha256']:
             raise RuntimeError(f'{name}: 모델 해시가 좌표 출처와 다릅니다.')
         points = old.read_landmarks(pose)
-        reps = count_reps(points, source='final', side='left')
-        results = assess_repetitions(points, reps, width=metadata['width'], height=metadata['height'], side='left',
+        reps = count_reps(points, source=ANALYSIS_SETTINGS['repetition_source'], side=ANALYSIS_SETTINGS['side'])
+        results = assess_repetitions(points, reps, width=metadata['width'], height=metadata['height'], side=ANALYSIS_SETTINGS['side'],
                                      criteria=TemporaryCriteria() if args.limit is None else TemporaryCriteria(heel_lift_max=args.limit))
         events = read(sensor)['새 기준 이벤트_영상ms'] if name == 'l09' else read(sensor)['lift_ms'] if sensor else []
         if (any(not isinstance(t, int) or isinstance(t, bool) or t < 0 for t in events)
@@ -169,7 +184,7 @@ def main():
         writer.writerows(flat)
     human_rows = [{'영상': name, **row} for name, data in report['datasets'].items()
                   if data['comparison'] for row in data['comparison']['rows']]
-    with (OUT/(args.phase+'_human_comparison.csv')).open('w', encoding='utf-8-sig', newline='') as stream:
+    with (output_dir/(args.phase+'_human_comparison.csv')).open('w', encoding='utf-8-sig', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(human_rows[0]))
         writer.writeheader()
         writer.writerows(human_rows)
