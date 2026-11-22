@@ -13,9 +13,13 @@ EXIT_DROP = 0.08
 REFERENCE_FRAMES = 8
 CONFIRM_FRAMES = 3
 
-# 임시값: 내려감 문턱에 닿기 전 이미 크게 숙인 준비 동작을 거른다(Q07).
+# 임시값: 일반 내려감 문턱 바로 아래까지 앉은 동작도 한 번 더 확인한다(Q07).
+FALLBACK_ENTER_DROP = 0.15
+
+# 임시값: 내려감 문턱에 닿기 전 이미 크게 숙인 느린 준비 동작을 거른다(Q07).
 PREP_LOOKBACK_MS = (500, 333)
 PREP_LEAN_RATIO = 0.28
+PREP_MIN_DURATION_MS = 1_000
 
 # 임시값: 영상 앞부분에 서 있는 기준을 구할 관절이 부족할 때 쓰는 기존 문턱.
 ENTER_Y = 0.60
@@ -55,6 +59,23 @@ def _thresholds(
     standing_lean = median(standing_leans) if len(standing_leans) >= CONFIRM_FRAMES else None
     return (standing_hip + ENTER_DROP * standing_leg, standing_hip + EXIT_DROP * standing_leg,
             standing_lean, PREP_LEAN_RATIO * standing_leg)
+
+
+def _fallback_enter_y(first_frames: list[dict[int | None, PoseLandmark]], hip_index: int) -> float:
+    """일반 문턱을 넘지 못한 얕은 반복의 보조 내려감 문턱을 구한다."""
+    hip_heights = []
+    leg_heights = []
+    for rows in first_frames:
+        hip, knee, ankle = (rows.get(hip_index + offset) for offset in (0, 2, 4))
+        if (None in rows or hip is None or knee is None or ankle is None
+                or hip.y is None or knee.y is None or ankle.y is None
+                or not hip.y < knee.y < ankle.y):
+            continue
+        hip_heights.append(hip.y)
+        leg_heights.append(ankle.y - hip.y)
+    if len(hip_heights) < CONFIRM_FRAMES:
+        return ENTER_Y
+    return median(hip_heights) + FALLBACK_ENTER_DROP * median(leg_heights)
 
 
 def _preparation_ratio(frames, ordered, times, start_ms, hip_index, standing_lean, limit):
@@ -99,7 +120,9 @@ def count_reps(
 
     results: list[Repetition] = []
     down_count = up_count = 0
+    fallback_count = 0
     start_ms = bottom_ms = None
+    fallback_start_ms = primary_start_ms = None
     max_y = float("-inf")
     in_down_phase = False
     previous_ms = -1
@@ -107,6 +130,9 @@ def count_reps(
     ordered = sorted(frames)
     hip_index = 23 if side == "left" else 24
     enter_y, exit_y, standing_lean, prep_lean_limit = _thresholds(
+        [frames[frame] for frame in ordered[:REFERENCE_FRAMES]], hip_index,
+    )
+    fallback_enter_y = _fallback_enter_y(
         [frames[frame] for frame in ordered[:REFERENCE_FRAMES]], hip_index,
     )
     if standing_reference is not None:
@@ -125,40 +151,53 @@ def count_reps(
         # 가까운 쪽이 없더라도 먼 쪽 관절로 대체하거나 평균 내지 않는다.
         hip = rows.get(hip_index)
         if None in rows or hip is None or hip.y is None:
-            down_count = up_count = 0
+            down_count = up_count = fallback_count = 0
             if not in_down_phase:
-                start_ms = bottom_ms = None
+                start_ms = bottom_ms = fallback_start_ms = primary_start_ms = None
                 max_y = float("-inf")
             continue
         hip_y = hip.y
         if not in_down_phase:
-            if hip_y < enter_y:
-                down_count = 0
-                start_ms = bottom_ms = None
+            if hip_y < fallback_enter_y:
+                down_count = fallback_count = 0
+                start_ms = bottom_ms = fallback_start_ms = primary_start_ms = None
                 max_y = float("-inf")
                 continue
-            if down_count == 0:
-                start_ms = time_ms
-            down_count += 1
+            if fallback_count == 0:
+                fallback_start_ms = time_ms
+            fallback_count += 1
             if hip_y > max_y:
                 max_y, bottom_ms = hip_y, time_ms
-            if down_count >= CONFIRM_FRAMES:
+            if hip_y >= enter_y:
+                if down_count == 0:
+                    primary_start_ms = time_ms
+                down_count += 1
+            else:
+                down_count = 0
+                primary_start_ms = None
+            if fallback_count >= CONFIRM_FRAMES:
                 in_down_phase = True
+                start_ms = primary_start_ms or fallback_start_ms
                 up_count = 0
         else:
             if hip_y > max_y:
                 max_y, bottom_ms = hip_y, time_ms
+            if primary_start_ms is None and hip_y >= enter_y:
+                primary_start_ms = time_ms
+                start_ms = primary_start_ms
             up_count = up_count + 1 if hip_y <= exit_y else 0
             if up_count >= CONFIRM_FRAMES:
                 ratio = _preparation_ratio(frames, ordered, times, start_ms, hip_index,
                                            standing_lean, prep_lean_limit)
-                if ratio is None or ratio <= 1:
+                duration_ms = time_ms - start_ms
+                if (ratio is None or ratio <= 1
+                        or duration_ms < PREP_MIN_DURATION_MS):
                     results.append(Repetition(
                         len(results) + 1, start_ms, bottom_ms, time_ms, True, source,
                     ))
                 in_down_phase = False
-                down_count = up_count = 0
-                start_ms = bottom_ms = None
+                down_count = up_count = fallback_count = 0
+                start_ms = bottom_ms = fallback_start_ms = primary_start_ms = None
                 max_y = float("-inf")
     if in_down_phase:
         results.append(Repetition(
