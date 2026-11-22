@@ -20,10 +20,13 @@ FALLBACK_ENTER_DROP = 0.15
 PREP_LOOKBACK_MS = (500, 333)
 PREP_LEAN_RATIO = 0.28
 PREP_MIN_DURATION_MS = 1_000
+# 임시값: 11주차 ② 실제 첫 반복 1.012와 L09 준비 동작 최소 1.0474 사이의 경계(Q07).
+PREP_MAX_RATIO = 1.03
 
-# 임시값: 영상 앞부분에 서 있는 기준을 구할 관절이 부족할 때 쓰는 기존 문턱.
-ENTER_Y = 0.60
-EXIT_Y = 0.58
+# 임시값: 처음 8장면에 유효한 서 있는 관절이 없을 때 쓸 세로 촬영용 문턱(Q07).
+# 6주차 가로 영상의 0.60 대신, 세로 영상에서 확인한 0.43~0.55 범위의 가운데를 쓴다.
+ENTER_Y = 0.49
+EXIT_Y = 0.47
 
 
 def _lean(rows: dict[int | None, PoseLandmark], hip_index: int) -> float | None:
@@ -190,7 +193,7 @@ def count_reps(
                 ratio = _preparation_ratio(frames, ordered, times, start_ms, hip_index,
                                            standing_lean, prep_lean_limit)
                 duration_ms = time_ms - start_ms
-                if (ratio is None or ratio <= 1
+                if (ratio is None or ratio <= PREP_MAX_RATIO
                         or duration_ms < PREP_MIN_DURATION_MS):
                     results.append(Repetition(
                         len(results) + 1, start_ms, bottom_ms, time_ms, True, source,
