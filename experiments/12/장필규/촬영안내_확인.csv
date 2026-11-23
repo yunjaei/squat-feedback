@@ -1,0 +1,9 @@
+﻿확인,상태,경과_ms,관절있음,안내,통과
+초기 0ms 인식됨,recording,0,True,가만히 서 주세요,True
+초기 1999ms 인식됨,recording,1999,True,가만히 서 주세요,True
+경계 2000ms 인식됨,recording,2000,True,,True
+촬영 중 미인식,recording,3000,False,몸이 인식되지 않습니다,True
+초기 미인식 함께 안내,recording,1000,False,몸이 인식되지 않습니다 / 가만히 서 주세요,True
+인식 회복,recording,4000,True,,True
+분석 중 안내 숨김,analyzing,1000,False,,True
+오류 상태 안내 숨김,error,1000,False,,True

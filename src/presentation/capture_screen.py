@@ -24,6 +24,9 @@ from src.application.usecases.record_squat import RecordSquat
 _CAPTURE_INTERVAL_MS = 100  # 임시값: 미리보기·상태 표시 갱신 간격
 _SKELETON_COLOR = QColor("#22c55e")
 _JOINT_COLOR = QColor("#f97316")
+# 사용자 직접 확인: 15.6인치 FHD 노트북 내장 화면·창 최대화·약 1m 거리.
+_COUNT_FONT_PX = 64  # 임시값: 위 조건에서 횟수 숫자가 잘 읽힘을 확인함.
+_GUIDANCE_FONT_PX = 32  # 임시값: 위 조건에서 안내 문구가 잘 읽힘을 확인함.
 
 
 class CaptureWorker(QThread):
@@ -124,6 +127,9 @@ class CaptureWindow(QMainWindow):
         self._finished_emitted = False
         self._preview_image: QImage | None = None
         self._capture_thread: CaptureWorker | None = None
+        self._capture_state = "ready"
+        self._elapsed_ms = 0
+        self._has_pose: bool | None = None
 
         central = QWidget(self)
         layout = QVBoxLayout(central)
@@ -134,12 +140,28 @@ class CaptureWindow(QMainWindow):
         self.title_label.setStyleSheet("font-size: 24px; font-weight: 700;")
         layout.addWidget(self.title_label)
 
+        self.count_label = QLabel("완료 횟수: 0회")
+        self.count_label.setStyleSheet(f"font-size: {_COUNT_FONT_PX}px; font-weight: 700;")
+        self.count_label.hide()
+        layout.addWidget(self.count_label)
+
         self.progress_label = QLabel("촬영을 시작해 주세요.")
-        self.progress_label.setStyleSheet("font-size: 18px; font-weight: 600;")
+        self.progress_label.setStyleSheet("font-size: 24px; font-weight: 600;")
+        self.progress_label.setWordWrap(True)
         layout.addWidget(self.progress_label)
+
+        self.guidance_label = QLabel()
+        self.guidance_label.setWordWrap(True)
+        self.guidance_label.setStyleSheet(
+            f"font-size: {_GUIDANCE_FONT_PX}px; font-weight: 700; "
+            "color: #9a3412; background: #fff4d6; padding: 10px;"
+        )
+        self.guidance_label.hide()
+        layout.addWidget(self.guidance_label)
 
         self.message_label = QLabel()
         self.message_label.setWordWrap(True)
+        self.message_label.setStyleSheet(f"font-size: {_GUIDANCE_FONT_PX}px; font-weight: 600;")
         layout.addWidget(self.message_label)
 
         button_layout = QHBoxLayout()
@@ -155,7 +177,7 @@ class CaptureWindow(QMainWindow):
 
         self.preview_label = QLabel("카메라 미리보기")
         self.preview_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.preview_label.setMinimumSize(270, 480)
+        self.preview_label.setMinimumSize(180, 320)
         self.preview_label.setMaximumSize(540, 680)
         self.preview_label.setStyleSheet("background: #1f2937; color: white;")
         layout.addWidget(self.preview_label, 1, Qt.AlignmentFlag.AlignHCenter)
@@ -171,6 +193,8 @@ class CaptureWindow(QMainWindow):
     def _start_recording(self) -> None:
         self._finished_emitted = False
         self._preview_image = None
+        self._has_pose = None
+        self.start_button.setEnabled(False)
         self.preview_label.clear()
         self.message_label.clear()
         self._capture_thread = CaptureWorker(
@@ -189,13 +213,18 @@ class CaptureWindow(QMainWindow):
     def _show_progress(self, progress) -> None:
         self.progress_updated.emit(progress)
         state = progress["state"]
+        self._capture_state = state
+        self._elapsed_ms = progress["elapsed_ms"]
         count = progress["rep_count"]
         elapsed = _format_elapsed(progress["elapsed_ms"])
         self.message_label.setText(progress.get("message") or "")
+        self.count_label.setVisible(state == "recording")
+        self.count_label.setText(f"완료 횟수: {count}회")
+        self._update_guidance()
 
         if state == "recording":
             self.progress_label.setText(
-                f"촬영 중 · 완료 횟수: {count}회 · 경과: {elapsed} / 01:00"
+                f"촬영 중 · 경과: {elapsed} / 01:00"
             )
             self.start_button.setEnabled(False)
             self.stop_button.setEnabled(True)
@@ -213,6 +242,8 @@ class CaptureWindow(QMainWindow):
             self.start_button.setEnabled(True)
 
     def _show_preview(self, preview) -> None:
+        self._has_pose = bool(preview.points)
+        self._update_guidance()
         image = QImage(
             preview.image_bgr,
             preview.width,
@@ -236,6 +267,17 @@ class CaptureWindow(QMainWindow):
         painter.end()
         self._preview_image = image
         self._render_preview()
+
+    def _update_guidance(self) -> None:
+        """약속서 8절의 points와 4절의 elapsed_ms로만 촬영 안내를 표시한다."""
+        messages = []
+        if self._capture_state == "recording":
+            if self._has_pose is False:
+                messages.append("몸이 인식되지 않습니다")
+            if self._elapsed_ms < 2000:  # 지시서: 압력 기준값을 재는 녹화 시작 후 2초(D16)
+                messages.append("가만히 서 주세요")
+        self.guidance_label.setText("\n".join(messages))
+        self.guidance_label.setVisible(bool(messages))
 
     def _render_preview(self) -> None:
         if self._preview_image is None:
