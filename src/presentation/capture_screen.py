@@ -24,8 +24,9 @@ from src.application.usecases.record_squat import RecordSquat
 _CAPTURE_INTERVAL_MS = 100  # 임시값: 미리보기·상태 표시 갱신 간격
 _SKELETON_COLOR = QColor("#22c55e")
 _JOINT_COLOR = QColor("#f97316")
-_COUNT_FONT_PX = 64  # 임시값: 스쿼트 위치에서 읽히는지는 직접 확인 후 조정한다.
-_GUIDANCE_FONT_PX = 32  # 임시값: 촬영 안내 글자 크기. 거리에서의 가독성은 확인 필요.
+# 사용자 직접 확인: 15.6인치 FHD 노트북 내장 화면·창 최대화·약 1m 거리.
+_COUNT_FONT_PX = 64  # 임시값: 위 조건에서 횟수 숫자가 잘 읽힘을 확인함.
+_GUIDANCE_FONT_PX = 32  # 임시값: 위 조건에서 안내 문구가 잘 읽힘을 확인함.
 
 
 class CaptureWorker(QThread):
