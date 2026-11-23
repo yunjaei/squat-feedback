@@ -11,11 +11,11 @@ class ReproducibilityTests(unittest.TestCase):
     def setUp(self):
         self.case = verify.HeelRecalibrationTests('test_reanalysis_keeps_all_original_assessments_and_intervals')
         self.case.before = read(OUT/'before.json')
-        self.case.current = read(OUT/'current.json')
+        self.case.current = read(OUT/'pre165.json')
         self.case.current['head_commit'] = '1'*40
 
     def check(self):
-        self.case.test_reanalysis_keeps_all_original_assessments_and_intervals()
+        self.case.assert_same_conditions_and_results(self.case.before, self.case.current)
 
     def test_different_head_with_identical_analysis_passes(self):
         self.assertNotEqual(self.case.before['head_commit'], self.case.current['head_commit'])
@@ -30,6 +30,32 @@ class ReproducibilityTests(unittest.TestCase):
         self.case.current['source_sha256'][filename] = '2'*64
         self.case.current.setdefault('generation_source_sha256', {})[filename] = '2'*64
         self.check()
+
+    def test_latest_analysis_can_rerun_under_different_head(self):
+        current = read(OUT/'current.json')
+        before = copy.deepcopy(current)
+        current['head_commit'] = '5'*40
+        self.case.assert_same_conditions_and_results(before, current)
+
+    def test_pr165_exception_rejects_unexpected_changes(self):
+        from .compare_pr165 import compare_reports
+        current = read(OUT/'current.json')
+        for mode in ('other_video', 'existing_rep', 'criteria', 'assessment_source', 'extra_rep'):
+            with self.subTest(change=mode):
+                changed = copy.deepcopy(current)
+                if mode == 'other_video':
+                    changed['datasets']['l09']['rows'][0]['value'] += .01
+                elif mode == 'existing_rep':
+                    changed['datasets']['02_heel_lift']['rows'][1]['value'] += .01
+                elif mode == 'criteria':
+                    changed['criteria']['heel_lift_max'] = .13
+                elif mode == 'assessment_source':
+                    changed['analysis_source_sha256']['src/domain/assessment/evaluate.py'] = '6'*64
+                else:
+                    changed['datasets']['02_heel_lift']['repetitions'].append(copy.deepcopy(
+                        changed['datasets']['02_heel_lift']['repetitions'][0]))
+                with self.assertRaises(AssertionError):
+                    compare_reports(self.case.current, changed)
 
     def test_changed_analysis_source_is_rejected(self):
         for filename in ('src/domain/assessment/evaluate.py', 'src/domain/assessment/measurements.py',

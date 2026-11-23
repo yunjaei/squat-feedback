@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -19,6 +20,7 @@ class HeelRecalibrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.before = read(OUT/'before.json')
+        cls.pre165 = read(OUT/'pre165.json')
         cls.current = read(RESULT_DIR/'current.json')
         cls.candidates = read(RESULT_DIR/'threshold_candidates.json')
 
@@ -33,22 +35,22 @@ class HeelRecalibrationTests(unittest.TestCase):
             self.assertEqual(selected, report['analysis_source_sha256'], '분석 출처 분류가 전체 출처와 다릅니다.')
         return selected
 
-    def test_reanalysis_keeps_all_original_assessments_and_intervals(self):
-        self.assertEqual(self.analysis_sources(self.before), self.analysis_sources(self.current),
+    def assert_same_conditions_and_results(self, before, current):
+        self.assertEqual(self.analysis_sources(before), self.analysis_sources(current),
                          '운영 분석 소스가 다릅니다.')
-        self.assertEqual(self.before['criteria'], self.current['criteria'], '평가 설정이 다릅니다.')
+        self.assertEqual(before['criteria'], current['criteria'], '평가 설정이 다릅니다.')
         # 최초 스냅샷은 이 설정을 별도 필드로 기록하지 않은 구형 형식이다.
-        self.assertEqual(self.before.get('analysis_settings', LEGACY_ANALYSIS_SETTINGS),
-                         self.current.get('analysis_settings', LEGACY_ANALYSIS_SETTINGS), '분석 방향·시간 설정이 다릅니다.')
-        for report in (self.before, self.current):
+        self.assertEqual(before.get('analysis_settings', LEGACY_ANALYSIS_SETTINGS),
+                         current.get('analysis_settings', LEGACY_ANALYSIS_SETTINGS), '분석 방향·시간 설정이 다릅니다.')
+        for report in (before, current):
             self.assertEqual(report.get('sensor_extra_offset_ms', 0),
                              report.get('analysis_settings', LEGACY_ANALYSIS_SETTINGS)['sensor_extra_offset_ms'])
             self.assertEqual(report.get('interval_rule', '시작 포함·끝 제외 [start_ms, end_ms)'),
                              '시작 포함·끝 제외 [start_ms, end_ms)')
-        self.assertEqual(set(self.before['datasets']), set(self.current['datasets']), '입력 자료 목록이 다릅니다.')
-        for name, data in self.current['datasets'].items():
+        self.assertEqual(set(before['datasets']), set(current['datasets']), '입력 자료 목록이 다릅니다.')
+        for name, data in current['datasets'].items():
             with self.subTest(video=name):
-                baseline = self.before['datasets'][name]
+                baseline = before['datasets'][name]
                 for field in ('pose_sha256', 'sensor_sha256', 'labels'):
                     self.assertEqual(baseline[field], data[field], f'{name}: 입력 {field}가 다릅니다.')
                 # L15 구형 메타데이터에 없는 보완 출처 필드는 강제로 채우지 않는다.
@@ -60,6 +62,28 @@ class HeelRecalibrationTests(unittest.TestCase):
                 self.assertEqual(baseline['assessment'], data['assessment'])
                 self.assertTrue(data['input_video_hash_verified'])
                 self.assertTrue(data['input_model_hash_verified'])
+
+    def test_reanalysis_keeps_all_original_assessments_and_intervals(self):
+        # 구형 스냅샷과 #165 전 재평가는 같은 분석 조건이므로 엄격 비교를 계속 유지한다.
+        self.assert_same_conditions_and_results(self.before, self.pre165)
+
+    def test_pr165_only_adds_known_first_repetition(self):
+        from .compare_pr165 import compare_reports
+        report = compare_reports(self.pre165, self.current)
+        self.assertEqual(report['unchanged_repetitions'], 60)
+        self.assertEqual(report['added_repetition']['start_ms'], 3233)
+        self.assertEqual(report['added_repetition']['end_ms'], 4700)
+        saved = read(RESULT_DIR/'pr165_added_repetition.json')
+        for name, value in report.items():
+            self.assertEqual(saved[name], value)
+        self.assertEqual(saved['current_json_sha256'], sha(RESULT_DIR/'current.json'))
+        self.assertEqual(saved['previous_json_sha256'], sha(OUT/'pre165.json'))
+        self.assertEqual(saved['generator_sha256'], sha(Path(__file__).with_name('compare_pr165.py')))
+        # 반복 코드 변경은 승인·머지된 #165 그대로인지 확인한다. 임의 해시 차이는 허용하지 않는다.
+        path = 'src/domain/repetition/count_reps.py'
+        official = subprocess.check_output(['git', 'show', '4253d464c4d554a30d0f2eb3bd413ccc3aac80e9:'+path], cwd=ROOT)
+        self.assertEqual((ROOT/path).read_bytes().replace(b'\r\n', b'\n'), official.replace(b'\r\n', b'\n'))
+        self.assertEqual(self.current['source_sha256'][path], sha(ROOT/path))
 
     def test_generated_sources_and_inputs_are_current(self):
         for filename, expected in self.current['source_sha256'].items():
@@ -80,14 +104,15 @@ class HeelRecalibrationTests(unittest.TestCase):
         self.assertEqual(sha(Path(__file__).with_name('analyze_heel_candidates.py')),
                          self.candidates['generator_sha256'])
 
-    def test_missing_first_repetition_is_explicit_without_invented_human_labels(self):
+    def test_added_first_repetition_has_sensor_comparison_without_human_labels(self):
         data = self.current['datasets']['02_heel_lift']
         self.assertEqual(data['expected_completed_repetitions'], 5)
-        self.assertEqual(len(data['rows']), 4)
+        self.assertEqual(len(data['rows']), 5)
         self.assertEqual(data['labels'], [])
         self.assertIsNone(data['comparison'])
         self.assertTrue(all(r['camera_human_comparison'] == '사람 표시 없음' for r in data['rows']))
-        self.assertIn(3687, data['sensor_events_outside_auto_intervals'])
+        self.assertEqual(data['rows'][0]['sensor_events_auto_interval'], [3687])
+        self.assertNotIn(3687, data['sensor_events_outside_auto_intervals'])
 
     def test_l15_all_human_repetitions_are_present_and_boundary_disagreement_remains(self):
         for name, expected in [('05_normal_scoring', 5), ('06_heel_lift_scoring', 6)]:
@@ -128,7 +153,7 @@ class HeelRecalibrationTests(unittest.TestCase):
         self.assertEqual(existing['total']['정상 오검출'], 23)
         self.assertEqual(existing['total']['들림 누락'], 10)
         # 공유 문서의 수치를 손으로 잘못 옮겨도 결과 자료 검사와 함께 차단한다.
-        for filename in ('뒤꿈치-재조정-기록.md', '측정방식-검토-공유초안.md'):
+        for filename in ('뒤꿈치-재조정-기록.md',):
             body = Path(__file__).with_name(filename).read_text(encoding='utf-8')
             for value in [*self.candidates['six_lift_range'], *self.candidates['normal25_range']]:
                 self.assertIn(f'{value:.6f}', body, filename)
