@@ -1,11 +1,19 @@
-2026-11-23 PR #166 리뷰 반영 검사
+2026-11-24 PR #166 비교 구간 기준 재리뷰 반영 — 로컬 검증
 
-#165 반영: 기존 60회 유지, ② 첫 반복 3233~4700ms 1회 추가. 총 61회·244개 평가.
-추가 뒤꿈치 값 0.14052605572453641, good / 센서 3687ms 감지, 불일치. 사람 표시 없음.
-사람 표시·정상 관찰 비교 56회와 문턱값 후보 66개 집계는 그대로임.
-자료 7개·회귀 8개·기존 뒤꿈치 15개·팀 24개 = 54개 통과.
-캡처는 저장소 추적에서 제거하고 PR 본문 직접 첨부. inspect_heel.py 유지.
-원래 before.json과 수정 전 current의 pre165.json 보존.
+수정 전: 경계 주석 회귀 1개에서 ② 4·5회 하위 사례 2개 실패(주석 없음).
+수정 후: 경계 주석·기준별 집계·반열린 구간·센서 확인 불가 구분·잘못된 본문 차단 검사 7개 통과.
+
+② 자동 구간 기준: 일치 2회·불일치 3회.
+L09 사람 구간 기준: 일치 10회·불일치 0회.
+L09 자동 구간 기준: 일치 7회·불일치 3회.
+② 4회: 자동 구간 시작 직전 감지 13,843ms(자동 시작 13,867ms보다 24ms 앞섬).
+② 5회: 자동 구간 시작 직전 감지 16,172ms(자동 시작 16,267ms보다 95ms 앞섬).
+
+② 자동 구간 밖 감지 [8906, 13843, 16172] 유지. 경계 2회는 형식상 일치이며 정답으로 세지 않음.
+운영 분석 소스·입력·설정·61회 구간·244개 평가·원시 비교값 유지. 표시 필드만 추가.
+후보 비교 56회·66개 전체 집계 유지, before.json·pre165.json 원본 보존.
+
+임시 폴더 생성 절차 실제 출력:
 
 python -X utf8 -B -m experiments.12.오윤식.recalibrate_heel --phase current --output-dir <임시 폴더>
 exit_code=0
@@ -38,23 +46,25 @@ exit_code=0
 
 python -X utf8 -B -m experiments.12.오윤식.compare_pr165 --output-dir <임시 폴더>
 exit_code=0
-기존 60 회 동일, 추가 반복: {'video': '02_heel_lift', 'rep': 1, 'start_ms': 3233, 'end_ms': 4700, 'human': '미표시', 'camera_human_comparison': '사람 표시 없음', 'normal_session_observation': False, 'status': 'good', 'value': 0.14052605572453641, 'sensor_available': True, 'sensor_events_auto_interval': [3687], 'camera_sensor_comparison_auto_interval': '불일치', 'peak_ms': 4500, 'baseline_length_px': 174.9234239969706, 'peak_ankle_heel_over_foot': 0.3677008149429487, 'peak_length_over_baseline': 0.9779273843864382, 'peak_heel_toe_y_over_baseline': 0.256561501641913, 'baseline_heel_toe_y_over_baseline': 0.11102749981123759}
+기존 60 회 동일, 추가 반복: {'video': '02_heel_lift', 'rep': 1, 'start_ms': 3233, 'end_ms': 4700, 'human': '미표시', 'camera_human_comparison': '사람 표시 없음', 'normal_session_observation': False, 'status': 'good', 'value': 0.14052605572453641, 'sensor_available': True, 'sensor_events_auto_interval': [3687], 'camera_sensor_comparison_auto_interval': '불일치', 'peak_ms': 4500, 'baseline_length_px': 174.9234239969706, 'peak_ankle_heel_over_foot': 0.3677008149429487, 'peak_length_over_baseline': 0.9779273843864382, 'peak_heel_toe_y_over_baseline': 0.256561501641913, 'baseline_heel_toe_y_over_baseline': 0.11102749981123759, 'comparison_basis': '자동 구간 [start_ms, end_ms)', 'boundary_note': '', 'sensor_before_start_ms': None, 'sensor_before_start_offset_ms': None, 'agreement_interpretation': ''}
 
 
 python -X utf8 -B -m experiments.12.오윤식.verify_heel_recalibration --output-dir <임시 폴더>
 exit_code=0
 .......
 ----------------------------------------------------------------------
-Ran 7 tests in 0.195s
+Ran 7 tests in 0.201s
 
 OK
 
+
+최종 명령 실행 출력:
 
 python -X utf8 -B -m experiments.12.오윤식.verify_heel_recalibration
 exit_code=0
 .......
 ----------------------------------------------------------------------
-Ran 7 tests in 0.173s
+Ran 7 tests in 0.247s
 
 OK
 
@@ -63,7 +73,16 @@ python -X utf8 -B -m experiments.12.오윤식.verify_heel_reproducibility
 exit_code=0
 ........
 ----------------------------------------------------------------------
-Ran 8 tests in 0.217s
+Ran 8 tests in 0.407s
+
+OK
+
+
+python -X utf8 -B -m experiments.12.오윤식.verify_comparison_basis
+exit_code=0
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.720s
 
 OK
 
@@ -72,7 +91,7 @@ python -X utf8 -B -m experiments.11.오윤식.verify_heel_baseline
 exit_code=0
 ...............
 ----------------------------------------------------------------------
-Ran 15 tests in 0.019s
+Ran 15 tests in 0.041s
 
 OK
 
@@ -81,13 +100,21 @@ python -m unittest discover -s tests
 exit_code=0
 ........................
 ----------------------------------------------------------------------
-Ran 24 tests in 1.395s
+Ran 24 tests in 0.941s
 
 OK
 
 
 git diff --check
 exit_code=0
+warning: in the working copy of 'experiments/12/오윤식/compare_pr165.py', LF will be replaced by CRLF the next time Git touches it
 warning: in the working copy of 'experiments/12/오윤식/recalibrate_heel.py', LF will be replaced by CRLF the next time Git touches it
 warning: in the working copy of 'experiments/12/오윤식/verify_heel_recalibration.py', LF will be replaced by CRLF the next time Git touches it
 warning: in the working copy of 'experiments/12/오윤식/verify_heel_reproducibility.py', LF will be replaced by CRLF the next time Git touches it
+
+게시 전 대조(로컬 초안):
+로컬 초안 본문·제출 결과·소스·환경·작업 범위 대조 통과: 뒤꿈치-PR게시본문.md
+기존 게시 본문 차단: 비교 기준·집계·경계 설명 누락 또는 불일치: ② 자동 구간 기준: 일치 2회·불일치 3회.
+정식 점검은 미커밋 변경으로 차단됨(예상 동작). --draft는 게시 허용이 아닌 로컬 초안 대조 전용.
+
+로컬 검사 합계 61개 통과. 커밋·push·본문/댓글 외부 게시·머지 없음.

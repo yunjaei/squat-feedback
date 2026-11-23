@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .recalibrate_heel import ROOT, OUT, ANALYSIS_SOURCES, ANALYSIS_SETTINGS, datasets, read, sha
 from .analyze_heel_candidates import labelled_rows
+from .comparison_reporting import validate_reporting
 
 RESULT_DIR = OUT
 # 별도 설정 필드가 없던 최초 생성기의 고정 조건. 현재 생성기의 설정에서 추론하지 않는다.
@@ -86,6 +87,7 @@ class HeelRecalibrationTests(unittest.TestCase):
         self.assertEqual(self.current['source_sha256'][path], sha(ROOT/path))
 
     def test_generated_sources_and_inputs_are_current(self):
+        validate_reporting(self.current)
         for filename, expected in self.current['source_sha256'].items():
             self.assertEqual(sha(ROOT/filename), expected, filename)
         self.assertEqual(self.current['generation_source_sha256'],

@@ -13,6 +13,7 @@ from statistics import median
 
 from src.domain.assessment.evaluate import assess_repetitions, TemporaryCriteria
 from src.domain.repetition.count_reps import count_reps
+from . import comparison_reporting as reporting
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -106,7 +107,7 @@ def main():
                          '#162 시도 4·5(나)는 시작 2초에 움직여 기준 압력을 오염시킬 수 있으므로 센서 판정 비교에서 제외함.',
                          '⑥ 센서 15797ms는 사람 5회 시작 15833ms보다 36ms 앞임. 경계를 이동하지 않음.',
                          '모든 자료는 조정용으로 열어 본 자료이며 독립 정확도 평가가 아님.']}
-    for path in [Path(__file__), *sorted((ROOT/'src/domain/assessment').glob('*.py')),
+    for path in [Path(__file__), Path(reporting.__file__), *sorted((ROOT/'src/domain/assessment').glob('*.py')),
                  ROOT/'src/domain/repetition/count_reps.py', ROOT/'src/adapters/pose/pose_landmarker.py',
                  ROOT/'experiments/11/오윤식/extract_poses.py',
                  Path(old.__file__), Path(l15.__file__), Path(importlib.import_module('experiments.11.오윤식.prepare_l15').__file__)]:
@@ -143,6 +144,8 @@ def main():
             if not rep.complete:
                 continue
             heel = next(r for r in results if r.rep_index == rep.rep_index and r.item == 'heel_lift')
+            selected_events, auto_comparison = reporting.automatic_comparison(
+                heel.status, rep.start_ms, rep.end_ms, events, available=available)
             paired = [r for r in comparisons['rows'] if r['자동 시작(ms)'] == rep.start_ms
                       and r['자동 끝(ms)'] == rep.end_ms] if comparisons else []
             human = next((r for r in labels if len(paired) == 1 and r['index'] == paired[0]['사람 반복']), None)
@@ -153,13 +156,12 @@ def main():
                    'normal_session_observation': name.startswith('week12_'),
                    'status': heel.status, 'value': heel.measurement.value if heel.measurement else None,
                    'sensor_available': available,
-                   'sensor_events_auto_interval': [t for t in events if rep.start_ms <= t < rep.end_ms] if available else None,
-                   'camera_sensor_comparison_auto_interval': ('보류' if heel.status == 'withheld' else
-                       '일치' if (heel.status == 'improve') == any(rep.start_ms <= t < rep.end_ms for t in events)
-                       else '불일치') if available else '센서 확인 불가',
+                   'sensor_events_auto_interval': selected_events,
+                   'camera_sensor_comparison_auto_interval': auto_comparison,
                    **diagnostic(points, rep, metadata['width'], metadata['height'])}
             rows.append(row)
-            flat.append(row)
+        rows = reporting.annotate_rows(name, rows, events, available=available)
+        flat.extend(rows)
         report['datasets'][name] = {'pose_sha256': sha(pose), 'video_metadata': metadata,
             'sensor_sha256': sha(sensor) if sensor else None, 'sensor_events': events if available else None,
             'sensor_recorded_events': events if sensor else None,
@@ -168,6 +170,7 @@ def main():
             'input_video_hash_verified': True, 'input_model_hash_verified': True,
             'repetitions': [asdict(r) for r in reps], 'assessment': [asdict(r) for r in results],
             'labels': labels, 'comparison': comparisons, 'rows': rows,
+            'comparison_summary': reporting.comparison_summary(rows, comparisons),
             'sensor_events_outside_auto_intervals': [t for t in events if not any(
                 r.complete and r.start_ms <= t < r.end_ms for r in reps)] if available else None,
             'expected_completed_repetitions': 5 if name == '02_heel_lift' or name.startswith('week12_') or name.startswith('05_') else len(labels),
@@ -182,7 +185,7 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(flat[0]))
         writer.writeheader()
         writer.writerows(flat)
-    human_rows = [{'영상': name, **row} for name, data in report['datasets'].items()
+    human_rows = [{'영상': name, '비교 기준': reporting.HUMAN_BASIS, **row} for name, data in report['datasets'].items()
                   if data['comparison'] for row in data['comparison']['rows']]
     with (output_dir/(args.phase+'_human_comparison.csv')).open('w', encoding='utf-8-sig', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(human_rows[0]))

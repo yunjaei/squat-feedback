@@ -40,7 +40,7 @@ class ReproducibilityTests(unittest.TestCase):
     def test_pr165_exception_rejects_unexpected_changes(self):
         from .compare_pr165 import compare_reports
         current = read(OUT/'current.json')
-        for mode in ('other_video', 'existing_rep', 'criteria', 'assessment_source', 'extra_rep'):
+        for mode in ('other_video', 'existing_rep', 'criteria', 'assessment_source', 'extra_rep', 'unknown_field'):
             with self.subTest(change=mode):
                 changed = copy.deepcopy(current)
                 if mode == 'other_video':
@@ -51,6 +51,8 @@ class ReproducibilityTests(unittest.TestCase):
                     changed['criteria']['heel_lift_max'] = .13
                 elif mode == 'assessment_source':
                     changed['analysis_source_sha256']['src/domain/assessment/evaluate.py'] = '6'*64
+                elif mode == 'unknown_field':
+                    changed['datasets']['l09']['rows'][0]['unexpected_field'] = True
                 else:
                     changed['datasets']['02_heel_lift']['repetitions'].append(copy.deepcopy(
                         changed['datasets']['02_heel_lift']['repetitions'][0]))

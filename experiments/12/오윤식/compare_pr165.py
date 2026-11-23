@@ -6,9 +6,12 @@ import json
 from pathlib import Path
 
 from .recalibrate_heel import OUT, read, sha
+from .comparison_reporting import without_reporting, validate_reporting
 
 
 def compare_reports(previous, current):
+    if all('comparison_summary' in data for data in current['datasets'].values()):
+        validate_reporting(current)
     if previous['criteria'] != current['criteria'] or previous['analysis_settings'] != current['analysis_settings']:
         raise AssertionError('평가·시간 설정이 바뀌었습니다.')
     old_sources, new_sources = previous['analysis_source_sha256'], current['analysis_source_sha256']
@@ -21,8 +24,9 @@ def compare_reports(previous, current):
         raise AssertionError('자료 목록이 바뀌었습니다.')
     added = None
     unchanged = 0
-    for name, old in previous['datasets'].items():
-        new = current['datasets'][name]
+    for name, original in previous['datasets'].items():
+        old = without_reporting(original)
+        new = without_reporting(current['datasets'][name])
         if name != '02_heel_lift':
             if old != new:
                 raise AssertionError('기존 결과 변경: '+name)

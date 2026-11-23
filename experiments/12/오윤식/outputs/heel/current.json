@@ -1,6 +1,6 @@
 {
   "purpose": "12주차 조정 자료 재평가. 최종 정확도 검증이 아님.",
-  "head_commit": "1b1d33d8d4066f5b5b85a348f4b8a6c7ae7453d1",
+  "head_commit": "9dd42478bbaa906585eac9f1d182e31abe6a5597",
   "criteria": {
     "depth_max": 0.08,
     "trunk_max_deg": 40.0,
@@ -18,7 +18,8 @@
     "sensor_extra_offset_ms": 0
   },
   "source_sha256": {
-    "experiments/12/오윤식/recalibrate_heel.py": "775baf65828a10f62a58b665d30f85011b51892f8ded653c0b1e99060a9f7e67",
+    "experiments/12/오윤식/recalibrate_heel.py": "586adb4bef8fc99ce167be3694f1b38c9cff1bc0224a0e8eeb6160b381a0eb65",
+    "experiments/12/오윤식/comparison_reporting.py": "a68ce493f3a0a7fc329ac4dee795ed4681ec1acc7e2f31ca031964ea85c152e5",
     "src/domain/assessment/__init__.py": "c40203588572c75a7375df9ea67abb7059a334a17c94c33f69f5034313042f73",
     "src/domain/assessment/evaluate.py": "10d8f2b48148813aca72e7eed51ade7fb2c107c39c8bfbd19882b58962fe87ca",
     "src/domain/assessment/measurements.py": "c29b8cc1e9452dbd18f6fa6d3e0191e88761452f03773069a2151824efa4ca59",
@@ -1081,7 +1082,12 @@
           "peak_ankle_heel_over_foot": 0.37829588335470965,
           "peak_length_over_baseline": 0.9713294915791199,
           "peak_heel_toe_y_over_baseline": 0.12867657852684652,
-          "baseline_heel_toe_y_over_baseline": 0.011961508720664198
+          "baseline_heel_toe_y_over_baseline": 0.011961508720664198,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l09",
@@ -1101,7 +1107,12 @@
           "peak_ankle_heel_over_foot": 0.38625027940766105,
           "peak_length_over_baseline": 0.89427602815944,
           "peak_heel_toe_y_over_baseline": 0.2048021452318086,
-          "baseline_heel_toe_y_over_baseline": -0.009437437604250311
+          "baseline_heel_toe_y_over_baseline": -0.009437437604250311,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l09",
@@ -1121,7 +1132,12 @@
           "peak_ankle_heel_over_foot": 0.3381117087422836,
           "peak_length_over_baseline": 0.9164536056849168,
           "peak_heel_toe_y_over_baseline": 0.09426622095227438,
-          "baseline_heel_toe_y_over_baseline": 0.02851873840806149
+          "baseline_heel_toe_y_over_baseline": 0.02851873840806149,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l09",
@@ -1141,7 +1157,12 @@
           "peak_ankle_heel_over_foot": 0.3410561784157752,
           "peak_length_over_baseline": 0.957653487679937,
           "peak_heel_toe_y_over_baseline": 0.12735435531512812,
-          "baseline_heel_toe_y_over_baseline": 0.07189747307849316
+          "baseline_heel_toe_y_over_baseline": 0.07189747307849316,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l09",
@@ -1161,7 +1182,12 @@
           "peak_ankle_heel_over_foot": 0.41269273602262085,
           "peak_length_over_baseline": 0.954982035684111,
           "peak_heel_toe_y_over_baseline": 0.13770249566886716,
-          "baseline_heel_toe_y_over_baseline": 0.06899300168415559
+          "baseline_heel_toe_y_over_baseline": 0.06899300168415559,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l09",
@@ -1183,7 +1209,12 @@
           "peak_ankle_heel_over_foot": 0.34699905432329875,
           "peak_length_over_baseline": 0.9930843098088236,
           "peak_heel_toe_y_over_baseline": 0.14201696107888606,
-          "baseline_heel_toe_y_over_baseline": 0.050983026129118765
+          "baseline_heel_toe_y_over_baseline": 0.050983026129118765,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l09",
@@ -1205,7 +1236,12 @@
           "peak_ankle_heel_over_foot": 0.362593548748204,
           "peak_length_over_baseline": 0.9759127737347011,
           "peak_heel_toe_y_over_baseline": 0.10658990933640951,
-          "baseline_heel_toe_y_over_baseline": 0.04439150295028695
+          "baseline_heel_toe_y_over_baseline": 0.04439150295028695,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l09",
@@ -1225,7 +1261,12 @@
           "peak_ankle_heel_over_foot": 0.4661798727036063,
           "peak_length_over_baseline": 0.7336150142398206,
           "peak_heel_toe_y_over_baseline": 0.2538389889205931,
-          "baseline_heel_toe_y_over_baseline": 0.07303124091074016
+          "baseline_heel_toe_y_over_baseline": 0.07303124091074016,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l09",
@@ -1245,7 +1286,12 @@
           "peak_ankle_heel_over_foot": 0.3861588080659908,
           "peak_length_over_baseline": 0.8686839836230258,
           "peak_heel_toe_y_over_baseline": 0.2053981159372702,
-          "baseline_heel_toe_y_over_baseline": 0.06043244981138892
+          "baseline_heel_toe_y_over_baseline": 0.06043244981138892,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l09",
@@ -1265,9 +1311,38 @@
           "peak_ankle_heel_over_foot": 0.33132239306129535,
           "peak_length_over_baseline": 0.9947269724280416,
           "peak_heel_toe_y_over_baseline": 0.12320490449848982,
-          "baseline_heel_toe_y_over_baseline": 0.0823913506737833
+          "baseline_heel_toe_y_over_baseline": 0.0823913506737833,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         }
       ],
+      "comparison_summary": {
+        "automatic": {
+          "basis": "자동 구간 [start_ms, end_ms)",
+          "counts": {
+            "일치": 7,
+            "불일치": 3,
+            "보류": 0,
+            "센서 확인 불가": 0
+          },
+          "review_boundary_repetitions": []
+        },
+        "human": {
+          "basis": "사람 구간 [start_ms, end_ms)",
+          "counts": {
+            "일치": 10,
+            "불일치": 0,
+            "보류": 0,
+            "대응 없음": 0,
+            "대응 모호": 0,
+            "카메라 결과 없음": 0,
+            "센서 확인 불가": 0
+          }
+        }
+      },
       "sensor_events_outside_auto_intervals": [
         8300,
         45881,
@@ -2310,7 +2385,12 @@
           "peak_ankle_heel_over_foot": 0.3618974172553857,
           "peak_length_over_baseline": 0.9177832180371958,
           "peak_heel_toe_y_over_baseline": 0.19408450220367368,
-          "baseline_heel_toe_y_over_baseline": 0.07372265927889889
+          "baseline_heel_toe_y_over_baseline": 0.07372265927889889,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l08",
@@ -2330,7 +2410,12 @@
           "peak_ankle_heel_over_foot": 0.327391285926773,
           "peak_length_over_baseline": 0.9357052892657084,
           "peak_heel_toe_y_over_baseline": 0.22037247616691305,
-          "baseline_heel_toe_y_over_baseline": 0.07716022430850997
+          "baseline_heel_toe_y_over_baseline": 0.07716022430850997,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l08",
@@ -2350,7 +2435,12 @@
           "peak_ankle_heel_over_foot": 0.38067263891814584,
           "peak_length_over_baseline": 0.8416146275524928,
           "peak_heel_toe_y_over_baseline": 0.22912879863774455,
-          "baseline_heel_toe_y_over_baseline": 0.06839995278435802
+          "baseline_heel_toe_y_over_baseline": 0.06839995278435802,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l08",
@@ -2370,7 +2460,12 @@
           "peak_ankle_heel_over_foot": 0.36931685845117057,
           "peak_length_over_baseline": 0.9267584603154111,
           "peak_heel_toe_y_over_baseline": 0.1287616255117524,
-          "baseline_heel_toe_y_over_baseline": 0.01960892633280339
+          "baseline_heel_toe_y_over_baseline": 0.01960892633280339,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l08",
@@ -2390,7 +2485,12 @@
           "peak_ankle_heel_over_foot": 0.3384589112352864,
           "peak_length_over_baseline": 0.8776797020153022,
           "peak_heel_toe_y_over_baseline": 0.29228870383324745,
-          "baseline_heel_toe_y_over_baseline": 0.048575101583178106
+          "baseline_heel_toe_y_over_baseline": 0.048575101583178106,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l08",
@@ -2410,7 +2510,12 @@
           "peak_ankle_heel_over_foot": 0.3675519841985391,
           "peak_length_over_baseline": 0.915875698828365,
           "peak_heel_toe_y_over_baseline": 0.14859518482003328,
-          "baseline_heel_toe_y_over_baseline": 0.0932811162928042
+          "baseline_heel_toe_y_over_baseline": 0.0932811162928042,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l08",
@@ -2430,7 +2535,12 @@
           "peak_ankle_heel_over_foot": 0.34639852683774996,
           "peak_length_over_baseline": 0.859604722370626,
           "peak_heel_toe_y_over_baseline": 0.17896756067486924,
-          "baseline_heel_toe_y_over_baseline": 0.0036327906885163675
+          "baseline_heel_toe_y_over_baseline": 0.0036327906885163675,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l08",
@@ -2450,7 +2560,12 @@
           "peak_ankle_heel_over_foot": 0.3653046871265031,
           "peak_length_over_baseline": 0.8276479784257724,
           "peak_heel_toe_y_over_baseline": 0.1410669251523231,
-          "baseline_heel_toe_y_over_baseline": 0.039667426139380076
+          "baseline_heel_toe_y_over_baseline": 0.039667426139380076,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l08",
@@ -2470,7 +2585,12 @@
           "peak_ankle_heel_over_foot": 0.379150058706729,
           "peak_length_over_baseline": 0.8383775109961472,
           "peak_heel_toe_y_over_baseline": 0.14855943656584628,
-          "baseline_heel_toe_y_over_baseline": 0.027279457913699054
+          "baseline_heel_toe_y_over_baseline": 0.027279457913699054,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "l08",
@@ -2490,9 +2610,38 @@
           "peak_ankle_heel_over_foot": 0.37330856000372414,
           "peak_length_over_baseline": 0.9002840047138023,
           "peak_heel_toe_y_over_baseline": 0.15124609604533026,
-          "baseline_heel_toe_y_over_baseline": -0.0004959412009888029
+          "baseline_heel_toe_y_over_baseline": -0.0004959412009888029,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         }
       ],
+      "comparison_summary": {
+        "automatic": {
+          "basis": "자동 구간 [start_ms, end_ms)",
+          "counts": {
+            "일치": 0,
+            "불일치": 0,
+            "보류": 0,
+            "센서 확인 불가": 10
+          },
+          "review_boundary_repetitions": []
+        },
+        "human": {
+          "basis": "사람 구간 [start_ms, end_ms)",
+          "counts": {
+            "일치": 0,
+            "불일치": 0,
+            "보류": 0,
+            "대응 없음": 0,
+            "대응 모호": 0,
+            "카메라 결과 없음": 0,
+            "센서 확인 불가": 10
+          }
+        }
+      },
       "sensor_events_outside_auto_intervals": null,
       "expected_completed_repetitions": 10,
       "human_source": "experiments/10/서준영/l08_annotations.csv",
@@ -3050,7 +3199,12 @@
           "peak_ankle_heel_over_foot": 0.3487734328008837,
           "peak_length_over_baseline": 1.0616011371493288,
           "peak_heel_toe_y_over_baseline": 0.1812370903850749,
-          "baseline_heel_toe_y_over_baseline": 0.11178004893697825
+          "baseline_heel_toe_y_over_baseline": 0.11178004893697825,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "05_normal_scoring",
@@ -3070,7 +3224,12 @@
           "peak_ankle_heel_over_foot": 0.34556621135454224,
           "peak_length_over_baseline": 0.9971021951820768,
           "peak_heel_toe_y_over_baseline": 0.18193797892255767,
-          "baseline_heel_toe_y_over_baseline": 0.125682918244048
+          "baseline_heel_toe_y_over_baseline": 0.125682918244048,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "05_normal_scoring",
@@ -3090,7 +3249,12 @@
           "peak_ankle_heel_over_foot": 0.35437070582248337,
           "peak_length_over_baseline": 0.934439366990517,
           "peak_heel_toe_y_over_baseline": 0.19809429646643475,
-          "baseline_heel_toe_y_over_baseline": 0.09128655741809868
+          "baseline_heel_toe_y_over_baseline": 0.09128655741809868,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "05_normal_scoring",
@@ -3110,7 +3274,12 @@
           "peak_ankle_heel_over_foot": 0.33192189701142594,
           "peak_length_over_baseline": 0.9230822852866776,
           "peak_heel_toe_y_over_baseline": 0.20685553876614687,
-          "baseline_heel_toe_y_over_baseline": 0.09874455324976304
+          "baseline_heel_toe_y_over_baseline": 0.09874455324976304,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "05_normal_scoring",
@@ -3130,9 +3299,38 @@
           "peak_ankle_heel_over_foot": 0.3546808416336146,
           "peak_length_over_baseline": 0.9450636470773267,
           "peak_heel_toe_y_over_baseline": 0.28012620089516693,
-          "baseline_heel_toe_y_over_baseline": 0.13489399773450042
+          "baseline_heel_toe_y_over_baseline": 0.13489399773450042,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         }
       ],
+      "comparison_summary": {
+        "automatic": {
+          "basis": "자동 구간 [start_ms, end_ms)",
+          "counts": {
+            "일치": 5,
+            "불일치": 0,
+            "보류": 0,
+            "센서 확인 불가": 0
+          },
+          "review_boundary_repetitions": []
+        },
+        "human": {
+          "basis": "사람 구간 [start_ms, end_ms)",
+          "counts": {
+            "일치": 5,
+            "불일치": 0,
+            "보류": 0,
+            "대응 없음": 0,
+            "대응 모호": 0,
+            "카메라 결과 없음": 0,
+            "센서 확인 불가": 0
+          }
+        }
+      },
       "sensor_events_outside_auto_intervals": [],
       "expected_completed_repetitions": 5,
       "human_source": "experiments/11/서준영/l15_human_annotations.md",
@@ -3810,7 +4008,12 @@
           "peak_ankle_heel_over_foot": 0.3758198748560851,
           "peak_length_over_baseline": 0.9766976106531042,
           "peak_heel_toe_y_over_baseline": 0.13649334720621933,
-          "baseline_heel_toe_y_over_baseline": 0.08404450255363416
+          "baseline_heel_toe_y_over_baseline": 0.08404450255363416,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "06_heel_lift_scoring",
@@ -3830,7 +4033,12 @@
           "peak_ankle_heel_over_foot": 0.3713716983992103,
           "peak_length_over_baseline": 0.9227068608401208,
           "peak_heel_toe_y_over_baseline": 0.1635223279374566,
-          "baseline_heel_toe_y_over_baseline": 0.05194211943924763
+          "baseline_heel_toe_y_over_baseline": 0.05194211943924763,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "06_heel_lift_scoring",
@@ -3850,7 +4058,12 @@
           "peak_ankle_heel_over_foot": 0.3677882413695097,
           "peak_length_over_baseline": 0.9641896528813279,
           "peak_heel_toe_y_over_baseline": 0.17606480899265564,
-          "baseline_heel_toe_y_over_baseline": 0.054931348157565736
+          "baseline_heel_toe_y_over_baseline": 0.054931348157565736,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "06_heel_lift_scoring",
@@ -3870,7 +4083,12 @@
           "peak_ankle_heel_over_foot": 0.37239408405156077,
           "peak_length_over_baseline": 0.9526008755355205,
           "peak_heel_toe_y_over_baseline": 0.16658204694199638,
-          "baseline_heel_toe_y_over_baseline": 0.062369203505787556
+          "baseline_heel_toe_y_over_baseline": 0.062369203505787556,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "06_heel_lift_scoring",
@@ -3890,7 +4108,12 @@
           "peak_ankle_heel_over_foot": 0.3756225694772004,
           "peak_length_over_baseline": 0.9556200345593899,
           "peak_heel_toe_y_over_baseline": 0.1460502901831842,
-          "baseline_heel_toe_y_over_baseline": 0.06697237080654263
+          "baseline_heel_toe_y_over_baseline": 0.06697237080654263,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "06_heel_lift_scoring",
@@ -3910,9 +4133,38 @@
           "peak_ankle_heel_over_foot": 0.4045005002307354,
           "peak_length_over_baseline": 0.9081548778288333,
           "peak_heel_toe_y_over_baseline": 0.20230174580983434,
-          "baseline_heel_toe_y_over_baseline": 0.04167942193653503
+          "baseline_heel_toe_y_over_baseline": 0.04167942193653503,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         }
       ],
+      "comparison_summary": {
+        "automatic": {
+          "basis": "자동 구간 [start_ms, end_ms)",
+          "counts": {
+            "일치": 5,
+            "불일치": 1,
+            "보류": 0,
+            "센서 확인 불가": 0
+          },
+          "review_boundary_repetitions": []
+        },
+        "human": {
+          "basis": "사람 구간 [start_ms, end_ms)",
+          "counts": {
+            "일치": 1,
+            "불일치": 5,
+            "보류": 0,
+            "대응 없음": 0,
+            "대응 모호": 0,
+            "카메라 결과 없음": 0,
+            "센서 확인 불가": 0
+          }
+        }
+      },
       "sensor_events_outside_auto_intervals": [
         8328,
         11297,
@@ -4334,7 +4586,12 @@
           "peak_ankle_heel_over_foot": 0.3677008149429487,
           "peak_length_over_baseline": 0.9779273843864382,
           "peak_heel_toe_y_over_baseline": 0.256561501641913,
-          "baseline_heel_toe_y_over_baseline": 0.11102749981123759
+          "baseline_heel_toe_y_over_baseline": 0.11102749981123759,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "02_heel_lift",
@@ -4356,7 +4613,12 @@
           "peak_ankle_heel_over_foot": 0.33574028378498816,
           "peak_length_over_baseline": 1.0163142134101513,
           "peak_heel_toe_y_over_baseline": 0.17748846132857585,
-          "baseline_heel_toe_y_over_baseline": 0.08739370601241386
+          "baseline_heel_toe_y_over_baseline": 0.08739370601241386,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "02_heel_lift",
@@ -4378,7 +4640,12 @@
           "peak_ankle_heel_over_foot": 0.3680839775713426,
           "peak_length_over_baseline": 1.060081329085195,
           "peak_heel_toe_y_over_baseline": 0.105796791351025,
-          "baseline_heel_toe_y_over_baseline": 0.14937387775208488
+          "baseline_heel_toe_y_over_baseline": 0.14937387775208488,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "02_heel_lift",
@@ -4398,7 +4665,12 @@
           "peak_ankle_heel_over_foot": 0.34019332832370425,
           "peak_length_over_baseline": 1.0203605212010451,
           "peak_heel_toe_y_over_baseline": 0.1703368048266152,
-          "baseline_heel_toe_y_over_baseline": 0.130791149421064
+          "baseline_heel_toe_y_over_baseline": 0.130791149421064,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "자동 구간 시작 직전 감지",
+          "sensor_before_start_ms": 13843,
+          "sensor_before_start_offset_ms": 24,
+          "agreement_interpretation": "구간 내 감지 0건에 따른 형식상 일치. 실제 들림 정답으로 해석하지 않음."
         },
         {
           "video": "02_heel_lift",
@@ -4418,9 +4690,30 @@
           "peak_ankle_heel_over_foot": 0.3514889859192064,
           "peak_length_over_baseline": 1.017285159135756,
           "peak_heel_toe_y_over_baseline": 0.15730471353399655,
-          "baseline_heel_toe_y_over_baseline": 0.16059681815100219
+          "baseline_heel_toe_y_over_baseline": 0.16059681815100219,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "자동 구간 시작 직전 감지",
+          "sensor_before_start_ms": 16172,
+          "sensor_before_start_offset_ms": 95,
+          "agreement_interpretation": "구간 내 감지 0건에 따른 형식상 일치. 실제 들림 정답으로 해석하지 않음."
         }
       ],
+      "comparison_summary": {
+        "automatic": {
+          "basis": "자동 구간 [start_ms, end_ms)",
+          "counts": {
+            "일치": 2,
+            "불일치": 3,
+            "보류": 0,
+            "센서 확인 불가": 0
+          },
+          "review_boundary_repetitions": [
+            4,
+            5
+          ]
+        },
+        "human": null
+      },
       "sensor_events_outside_auto_intervals": [
         8906,
         13843,
@@ -4823,7 +5116,12 @@
           "peak_ankle_heel_over_foot": 0.3624754199751518,
           "peak_length_over_baseline": 0.8353588505536288,
           "peak_heel_toe_y_over_baseline": 0.25638075444721864,
-          "baseline_heel_toe_y_over_baseline": 0.11250600450126058
+          "baseline_heel_toe_y_over_baseline": 0.11250600450126058,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_01",
@@ -4843,7 +5141,12 @@
           "peak_ankle_heel_over_foot": 0.4096849671487312,
           "peak_length_over_baseline": 0.853541320357908,
           "peak_heel_toe_y_over_baseline": 0.2250737596863983,
-          "baseline_heel_toe_y_over_baseline": 0.17095869572369432
+          "baseline_heel_toe_y_over_baseline": 0.17095869572369432,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_01",
@@ -4863,7 +5166,12 @@
           "peak_ankle_heel_over_foot": 0.383737616073459,
           "peak_length_over_baseline": 0.8071203431765632,
           "peak_heel_toe_y_over_baseline": 0.22495063121497003,
-          "baseline_heel_toe_y_over_baseline": 0.15917048771562936
+          "baseline_heel_toe_y_over_baseline": 0.15917048771562936,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_01",
@@ -4883,7 +5191,12 @@
           "peak_ankle_heel_over_foot": 0.36856245895093365,
           "peak_length_over_baseline": 0.7922279719779429,
           "peak_heel_toe_y_over_baseline": 0.2456633407608414,
-          "baseline_heel_toe_y_over_baseline": 0.15447752118567376
+          "baseline_heel_toe_y_over_baseline": 0.15447752118567376,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_01",
@@ -4903,9 +5216,27 @@
           "peak_ankle_heel_over_foot": 0.28054196146490296,
           "peak_length_over_baseline": 0.7887741716176299,
           "peak_heel_toe_y_over_baseline": 0.3289901522353859,
-          "baseline_heel_toe_y_over_baseline": 0.1315038649621211
+          "baseline_heel_toe_y_over_baseline": 0.1315038649621211,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         }
       ],
+      "comparison_summary": {
+        "automatic": {
+          "basis": "자동 구간 [start_ms, end_ms)",
+          "counts": {
+            "일치": 0,
+            "불일치": 5,
+            "보류": 0,
+            "센서 확인 불가": 0
+          },
+          "review_boundary_repetitions": []
+        },
+        "human": null
+      },
       "sensor_events_outside_auto_intervals": [],
       "expected_completed_repetitions": 5,
       "human_source": null,
@@ -5304,7 +5635,12 @@
           "peak_ankle_heel_over_foot": 0.3065637416080304,
           "peak_length_over_baseline": 0.8341589704136446,
           "peak_heel_toe_y_over_baseline": 0.35464694136313696,
-          "baseline_heel_toe_y_over_baseline": 0.09250157565225996
+          "baseline_heel_toe_y_over_baseline": 0.09250157565225996,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_02",
@@ -5324,7 +5660,12 @@
           "peak_ankle_heel_over_foot": 0.3442506107270624,
           "peak_length_over_baseline": 0.871057188330832,
           "peak_heel_toe_y_over_baseline": 0.27958883735781576,
-          "baseline_heel_toe_y_over_baseline": 0.13549748704707104
+          "baseline_heel_toe_y_over_baseline": 0.13549748704707104,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_02",
@@ -5344,7 +5685,12 @@
           "peak_ankle_heel_over_foot": 0.4223630238471223,
           "peak_length_over_baseline": 0.8413288501723712,
           "peak_heel_toe_y_over_baseline": 0.21762768621996934,
-          "baseline_heel_toe_y_over_baseline": 0.08337346324792705
+          "baseline_heel_toe_y_over_baseline": 0.08337346324792705,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_02",
@@ -5364,7 +5710,12 @@
           "peak_ankle_heel_over_foot": 0.3462845590528516,
           "peak_length_over_baseline": 0.7958154750394313,
           "peak_heel_toe_y_over_baseline": 0.2391953672646943,
-          "baseline_heel_toe_y_over_baseline": 0.08836812380135721
+          "baseline_heel_toe_y_over_baseline": 0.08836812380135721,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_02",
@@ -5384,9 +5735,27 @@
           "peak_ankle_heel_over_foot": 0.4190808773447288,
           "peak_length_over_baseline": 0.840042797745889,
           "peak_heel_toe_y_over_baseline": 0.1884638049850394,
-          "baseline_heel_toe_y_over_baseline": 0.10764832782958354
+          "baseline_heel_toe_y_over_baseline": 0.10764832782958354,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         }
       ],
+      "comparison_summary": {
+        "automatic": {
+          "basis": "자동 구간 [start_ms, end_ms)",
+          "counts": {
+            "일치": 0,
+            "불일치": 5,
+            "보류": 0,
+            "센서 확인 불가": 0
+          },
+          "review_boundary_repetitions": []
+        },
+        "human": null
+      },
       "sensor_events_outside_auto_intervals": [],
       "expected_completed_repetitions": 5,
       "human_source": null,
@@ -5793,7 +6162,12 @@
           "peak_ankle_heel_over_foot": 0.4020215747115268,
           "peak_length_over_baseline": 0.8678966763805017,
           "peak_heel_toe_y_over_baseline": 0.21810603316282512,
-          "baseline_heel_toe_y_over_baseline": 0.13047573035569027
+          "baseline_heel_toe_y_over_baseline": 0.13047573035569027,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_03",
@@ -5813,7 +6187,12 @@
           "peak_ankle_heel_over_foot": 0.3699126251281751,
           "peak_length_over_baseline": 0.9368785571110796,
           "peak_heel_toe_y_over_baseline": 0.23833031508854458,
-          "baseline_heel_toe_y_over_baseline": 0.13145730545834652
+          "baseline_heel_toe_y_over_baseline": 0.13145730545834652,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_03",
@@ -5833,7 +6212,12 @@
           "peak_ankle_heel_over_foot": 0.3641438779089613,
           "peak_length_over_baseline": 0.8637192417731545,
           "peak_heel_toe_y_over_baseline": 0.2323955584978198,
-          "baseline_heel_toe_y_over_baseline": 0.10563897511979473
+          "baseline_heel_toe_y_over_baseline": 0.10563897511979473,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_03",
@@ -5853,7 +6237,12 @@
           "peak_ankle_heel_over_foot": 0.3514925633642123,
           "peak_length_over_baseline": 0.8602709095880369,
           "peak_heel_toe_y_over_baseline": 0.244869923086606,
-          "baseline_heel_toe_y_over_baseline": 0.10856394963188976
+          "baseline_heel_toe_y_over_baseline": 0.10856394963188976,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_03",
@@ -5873,9 +6262,27 @@
           "peak_ankle_heel_over_foot": 0.3619068554410529,
           "peak_length_over_baseline": 0.8274074528909465,
           "peak_heel_toe_y_over_baseline": 0.19249145690701805,
-          "baseline_heel_toe_y_over_baseline": 0.12475844168481855
+          "baseline_heel_toe_y_over_baseline": 0.12475844168481855,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         }
       ],
+      "comparison_summary": {
+        "automatic": {
+          "basis": "자동 구간 [start_ms, end_ms)",
+          "counts": {
+            "일치": 2,
+            "불일치": 3,
+            "보류": 0,
+            "센서 확인 불가": 0
+          },
+          "review_boundary_repetitions": []
+        },
+        "human": null
+      },
       "sensor_events_outside_auto_intervals": [],
       "expected_completed_repetitions": 5,
       "human_source": null,
@@ -6274,7 +6681,12 @@
           "peak_ankle_heel_over_foot": 0.3688228379579805,
           "peak_length_over_baseline": 0.8963257467494944,
           "peak_heel_toe_y_over_baseline": 0.2528554618234041,
-          "baseline_heel_toe_y_over_baseline": 0.11247282840404571
+          "baseline_heel_toe_y_over_baseline": 0.11247282840404571,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_04",
@@ -6294,7 +6706,12 @@
           "peak_ankle_heel_over_foot": 0.27734628120179755,
           "peak_length_over_baseline": 0.8049948263399478,
           "peak_heel_toe_y_over_baseline": 0.3320590242974347,
-          "baseline_heel_toe_y_over_baseline": 0.1315859622375784
+          "baseline_heel_toe_y_over_baseline": 0.1315859622375784,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_04",
@@ -6314,7 +6731,12 @@
           "peak_ankle_heel_over_foot": 0.41047280863672553,
           "peak_length_over_baseline": 0.8421648718281876,
           "peak_heel_toe_y_over_baseline": 0.23994358472342195,
-          "baseline_heel_toe_y_over_baseline": 0.10956402480918728
+          "baseline_heel_toe_y_over_baseline": 0.10956402480918728,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_04",
@@ -6334,7 +6756,12 @@
           "peak_ankle_heel_over_foot": 0.3797025290562933,
           "peak_length_over_baseline": 0.8161231199406109,
           "peak_heel_toe_y_over_baseline": 0.19424322240685385,
-          "baseline_heel_toe_y_over_baseline": 0.08300689926612675
+          "baseline_heel_toe_y_over_baseline": 0.08300689926612675,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_04",
@@ -6354,9 +6781,27 @@
           "peak_ankle_heel_over_foot": 0.373169043858008,
           "peak_length_over_baseline": 0.8967834255165366,
           "peak_heel_toe_y_over_baseline": 0.3077776445798972,
-          "baseline_heel_toe_y_over_baseline": 0.09373950464720587
+          "baseline_heel_toe_y_over_baseline": 0.09373950464720587,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         }
       ],
+      "comparison_summary": {
+        "automatic": {
+          "basis": "자동 구간 [start_ms, end_ms)",
+          "counts": {
+            "일치": 0,
+            "불일치": 0,
+            "보류": 0,
+            "센서 확인 불가": 5
+          },
+          "review_boundary_repetitions": []
+        },
+        "human": null
+      },
       "sensor_events_outside_auto_intervals": null,
       "expected_completed_repetitions": 5,
       "human_source": null,
@@ -6755,7 +7200,12 @@
           "peak_ankle_heel_over_foot": 0.3717058065625919,
           "peak_length_over_baseline": 0.9225669296837847,
           "peak_heel_toe_y_over_baseline": 0.24818707600476628,
-          "baseline_heel_toe_y_over_baseline": 0.14560235759309917
+          "baseline_heel_toe_y_over_baseline": 0.14560235759309917,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_05",
@@ -6775,7 +7225,12 @@
           "peak_ankle_heel_over_foot": 0.335313149261652,
           "peak_length_over_baseline": 0.8892863507013651,
           "peak_heel_toe_y_over_baseline": 0.2514885661593636,
-          "baseline_heel_toe_y_over_baseline": 0.18981173285839917
+          "baseline_heel_toe_y_over_baseline": 0.18981173285839917,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_05",
@@ -6795,7 +7250,12 @@
           "peak_ankle_heel_over_foot": 0.35234351138980835,
           "peak_length_over_baseline": 0.956346372598347,
           "peak_heel_toe_y_over_baseline": 0.1911149726459827,
-          "baseline_heel_toe_y_over_baseline": 0.13993768079967528
+          "baseline_heel_toe_y_over_baseline": 0.13993768079967528,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_05",
@@ -6815,7 +7275,12 @@
           "peak_ankle_heel_over_foot": 0.389135234000079,
           "peak_length_over_baseline": 0.8508913701382709,
           "peak_heel_toe_y_over_baseline": 0.2038431668879579,
-          "baseline_heel_toe_y_over_baseline": 0.1499759196612598
+          "baseline_heel_toe_y_over_baseline": 0.1499759196612598,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         },
         {
           "video": "week12_05",
@@ -6835,9 +7300,27 @@
           "peak_ankle_heel_over_foot": 0.36028229633713427,
           "peak_length_over_baseline": 0.8136219070862637,
           "peak_heel_toe_y_over_baseline": 0.3115976337591244,
-          "baseline_heel_toe_y_over_baseline": 0.10544292992042434
+          "baseline_heel_toe_y_over_baseline": 0.10544292992042434,
+          "comparison_basis": "자동 구간 [start_ms, end_ms)",
+          "boundary_note": "",
+          "sensor_before_start_ms": null,
+          "sensor_before_start_offset_ms": null,
+          "agreement_interpretation": ""
         }
       ],
+      "comparison_summary": {
+        "automatic": {
+          "basis": "자동 구간 [start_ms, end_ms)",
+          "counts": {
+            "일치": 0,
+            "불일치": 0,
+            "보류": 0,
+            "센서 확인 불가": 5
+          },
+          "review_boundary_repetitions": []
+        },
+        "human": null
+      },
       "sensor_events_outside_auto_intervals": null,
       "expected_completed_repetitions": 5,
       "human_source": null,
@@ -6860,7 +7343,8 @@
     "src/domain/repetition/count_reps.py": "f94a8675387208c127cfbaff78d6137d51f3432b886f0baefcfd85e3238f130c"
   },
   "generation_source_sha256": {
-    "experiments/12/오윤식/recalibrate_heel.py": "775baf65828a10f62a58b665d30f85011b51892f8ded653c0b1e99060a9f7e67",
+    "experiments/12/오윤식/recalibrate_heel.py": "586adb4bef8fc99ce167be3694f1b38c9cff1bc0224a0e8eeb6160b381a0eb65",
+    "experiments/12/오윤식/comparison_reporting.py": "a68ce493f3a0a7fc329ac4dee795ed4681ec1acc7e2f31ca031964ea85c152e5",
     "src/domain/assessment/__init__.py": "c40203588572c75a7375df9ea67abb7059a334a17c94c33f69f5034313042f73",
     "src/adapters/pose/pose_landmarker.py": "925bd419fc156d700d76afc7bb35a719836836df3127e9d76c42fbeeae898420",
     "experiments/11/오윤식/extract_poses.py": "b7323333baf660e3edb968f078a21419dd959e219e3bc15542e037015db16ab3",
