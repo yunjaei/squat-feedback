@@ -20,6 +20,7 @@
 | [PR 올리는 방법](docs/06-pr-guide.md) | gh 설치, 작업 전·후 순서, 리뷰와 머지 |
 | [결정사항 및 검증 내역](docs/00-gap-analysis.md) | 정한 것(D), 정할 것(Q), 확인한 것(C), 확인할 것(V·L) |
 | [조사 결과](docs/research/) | 출처에서 확인한 조사 내용 (압력 센서 등) |
+| [최종 발표 구성](presentation/final-outline.md) | 14주차 발표 슬라이드의 장별 내용·발표자·재료 |
 
 ## 코드 폴더
 
