@@ -1,0 +1,141 @@
+{
+  "05_normal_scoring": {
+    "previous_file_sha256": "b6a3a0eb2ee10c88c87c3bf3625f5ed514f1336f729d776f01114bb2f25f3b95",
+    "previous_summary": {
+      "일치": 0,
+      "불일치": 0,
+      "보류": 0,
+      "대응 없음": 5,
+      "대응 모호": 0,
+      "카메라 결과 없음": 0,
+      "센서 확인 불가": 0,
+      "사람 반복 수": 5,
+      "이진 비교 가능 수": 0,
+      "센서-사람 불일치 반복": []
+    },
+    "current_summary": {
+      "일치": 5,
+      "불일치": 0,
+      "보류": 0,
+      "대응 없음": 0,
+      "대응 모호": 0,
+      "카메라 결과 없음": 0,
+      "센서 확인 불가": 0,
+      "사람 반복 수": 5,
+      "이진 비교 가능 수": 5,
+      "센서-사람 불일치 반복": []
+    },
+    "rows": [
+      {
+        "current_rep": 1,
+        "start_ms": 2067,
+        "end_ms": 2733,
+        "old_rep": null,
+        "all_four_assessments_equal_except_index": null
+      },
+      {
+        "current_rep": 2,
+        "start_ms": 5067,
+        "end_ms": 5800,
+        "old_rep": null,
+        "all_four_assessments_equal_except_index": null
+      },
+      {
+        "current_rep": 3,
+        "start_ms": 7867,
+        "end_ms": 8567,
+        "old_rep": null,
+        "all_four_assessments_equal_except_index": null
+      },
+      {
+        "current_rep": 4,
+        "start_ms": 10933,
+        "end_ms": 11567,
+        "old_rep": null,
+        "all_four_assessments_equal_except_index": null
+      },
+      {
+        "current_rep": 5,
+        "start_ms": 14200,
+        "end_ms": 14933,
+        "old_rep": null,
+        "all_four_assessments_equal_except_index": null
+      }
+    ]
+  },
+  "06_heel_lift_scoring": {
+    "previous_file_sha256": "1220592b81b29e23b11c0cae872cfe99aa1eb5ffe98ca91f1b62ebd3e74c6271",
+    "previous_summary": {
+      "일치": 1,
+      "불일치": 3,
+      "보류": 0,
+      "대응 없음": 2,
+      "대응 모호": 0,
+      "카메라 결과 없음": 0,
+      "센서 확인 불가": 0,
+      "사람 반복 수": 6,
+      "이진 비교 가능 수": 4,
+      "센서-사람 불일치 반복": [
+        5
+      ]
+    },
+    "current_summary": {
+      "일치": 1,
+      "불일치": 5,
+      "보류": 0,
+      "대응 없음": 0,
+      "대응 모호": 0,
+      "카메라 결과 없음": 0,
+      "센서 확인 불가": 0,
+      "사람 반복 수": 6,
+      "이진 비교 가능 수": 6,
+      "센서-사람 불일치 반복": [
+        5
+      ]
+    },
+    "rows": [
+      {
+        "current_rep": 1,
+        "start_ms": 4367,
+        "end_ms": 4733,
+        "old_rep": null,
+        "all_four_assessments_equal_except_index": null
+      },
+      {
+        "current_rep": 2,
+        "start_ms": 8567,
+        "end_ms": 9033,
+        "old_rep": null,
+        "all_four_assessments_equal_except_index": null
+      },
+      {
+        "current_rep": 3,
+        "start_ms": 11433,
+        "end_ms": 11967,
+        "old_rep": 1,
+        "all_four_assessments_equal_except_index": true
+      },
+      {
+        "current_rep": 4,
+        "start_ms": 13733,
+        "end_ms": 14200,
+        "old_rep": 2,
+        "all_four_assessments_equal_except_index": true
+      },
+      {
+        "current_rep": 5,
+        "start_ms": 16267,
+        "end_ms": 16867,
+        "old_rep": 3,
+        "all_four_assessments_equal_except_index": true
+      },
+      {
+        "current_rep": 6,
+        "start_ms": 18900,
+        "end_ms": 19667,
+        "old_rep": 4,
+        "all_four_assessments_equal_except_index": true
+      }
+    ]
+  }
+}

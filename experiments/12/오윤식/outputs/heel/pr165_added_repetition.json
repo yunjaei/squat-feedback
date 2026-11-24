@@ -1,0 +1,105 @@
+{
+  "merged_repetition_commit": "4253d464c4d554a30d0f2eb3bd413ccc3aac80e9",
+  "unchanged_repetitions": 60,
+  "added_repetition": {
+    "rep_index": 1,
+    "start_ms": 3233,
+    "bottom_ms": 3633,
+    "end_ms": 4700,
+    "complete": true,
+    "source": "final"
+  },
+  "added_assessment": [
+    {
+      "rep_index": 1,
+      "item": "depth",
+      "status": "improve",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.1308194398880005,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이를 조금 더 내려 보세요.",
+      "evidence": {
+        "start_ms": 3233,
+        "end_ms": 3567
+      }
+    },
+    {
+      "rep_index": 1,
+      "item": "trunk_lean",
+      "status": "improve",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 41.44183733508627,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기를 조금 줄여 보세요.",
+      "evidence": {
+        "start_ms": 4267,
+        "end_ms": 4667
+      }
+    },
+    {
+      "rep_index": 1,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.05278680962092492,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 4267,
+        "end_ms": 4667
+      }
+    },
+    {
+      "rep_index": 1,
+      "item": "heel_lift",
+      "status": "good",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.14052605572453641,
+        "unit": "ratio"
+      },
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 4300,
+        "end_ms": 4700
+      }
+    }
+  ],
+  "added_row": {
+    "video": "02_heel_lift",
+    "rep": 1,
+    "start_ms": 3233,
+    "end_ms": 4700,
+    "human": "미표시",
+    "camera_human_comparison": "사람 표시 없음",
+    "normal_session_observation": false,
+    "status": "good",
+    "value": 0.14052605572453641,
+    "sensor_available": true,
+    "sensor_events_auto_interval": [
+      3687
+    ],
+    "camera_sensor_comparison_auto_interval": "불일치",
+    "peak_ms": 4500,
+    "baseline_length_px": 174.9234239969706,
+    "peak_ankle_heel_over_foot": 0.3677008149429487,
+    "peak_length_over_baseline": 0.9779273843864382,
+    "peak_heel_toe_y_over_baseline": 0.256561501641913,
+    "baseline_heel_toe_y_over_baseline": 0.11102749981123759,
+    "comparison_basis": "자동 구간 [start_ms, end_ms)",
+    "boundary_note": "",
+    "sensor_before_start_ms": null,
+    "sensor_before_start_offset_ms": null,
+    "agreement_interpretation": ""
+  },
+  "numbering_note": "②의 기존 자동 1..4는 새 자동 2..5. 실제 반복 번호와 구분함.",
+  "previous_json_sha256": "8226dfeb7a9f3bbfacfaed9b670105c815739290334f72a487ff4e6399bc0433",
+  "current_json_sha256": "9db72414cb3b71c81becfa909859b529e634d95fe19d985c914e434247b77749",
+  "generator_sha256": "f7df5f29a1bafd29fe48ee9404e79813520a1c03761b062d6826937812a954e7"
+}
