@@ -1,0 +1,353 @@
+{
+  "progress": {
+    "state": "done",
+    "rep_count": 5,
+    "elapsed_ms": 21733,
+    "message": null
+  },
+  "video_path": "c2a0a6e011c1434abe1e201fedb66671.mp4",
+  "repetitions": [
+    {
+      "rep_index": 1,
+      "start_ms": 9433,
+      "bottom_ms": 9700,
+      "end_ms": 10300,
+      "complete": true,
+      "source": "final"
+    },
+    {
+      "rep_index": 2,
+      "start_ms": 12200,
+      "bottom_ms": 12433,
+      "end_ms": 12967,
+      "complete": true,
+      "source": "final"
+    },
+    {
+      "rep_index": 3,
+      "start_ms": 14567,
+      "bottom_ms": 14900,
+      "end_ms": 15367,
+      "complete": true,
+      "source": "final"
+    },
+    {
+      "rep_index": 4,
+      "start_ms": 16967,
+      "bottom_ms": 17267,
+      "end_ms": 17733,
+      "complete": true,
+      "source": "final"
+    },
+    {
+      "rep_index": 5,
+      "start_ms": 19467,
+      "bottom_ms": 19667,
+      "end_ms": 20267,
+      "complete": true,
+      "source": "final"
+    }
+  ],
+  "assessments": [
+    {
+      "rep_index": 1,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.07012778520584106,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 9533,
+        "end_ms": 9933
+      }
+    },
+    {
+      "rep_index": 1,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 32.452847305160354,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 9567,
+        "end_ms": 9967
+      }
+    },
+    {
+      "rep_index": 1,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.002783612980779335,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 9700,
+        "end_ms": 9933
+      }
+    },
+    {
+      "rep_index": 1,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.4063318142254634,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 8433,
+        "end_ms": 9633
+      }
+    },
+    {
+      "rep_index": 2,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.07495784759521484,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 12233,
+        "end_ms": 12633
+      }
+    },
+    {
+      "rep_index": 2,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 29.964513203639786,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 12200,
+        "end_ms": 12600
+      }
+    },
+    {
+      "rep_index": 2,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.0,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 12433,
+        "end_ms": 12633
+      }
+    },
+    {
+      "rep_index": 2,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.4299917958659591,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 11200,
+        "end_ms": 12967
+      }
+    },
+    {
+      "rep_index": 3,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.06677597761154175,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 14700,
+        "end_ms": 15100
+      }
+    },
+    {
+      "rep_index": 3,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 28.971120382016917,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 14733,
+        "end_ms": 15133
+      }
+    },
+    {
+      "rep_index": 3,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.0021897559389762442,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 14900,
+        "end_ms": 15133
+      }
+    },
+    {
+      "rep_index": 3,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.4907039655258135,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 13567,
+        "end_ms": 15367
+      }
+    },
+    {
+      "rep_index": 4,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.07139348983764648,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 17033,
+        "end_ms": 17433
+      }
+    },
+    {
+      "rep_index": 4,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 27.774919657922375,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 17033,
+        "end_ms": 17433
+      }
+    },
+    {
+      "rep_index": 4,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.001837253555652975,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 17267,
+        "end_ms": 17533
+      }
+    },
+    {
+      "rep_index": 4,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.39064305677293065,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 15967,
+        "end_ms": 17700
+      }
+    },
+    {
+      "rep_index": 5,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.07099044322967529,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 19533,
+        "end_ms": 19933
+      }
+    },
+    {
+      "rep_index": 5,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 27.820657830477735,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 19633,
+        "end_ms": 20033
+      }
+    },
+    {
+      "rep_index": 5,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.012199894162119989,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 19667,
+        "end_ms": 20033
+      }
+    },
+    {
+      "rep_index": 5,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.6962104660139137,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 18467,
+        "end_ms": 20267
+      }
+    }
+  ]
+}
