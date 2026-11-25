@@ -63,7 +63,7 @@ def build(sha, sources):
         sessions.append(dict(order=order, session=sid, label=label, scope=scope,
             actual_count=actual, live_count=live_count,
             analysis_count=report["progress"]["rep_count"] if report else None,
-            complete_count=len(reps),
+            complete_count=len(reps) if report is not None else None,
             incomplete_count=sum(not r["complete"] for r in report["repetitions"]) if report else None,
             assessment_count=len(report["assessments"]) if report else None,
             pressure_frames=len(pressure), pressure_first_ms=pressure[0]["time_ms"] if pressure else None,

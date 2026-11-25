@@ -1,10 +1,12 @@
 """원본 자료 기반 회귀 검사. 센서 누락·구간 경계·실패 시도를 확인한다."""
 
 import copy
+import csv
+import io
 import json
 import unittest
 
-from compare_assessments import SOURCE, SOURCE_SHA, build, read_sources
+from compare_assessments import SOURCE, SOURCE_SHA, build, outputs, read_sources
 
 
 class ComparisonChecks(unittest.TestCase):
@@ -47,7 +49,41 @@ class ComparisonChecks(unittest.TestCase):
         failed = [s for s in self.result["sessions"] if s["scope"] == "실패 기록"]
         self.assertEqual(len(failed), 2)
         self.assertTrue(all(s["analysis_count"] is None and s["assessment_count"] is None for s in failed))
+        self.assertTrue(all(s["complete_count"] is None for s in failed))
         self.assertFalse(any(a["scope"] == "실패 기록" for a in self.result["assessments"]))
+
+    def zero_analysis_result(self):
+        """검사용 데이터: 실측 결과를 바꾸지 않고 분석 완료 0회 입력을 만든다."""
+        sources = copy.deepcopy(self.sources)
+        sid = "38e2913434cf44ba913c0b05d61631fd"
+        sources[f"{SOURCE}/{sid}_analysis.json"] = json.dumps({
+            "progress": {"state": "done", "rep_count": 0, "elapsed_ms": 0, "message": None},
+            "repetitions": [], "assessments": [],
+        }).encode("utf-8")
+        return sid, build(self.sha, sources)
+
+    def test_existing_analysis_with_zero_complete_reps(self):
+        sid, result = self.zero_analysis_result()
+        session = next(s for s in result["sessions"] if s["session"] == sid)
+        self.assertIs(type(session["complete_count"]), int)
+        self.assertEqual(session["complete_count"], 0)
+
+    def test_json_and_csv_distinguish_unknown_from_zero(self):
+        sid, zero_result = self.zero_analysis_result()
+        for result, expected_json, expected_csv in (
+                (self.result, None, ""), (zero_result, 0, "0")):
+            with self.subTest(expected=expected_json):
+                generated = outputs(result)
+                sessions = json.loads(generated["comparison.json"])["sessions"]
+                actual = next(s for s in sessions if s["session"] == sid)["complete_count"]
+                self.assertEqual(actual, expected_json)
+                self.assertIs(type(actual), type(expected_json))
+                csv_sessions = list(csv.DictReader(io.StringIO(generated["session_summary.csv"])))
+                self.assertEqual(next(s for s in csv_sessions if s["session"] == sid)["complete_count"],
+                                 expected_csv)
+                # 실패2는 두 입력 모두 분석 파일이 없으므로 항상 미확인이다.
+                self.assertIsNone(next(s for s in sessions if s["label"] == "실패2")["complete_count"])
+                self.assertEqual(next(s for s in csv_sessions if s["label"] == "실패2")["complete_count"], "")
 
     def test_withheld_scope(self):
         self.assertEqual(self.result["summary"]["본 비교"]["withheld"],
