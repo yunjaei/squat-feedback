@@ -1,0 +1,9 @@
+order,session,label,scope,actual_count,live_count,analysis_count,complete_count,incomplete_count,assessment_count,pressure_frames,pressure_first_ms,pressure_last_ms,baseline,sensor_available,lift_ms,acked_ms,sensor_reason,alert_message,analysis_message
+1,c2a0a6e011c1434abe1e201fedb66671,1번·가,본 비교,5,5,5,5,0,20,273,15,20906,1586.1818181818182,True,[],[],,부저에 연결하지 못해 소리 없이 뒤꿈치 들림만 기록합니다.,
+2,124a1468e7094ea982cff2a343b1e85f,3번·나,본 비교,5,5,5,5,0,20,182,0,17172,1469.6,True,"[5718, 12047, 15000]",[],,부저에 연결하지 못해 소리 없이 뒤꿈치 들림만 기록합니다.,
+3,82958c66fdde44a78fb4eeab66c75931,2번·가,본 비교,5,5,6,6,0,24,0,,,,False,[],[],센서 기준값 없음 또는 압력 수신 기록 없음,부저에 연결하지 못해 소리 없이 뒤꿈치 들림만 기록합니다.,
+4,df07177cee614dcf9794477898eced01,6번·마,발표용,5,2,3,3,1,12,0,,,,False,[],[],센서 기준값 없음 또는 압력 수신 기록 없음,,
+5,38e2913434cf44ba913c0b05d61631fd,실패1,실패 기록,5,0,,0,,,727,15,47515,976.6470588235294,True,[44281],[44281],,,
+6,8544d3cb89ee43b188cf89694b8cbe94,실패2,실패 기록,5,0,,0,,,424,47,24844,1650.5625,True,[20875],[20875],,,
+7,5d643e5435e843d9b52a0f54fe6a6ee6,4번·다,보충 확인,2,2,3,3,0,12,262,31,14485,830.0961538461538,True,[],[],,,
+8,e14bf80efae74c85bd499e76e4175e1a,5번·라,보충 확인,1,1,1,1,0,4,443,15,60062,1284.5813953488373,True,[],[],,,

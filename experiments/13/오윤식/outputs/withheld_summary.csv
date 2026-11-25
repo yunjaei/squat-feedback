@@ -1,0 +1,13 @@
+scope,item,total,withheld,reason
+본 비교,depth,16,0,보류 없음
+본 비교,trunk_lean,16,0,보류 없음
+본 비교,hip_shoulder_rise,16,0,보류 없음
+본 비교,heel_lift,16,0,보류 없음
+보충 확인,depth,4,0,보류 없음
+보충 확인,trunk_lean,4,0,보류 없음
+보충 확인,hip_shoulder_rise,4,0,보류 없음
+보충 확인,heel_lift,4,1,동작 전의 뒤꿈치와 발끝을 충분히 확인할 수 없어 판단을 보류했습니다.
+발표용,depth,3,0,보류 없음
+발표용,trunk_lean,3,0,보류 없음
+발표용,hip_shoulder_rise,3,0,보류 없음
+발표용,heel_lift,3,0,보류 없음
