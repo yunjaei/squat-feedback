@@ -5,6 +5,7 @@ import csv
 import io
 import json
 import unittest
+from unittest.mock import patch
 
 from compare_assessments import SOURCE, SOURCE_SHA, build, outputs, read_sources
 
@@ -14,6 +15,14 @@ class ComparisonChecks(unittest.TestCase):
     def setUpClass(cls):
         cls.sha, cls.sources = read_sources(SOURCE_SHA)
         cls.result = build(cls.sha, cls.sources)
+
+    def test_script_hash_ignores_line_endings_only(self):
+        hashes = []
+        for source in (b"value = 1\n", b"value = 1\r\n", b"value = 2\n"):
+            with patch("compare_assessments.Path.read_bytes", return_value=source):
+                hashes.append(build(self.sha, self.sources)["script_sha256"])
+        self.assertEqual(hashes[0], hashes[1])
+        self.assertNotEqual(hashes[0], hashes[2])
 
     def test_saved_counts(self):
         """관찰 15회를 자동 16회에 억지로 맞추지 않는다."""
@@ -81,9 +90,9 @@ class ComparisonChecks(unittest.TestCase):
                 csv_sessions = list(csv.DictReader(io.StringIO(generated["session_summary.csv"])))
                 self.assertEqual(next(s for s in csv_sessions if s["session"] == sid)["complete_count"],
                                  expected_csv)
-                # 실패2는 두 입력 모두 분석 파일이 없으므로 항상 미확인이다.
-                self.assertIsNone(next(s for s in sessions if s["label"] == "실패2")["complete_count"])
-                self.assertEqual(next(s for s in csv_sessions if s["label"] == "실패2")["complete_count"], "")
+                # 다 시도 2는 두 입력 모두 분석 파일이 없으므로 항상 미확인이다.
+                self.assertIsNone(next(s for s in sessions if s["label"] == "다 시도 2")["complete_count"])
+                self.assertEqual(next(s for s in csv_sessions if s["label"] == "다 시도 2")["complete_count"], "")
 
     def test_withheld_scope(self):
         self.assertEqual(self.result["summary"]["본 비교"]["withheld"],

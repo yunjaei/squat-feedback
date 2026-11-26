@@ -1,11 +1,15 @@
 {
   "source_pr": "https://github.com/yunjaei/squat-feedback/pull/174",
-  "source_sha": "080e400d74e21fadfe9c5d3c584e932866da1608",
-  "script_sha256": "22df579a5915505b4a8399c694933c8b8f32a4e836ff10191ba7b6afa03d9fba",
+  "source_sha": "66c2b454f87d5ba081193279e73da3f8efe2749f",
+  "script_sha256": "fc849f753752b2283c212b854ec3b5f2a9e44ff5cd8580c708ad405622fc20e6",
   "comparison_basis": "자동 구간 [start_ms, end_ms), 시각 보정·감지 재배정 없음",
   "threshold": 0.23,
   "reanalyzed_video": false,
   "source_sha256": {
+    "experiments/13/서준영/088a8bc7e84041619310416246d3480c_alert.json": "129a2496fcb036bea8b759f96db5f12ae5cdffc11031c8c8de6e5f17679d3224",
+    "experiments/13/서준영/088a8bc7e84041619310416246d3480c_analysis.json": "709f9e59684ab63da884cb2781afc1b2b0c72c7dc07743c0653566d9e63d5f51",
+    "experiments/13/서준영/088a8bc7e84041619310416246d3480c_log.txt": "609b360f9ec54a7dc261b98a9c0712df83e47b1202e30cae027303eb52bec9ac",
+    "experiments/13/서준영/088a8bc7e84041619310416246d3480c_pressure.json": "1cde93cd338efea9ffd1450e72f9935527495407fc6e1a09a49d4aa466fedcad",
     "experiments/13/서준영/124a1468e7094ea982cff2a343b1e85f_alert.json": "2fc4489ad180f0518819e8d7f3220e415794352b6705088a0f5fb0b6061c91db",
     "experiments/13/서준영/124a1468e7094ea982cff2a343b1e85f_analysis.json": "42ec02bb3ce654a340d3bcf48521f51e1095c7660a68e4abc781bb5008a2a76b",
     "experiments/13/서준영/124a1468e7094ea982cff2a343b1e85f_log.txt": "ae822c5fe9f783b1d303f0d6c03d5a71f2662b00482cd0dd07985d2334fcad8a",
@@ -36,7 +40,7 @@
     "experiments/13/서준영/e14bf80efae74c85bd499e76e4175e1a_analysis.json": "abb0e1174394c038b036baf5aa251d1e3741957d7f5f1b9b0b0a024db3b685f2",
     "experiments/13/서준영/e14bf80efae74c85bd499e76e4175e1a_log.txt": "953e96cf4201c895509ae4df285ec17f2571524ba0be657478d7522333296911",
     "experiments/13/서준영/e14bf80efae74c85bd499e76e4175e1a_pressure.json": "0d541ff44de1549149c9f520d052caf457020b8852ebda74344c6b897d62613d",
-    "experiments/13/서준영/session_observations.md": "e3e0b6677da48877387b92e2a7aa75a15b14f6ee37c6edfdf9c4ef2d1315901d"
+    "experiments/13/서준영/session_observations.md": "f817a79817e8c6b36f7ee20269d570ce5365b2cb1300b31e48ac5ab7de8248be"
   },
   "sessions": [
     {
@@ -112,8 +116,8 @@
     {
       "order": 4,
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "actual_count": 5,
       "live_count": 2,
       "analysis_count": 3,
@@ -134,7 +138,7 @@
     {
       "order": 5,
       "session": "38e2913434cf44ba913c0b05d61631fd",
-      "label": "실패1",
+      "label": "다 시도 1",
       "scope": "실패 기록",
       "actual_count": 5,
       "live_count": 0,
@@ -160,7 +164,7 @@
     {
       "order": 6,
       "session": "8544d3cb89ee43b188cf89694b8cbe94",
-      "label": "실패2",
+      "label": "다 시도 2",
       "scope": "실패 기록",
       "actual_count": 5,
       "live_count": 0,
@@ -587,8 +591,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 1,
       "start_ms": 10667,
       "bottom_ms": 10733,
@@ -609,8 +613,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 2,
       "start_ms": 12733,
       "bottom_ms": 12800,
@@ -631,8 +635,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 3,
       "start_ms": 14700,
       "bottom_ms": 14867,
@@ -1895,8 +1899,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 1,
       "item": "depth",
       "status": "improve",
@@ -1913,8 +1917,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 1,
       "item": "trunk_lean",
       "status": "good",
@@ -1931,8 +1935,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 1,
       "item": "hip_shoulder_rise",
       "status": "good",
@@ -1949,8 +1953,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 1,
       "item": "heel_lift",
       "status": "improve",
@@ -1967,8 +1971,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 2,
       "item": "depth",
       "status": "improve",
@@ -1985,8 +1989,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 2,
       "item": "trunk_lean",
       "status": "good",
@@ -2003,8 +2007,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 2,
       "item": "hip_shoulder_rise",
       "status": "good",
@@ -2021,8 +2025,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 2,
       "item": "heel_lift",
       "status": "improve",
@@ -2039,8 +2043,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 3,
       "item": "depth",
       "status": "improve",
@@ -2057,8 +2061,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 3,
       "item": "trunk_lean",
       "status": "good",
@@ -2075,8 +2079,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 3,
       "item": "hip_shoulder_rise",
       "status": "good",
@@ -2093,8 +2097,8 @@
     },
     {
       "session": "df07177cee614dcf9794477898eced01",
-      "label": "6번·마",
-      "scope": "발표용",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
       "rep_index": 3,
       "item": "heel_lift",
       "status": "improve",
@@ -2459,7 +2463,7 @@
         "heel_lift": 1
       }
     },
-    "발표용": {
+    "얕은 스쿼트, 판정 제외": {
       "complete_repetitions": 3,
       "assessments": 12,
       "comparisons": {

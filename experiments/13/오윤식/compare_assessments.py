@@ -11,16 +11,16 @@ from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = "experiments/13/서준영"
-SOURCE_SHA = "080e400d74e21fadfe9c5d3c584e932866da1608"
+SOURCE_SHA = "66c2b454f87d5ba081193279e73da3f8efe2749f"
 ITEMS = ("depth", "trunk_lean", "hip_shoulder_rise", "heel_lift")
-# PR #174 관찰표의 실제 촬영 순서. 실제 반복과 자동 반복 번호의 대응은 확정하지 않는다.
+# PR #174 최신 관찰표의 촬영 순서. 2번·가는 자리로 들어오는 동작이 자동 1회에 포함됐다.
 SESSIONS = (
     ("c2a0a6e011c1434abe1e201fedb66671", "1번·가", 5, "본 비교"),
     ("124a1468e7094ea982cff2a343b1e85f", "3번·나", 5, "본 비교"),
     ("82958c66fdde44a78fb4eeab66c75931", "2번·가", 5, "본 비교"),
-    ("df07177cee614dcf9794477898eced01", "6번·마", 5, "발표용"),
-    ("38e2913434cf44ba913c0b05d61631fd", "실패1", 5, "실패 기록"),
-    ("8544d3cb89ee43b188cf89694b8cbe94", "실패2", 5, "실패 기록"),
+    ("df07177cee614dcf9794477898eced01", "6번·마(얕은 스쿼트, 판정 제외)", 5, "얕은 스쿼트, 판정 제외"),
+    ("38e2913434cf44ba913c0b05d61631fd", "다 시도 1", 5, "실패 기록"),
+    ("8544d3cb89ee43b188cf89694b8cbe94", "다 시도 2", 5, "실패 기록"),
     ("5d643e5435e843d9b52a0f54fe6a6ee6", "4번·다", 2, "보충 확인"),
     ("e14bf80efae74c85bd499e76e4175e1a", "5번·라", 1, "보충 확인"),
 )
@@ -114,7 +114,7 @@ def build(sha, sources):
                 matched_auto_reps=matched, next_rep=next_rep["rep_index"] if next_rep else None,
                 before_next_ms=next_rep["start_ms"]-t if next_rep else None))
     summaries = {}
-    for scope in ("본 비교", "보충 확인", "발표용"):
+    for scope in ("본 비교", "보충 확인", "얕은 스쿼트, 판정 제외"):
         selected = [r for r in rows if r["scope"] == scope]
         selected_a = [a for a in assessments if a["scope"] == scope]
         summaries[scope] = dict(complete_repetitions=len(selected), assessments=len(selected_a),
@@ -124,7 +124,7 @@ def build(sha, sources):
                       for item in ITEMS})
     manifest = {path: hashlib.sha256(raw).hexdigest() for path, raw in sorted(sources.items())}
     return dict(source_pr="https://github.com/yunjaei/squat-feedback/pull/174", source_sha=sha,
-        script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        script_sha256=hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
         comparison_basis="자동 구간 [start_ms, end_ms), 시각 보정·감지 재배정 없음",
         threshold=0.23, reanalyzed_video=False, source_sha256=manifest,
         sessions=sessions, rows=rows, assessments=assessments, sensor_events=events, summary=summaries)
@@ -166,7 +166,7 @@ def main():
     files = outputs(result)
     if args.check:
         for name, expected in files.items():
-            if (args.output_dir / name).read_bytes() != expected.encode("utf-8"):
+            if (args.output_dir / name).read_bytes().replace(b"\r\n", b"\n") != expected.encode("utf-8"):
                 raise ValueError("생성 결과가 다릅니다: " + name)
     else:
         args.output_dir.mkdir(parents=True, exist_ok=True)
