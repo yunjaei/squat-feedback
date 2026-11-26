@@ -1,0 +1,2481 @@
+{
+  "source_pr": "https://github.com/yunjaei/squat-feedback/pull/174",
+  "source_sha": "66c2b454f87d5ba081193279e73da3f8efe2749f",
+  "script_sha256": "fc849f753752b2283c212b854ec3b5f2a9e44ff5cd8580c708ad405622fc20e6",
+  "comparison_basis": "자동 구간 [start_ms, end_ms), 시각 보정·감지 재배정 없음",
+  "threshold": 0.23,
+  "reanalyzed_video": false,
+  "source_sha256": {
+    "experiments/13/서준영/088a8bc7e84041619310416246d3480c_alert.json": "129a2496fcb036bea8b759f96db5f12ae5cdffc11031c8c8de6e5f17679d3224",
+    "experiments/13/서준영/088a8bc7e84041619310416246d3480c_analysis.json": "709f9e59684ab63da884cb2781afc1b2b0c72c7dc07743c0653566d9e63d5f51",
+    "experiments/13/서준영/088a8bc7e84041619310416246d3480c_log.txt": "609b360f9ec54a7dc261b98a9c0712df83e47b1202e30cae027303eb52bec9ac",
+    "experiments/13/서준영/088a8bc7e84041619310416246d3480c_pressure.json": "1cde93cd338efea9ffd1450e72f9935527495407fc6e1a09a49d4aa466fedcad",
+    "experiments/13/서준영/124a1468e7094ea982cff2a343b1e85f_alert.json": "2fc4489ad180f0518819e8d7f3220e415794352b6705088a0f5fb0b6061c91db",
+    "experiments/13/서준영/124a1468e7094ea982cff2a343b1e85f_analysis.json": "42ec02bb3ce654a340d3bcf48521f51e1095c7660a68e4abc781bb5008a2a76b",
+    "experiments/13/서준영/124a1468e7094ea982cff2a343b1e85f_log.txt": "ae822c5fe9f783b1d303f0d6c03d5a71f2662b00482cd0dd07985d2334fcad8a",
+    "experiments/13/서준영/124a1468e7094ea982cff2a343b1e85f_pressure.json": "2d2550ac0ab624821a7355f08d46092fbb5a5ffc1e5f5dab690bd3040b727a7f",
+    "experiments/13/서준영/38e2913434cf44ba913c0b05d61631fd_alert.json": "13c1c89388e693814b83f64b0a652dfe906ecfe1833cc668331624b307be2033",
+    "experiments/13/서준영/38e2913434cf44ba913c0b05d61631fd_log.txt": "35a9dc80af008067e1ecccc0689b474526376ad33875493fed9483bd1af84f92",
+    "experiments/13/서준영/38e2913434cf44ba913c0b05d61631fd_pressure.json": "ef8a93f60145ab8a68a5c0cbdec6131f568ecaf1f2159aa015f458961dcfcd1f",
+    "experiments/13/서준영/5d643e5435e843d9b52a0f54fe6a6ee6_alert.json": "3c9fa46ccbb407f2bd92f65590b2056c819249b131461a468846b8d7b20c54b3",
+    "experiments/13/서준영/5d643e5435e843d9b52a0f54fe6a6ee6_analysis.json": "e37f061e2f25c6d4349630b545f944d87a0997835e1d575faadb8bdee63b0076",
+    "experiments/13/서준영/5d643e5435e843d9b52a0f54fe6a6ee6_log.txt": "b7c52bb90cee3dd188633f67f4d56ac47256f8df89df10e33fc83e0247833916",
+    "experiments/13/서준영/5d643e5435e843d9b52a0f54fe6a6ee6_pressure.json": "c3b8a5fa8144348b72e01ea4f2852ed6b9ca7186c90a3a70ab8ab374a63d61c1",
+    "experiments/13/서준영/82958c66fdde44a78fb4eeab66c75931_alert.json": "2911d39ab33ba0c8c529c1be2e35fe9eed51ddc4a32b7284ceb379fdade22506",
+    "experiments/13/서준영/82958c66fdde44a78fb4eeab66c75931_analysis.json": "10c7776650ef20114b5b21a85609d904ca96385502eecbfc1a0bfd4b50c114ef",
+    "experiments/13/서준영/82958c66fdde44a78fb4eeab66c75931_log.txt": "4d0af01c4ba066bf2b5aba0e44acc8fe174f1326d63eb0a7f4688465eb648ee0",
+    "experiments/13/서준영/82958c66fdde44a78fb4eeab66c75931_pressure.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "experiments/13/서준영/8544d3cb89ee43b188cf89694b8cbe94_alert.json": "17a54929c44137f5aa7dc549ae97e63f46003a1456d1d65b7ed7da5485f54d44",
+    "experiments/13/서준영/8544d3cb89ee43b188cf89694b8cbe94_log.txt": "0e36bf74121f4e6314227a76e989c82910597b4524b3015e24510fb6565ed8f3",
+    "experiments/13/서준영/8544d3cb89ee43b188cf89694b8cbe94_pressure.json": "2d8e34881ebe466f9971950fa02ef4161b4e12695fdaf16df1b0fe35a73671dd",
+    "experiments/13/서준영/c2a0a6e011c1434abe1e201fedb66671_alert.json": "82a8a6daf827794ae5e78039a8c5de3f30f055124d8afab7ce6abd13b3aaaac1",
+    "experiments/13/서준영/c2a0a6e011c1434abe1e201fedb66671_analysis.json": "e2db4f02df4957a54781d9caa19669b505a70600deacbbab7dfb0a53a6f7779d",
+    "experiments/13/서준영/c2a0a6e011c1434abe1e201fedb66671_log.txt": "39a859bfb755f861bf101e4856d96c28d7c09f1aa68391159edc66c285ac0e12",
+    "experiments/13/서준영/c2a0a6e011c1434abe1e201fedb66671_pressure.json": "e4f9899ab36e524fa349cb21f0e0de0a15bdf5b37e0c7f332dcd6e709288d67d",
+    "experiments/13/서준영/df07177cee614dcf9794477898eced01_alert.json": "5f9a75df2e8f4e85553cee3183c7167df32c140dcbccfe10c87f428a604c4f30",
+    "experiments/13/서준영/df07177cee614dcf9794477898eced01_analysis.json": "763002da738e9e8d7b17f93f8e45f98663ba2cb7e4fa25fa839218840e18aa8d",
+    "experiments/13/서준영/df07177cee614dcf9794477898eced01_log.txt": "21ecddc06333419a044e4a024b7d513d652afbf8294b204dcc692627b2b7c718",
+    "experiments/13/서준영/df07177cee614dcf9794477898eced01_pressure.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "experiments/13/서준영/e14bf80efae74c85bd499e76e4175e1a_alert.json": "61fbad672371423c2e1d306a5837cb2658b997c379041c998ac5c2141b16a71d",
+    "experiments/13/서준영/e14bf80efae74c85bd499e76e4175e1a_analysis.json": "abb0e1174394c038b036baf5aa251d1e3741957d7f5f1b9b0b0a024db3b685f2",
+    "experiments/13/서준영/e14bf80efae74c85bd499e76e4175e1a_log.txt": "953e96cf4201c895509ae4df285ec17f2571524ba0be657478d7522333296911",
+    "experiments/13/서준영/e14bf80efae74c85bd499e76e4175e1a_pressure.json": "0d541ff44de1549149c9f520d052caf457020b8852ebda74344c6b897d62613d",
+    "experiments/13/서준영/session_observations.md": "f817a79817e8c6b36f7ee20269d570ce5365b2cb1300b31e48ac5ab7de8248be"
+  },
+  "sessions": [
+    {
+      "order": 1,
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "actual_count": 5,
+      "live_count": 5,
+      "analysis_count": 5,
+      "complete_count": 5,
+      "incomplete_count": 0,
+      "assessment_count": 20,
+      "pressure_frames": 273,
+      "pressure_first_ms": 15,
+      "pressure_last_ms": 20906,
+      "baseline": 1586.1818181818182,
+      "sensor_available": true,
+      "lift_ms": [],
+      "acked_ms": [],
+      "sensor_reason": "",
+      "alert_message": "부저에 연결하지 못해 소리 없이 뒤꿈치 들림만 기록합니다.",
+      "analysis_message": null
+    },
+    {
+      "order": 2,
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "actual_count": 5,
+      "live_count": 5,
+      "analysis_count": 5,
+      "complete_count": 5,
+      "incomplete_count": 0,
+      "assessment_count": 20,
+      "pressure_frames": 182,
+      "pressure_first_ms": 0,
+      "pressure_last_ms": 17172,
+      "baseline": 1469.6,
+      "sensor_available": true,
+      "lift_ms": [
+        5718,
+        12047,
+        15000
+      ],
+      "acked_ms": [],
+      "sensor_reason": "",
+      "alert_message": "부저에 연결하지 못해 소리 없이 뒤꿈치 들림만 기록합니다.",
+      "analysis_message": null
+    },
+    {
+      "order": 3,
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "actual_count": 5,
+      "live_count": 5,
+      "analysis_count": 6,
+      "complete_count": 6,
+      "incomplete_count": 0,
+      "assessment_count": 24,
+      "pressure_frames": 0,
+      "pressure_first_ms": null,
+      "pressure_last_ms": null,
+      "baseline": null,
+      "sensor_available": false,
+      "lift_ms": [],
+      "acked_ms": [],
+      "sensor_reason": "센서 기준값 없음 또는 압력 수신 기록 없음",
+      "alert_message": "부저에 연결하지 못해 소리 없이 뒤꿈치 들림만 기록합니다.",
+      "analysis_message": null
+    },
+    {
+      "order": 4,
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "actual_count": 5,
+      "live_count": 2,
+      "analysis_count": 3,
+      "complete_count": 3,
+      "incomplete_count": 1,
+      "assessment_count": 12,
+      "pressure_frames": 0,
+      "pressure_first_ms": null,
+      "pressure_last_ms": null,
+      "baseline": null,
+      "sensor_available": false,
+      "lift_ms": [],
+      "acked_ms": [],
+      "sensor_reason": "센서 기준값 없음 또는 압력 수신 기록 없음",
+      "alert_message": null,
+      "analysis_message": null
+    },
+    {
+      "order": 5,
+      "session": "38e2913434cf44ba913c0b05d61631fd",
+      "label": "다 시도 1",
+      "scope": "실패 기록",
+      "actual_count": 5,
+      "live_count": 0,
+      "analysis_count": null,
+      "complete_count": null,
+      "incomplete_count": null,
+      "assessment_count": null,
+      "pressure_frames": 727,
+      "pressure_first_ms": 15,
+      "pressure_last_ms": 47515,
+      "baseline": 976.6470588235294,
+      "sensor_available": true,
+      "lift_ms": [
+        44281
+      ],
+      "acked_ms": [
+        44281
+      ],
+      "sensor_reason": "",
+      "alert_message": null,
+      "analysis_message": null
+    },
+    {
+      "order": 6,
+      "session": "8544d3cb89ee43b188cf89694b8cbe94",
+      "label": "다 시도 2",
+      "scope": "실패 기록",
+      "actual_count": 5,
+      "live_count": 0,
+      "analysis_count": null,
+      "complete_count": null,
+      "incomplete_count": null,
+      "assessment_count": null,
+      "pressure_frames": 424,
+      "pressure_first_ms": 47,
+      "pressure_last_ms": 24844,
+      "baseline": 1650.5625,
+      "sensor_available": true,
+      "lift_ms": [
+        20875
+      ],
+      "acked_ms": [
+        20875
+      ],
+      "sensor_reason": "",
+      "alert_message": null,
+      "analysis_message": null
+    },
+    {
+      "order": 7,
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "actual_count": 2,
+      "live_count": 2,
+      "analysis_count": 3,
+      "complete_count": 3,
+      "incomplete_count": 0,
+      "assessment_count": 12,
+      "pressure_frames": 262,
+      "pressure_first_ms": 31,
+      "pressure_last_ms": 14485,
+      "baseline": 830.0961538461538,
+      "sensor_available": true,
+      "lift_ms": [],
+      "acked_ms": [],
+      "sensor_reason": "",
+      "alert_message": null,
+      "analysis_message": null
+    },
+    {
+      "order": 8,
+      "session": "e14bf80efae74c85bd499e76e4175e1a",
+      "label": "5번·라",
+      "scope": "보충 확인",
+      "actual_count": 1,
+      "live_count": 1,
+      "analysis_count": 1,
+      "complete_count": 1,
+      "incomplete_count": 0,
+      "assessment_count": 4,
+      "pressure_frames": 443,
+      "pressure_first_ms": 15,
+      "pressure_last_ms": 60062,
+      "baseline": 1284.5813953488373,
+      "sensor_available": true,
+      "lift_ms": [],
+      "acked_ms": [],
+      "sensor_reason": "",
+      "alert_message": null,
+      "analysis_message": null
+    }
+  ],
+  "rows": [
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "start_ms": 9433,
+      "bottom_ms": 9700,
+      "end_ms": 10300,
+      "status": "improve",
+      "measurement": 0.4063318142254634,
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence_start_ms": 8433,
+      "evidence_end_ms": 9633,
+      "sensor_available": true,
+      "sensor_reason": "",
+      "sensor_events": [],
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "불일치",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "start_ms": 12200,
+      "bottom_ms": 12433,
+      "end_ms": 12967,
+      "status": "improve",
+      "measurement": 0.4299917958659591,
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence_start_ms": 11200,
+      "evidence_end_ms": 12967,
+      "sensor_available": true,
+      "sensor_reason": "",
+      "sensor_events": [],
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "불일치",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "start_ms": 14567,
+      "bottom_ms": 14900,
+      "end_ms": 15367,
+      "status": "improve",
+      "measurement": 0.4907039655258135,
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence_start_ms": 13567,
+      "evidence_end_ms": 15367,
+      "sensor_available": true,
+      "sensor_reason": "",
+      "sensor_events": [],
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "불일치",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "start_ms": 16967,
+      "bottom_ms": 17267,
+      "end_ms": 17733,
+      "status": "improve",
+      "measurement": 0.39064305677293065,
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence_start_ms": 15967,
+      "evidence_end_ms": 17700,
+      "sensor_available": true,
+      "sensor_reason": "",
+      "sensor_events": [],
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "불일치",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "start_ms": 19467,
+      "bottom_ms": 19667,
+      "end_ms": 20267,
+      "status": "improve",
+      "measurement": 0.6962104660139137,
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence_start_ms": 18467,
+      "evidence_end_ms": 20267,
+      "sensor_available": true,
+      "sensor_reason": "",
+      "sensor_events": [],
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "불일치",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "start_ms": 1400,
+      "bottom_ms": 3233,
+      "end_ms": 4000,
+      "status": "improve",
+      "measurement": 0.27815468590490516,
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence_start_ms": 400,
+      "evidence_end_ms": 3900,
+      "sensor_available": true,
+      "sensor_reason": "",
+      "sensor_events": [],
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "불일치",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "start_ms": 5900,
+      "bottom_ms": 6367,
+      "end_ms": 7067,
+      "status": "improve",
+      "measurement": 1.1846038543897799,
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence_start_ms": 4900,
+      "evidence_end_ms": 6100,
+      "sensor_available": true,
+      "sensor_reason": "",
+      "sensor_events": [],
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "불일치",
+      "unassigned_before_ms": 5718,
+      "offset_before_ms": 182,
+      "all_four_withheld": false
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "start_ms": 8967,
+      "bottom_ms": 9567,
+      "end_ms": 10300,
+      "status": "improve",
+      "measurement": 0.24040720001998822,
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence_start_ms": 7967,
+      "evidence_end_ms": 10000,
+      "sensor_available": true,
+      "sensor_reason": "",
+      "sensor_events": [],
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "불일치",
+      "unassigned_before_ms": 5718,
+      "offset_before_ms": 3249,
+      "all_four_withheld": false
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "start_ms": 12033,
+      "bottom_ms": 12533,
+      "end_ms": 13233,
+      "status": "improve",
+      "measurement": 0.44475544623845603,
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence_start_ms": 11033,
+      "evidence_end_ms": 12767,
+      "sensor_available": true,
+      "sensor_reason": "",
+      "sensor_events": [
+        12047
+      ],
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "일치",
+      "unassigned_before_ms": 5718,
+      "offset_before_ms": 6315,
+      "all_four_withheld": false
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "start_ms": 14833,
+      "bottom_ms": 15300,
+      "end_ms": 16033,
+      "status": "improve",
+      "measurement": 0.4874864844662066,
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence_start_ms": 13833,
+      "evidence_end_ms": 15933,
+      "sensor_available": true,
+      "sensor_reason": "",
+      "sensor_events": [
+        15000
+      ],
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "일치",
+      "unassigned_before_ms": 5718,
+      "offset_before_ms": 9115,
+      "all_four_withheld": false
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "start_ms": 1267,
+      "bottom_ms": 1267,
+      "end_ms": 2200,
+      "status": "good",
+      "measurement": 0.0,
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence_start_ms": 1967,
+      "evidence_end_ms": 2200,
+      "sensor_available": false,
+      "sensor_reason": "센서 기준값 없음 또는 압력 수신 기록 없음",
+      "sensor_events": null,
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "센서 확인 불가",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "start_ms": 6433,
+      "bottom_ms": 6967,
+      "end_ms": 7633,
+      "status": "good",
+      "measurement": 0.09850992795358532,
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence_start_ms": 6433,
+      "evidence_end_ms": 6633,
+      "sensor_available": false,
+      "sensor_reason": "센서 기준값 없음 또는 압력 수신 기록 없음",
+      "sensor_events": null,
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "센서 확인 불가",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "start_ms": 9233,
+      "bottom_ms": 9633,
+      "end_ms": 10300,
+      "status": "good",
+      "measurement": 0.2104045709465837,
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence_start_ms": 9867,
+      "evidence_end_ms": 10267,
+      "sensor_available": false,
+      "sensor_reason": "센서 기준값 없음 또는 압력 수신 기록 없음",
+      "sensor_events": null,
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "센서 확인 불가",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "start_ms": 11767,
+      "bottom_ms": 12067,
+      "end_ms": 12700,
+      "status": "good",
+      "measurement": 0.0,
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence_start_ms": 12233,
+      "evidence_end_ms": 12633,
+      "sensor_available": false,
+      "sensor_reason": "센서 기준값 없음 또는 압력 수신 기록 없음",
+      "sensor_events": null,
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "센서 확인 불가",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "start_ms": 14000,
+      "bottom_ms": 14467,
+      "end_ms": 15200,
+      "status": "good",
+      "measurement": 0.15137333111244225,
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence_start_ms": 14600,
+      "evidence_end_ms": 15000,
+      "sensor_available": false,
+      "sensor_reason": "센서 기준값 없음 또는 압력 수신 기록 없음",
+      "sensor_events": null,
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "센서 확인 불가",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 6,
+      "start_ms": 16267,
+      "bottom_ms": 16767,
+      "end_ms": 17300,
+      "status": "good",
+      "measurement": 0.21279894132686994,
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence_start_ms": 16900,
+      "evidence_end_ms": 17300,
+      "sensor_available": false,
+      "sensor_reason": "센서 기준값 없음 또는 압력 수신 기록 없음",
+      "sensor_events": null,
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "센서 확인 불가",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 1,
+      "start_ms": 10667,
+      "bottom_ms": 10733,
+      "end_ms": 11033,
+      "status": "improve",
+      "measurement": 0.43960978593737277,
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence_start_ms": 9667,
+      "evidence_end_ms": 11033,
+      "sensor_available": false,
+      "sensor_reason": "센서 기준값 없음 또는 압력 수신 기록 없음",
+      "sensor_events": null,
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "센서 확인 불가",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 2,
+      "start_ms": 12733,
+      "bottom_ms": 12800,
+      "end_ms": 13100,
+      "status": "improve",
+      "measurement": 0.34063382794794345,
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence_start_ms": 11733,
+      "evidence_end_ms": 12933,
+      "sensor_available": false,
+      "sensor_reason": "센서 기준값 없음 또는 압력 수신 기록 없음",
+      "sensor_events": null,
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "센서 확인 불가",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 3,
+      "start_ms": 14700,
+      "bottom_ms": 14867,
+      "end_ms": 15200,
+      "status": "improve",
+      "measurement": 0.32719000648915425,
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence_start_ms": 13700,
+      "evidence_end_ms": 15200,
+      "sensor_available": false,
+      "sensor_reason": "센서 기준값 없음 또는 압력 수신 기록 없음",
+      "sensor_events": null,
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "센서 확인 불가",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 1,
+      "start_ms": 4333,
+      "bottom_ms": 4567,
+      "end_ms": 5100,
+      "status": "good",
+      "measurement": 0.07860466862103067,
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence_start_ms": 4767,
+      "evidence_end_ms": 5100,
+      "sensor_available": true,
+      "sensor_reason": "",
+      "sensor_events": [],
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "일치",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 2,
+      "start_ms": 7000,
+      "bottom_ms": 7233,
+      "end_ms": 7767,
+      "status": "good",
+      "measurement": 0.20428689429679608,
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence_start_ms": 7433,
+      "evidence_end_ms": 7767,
+      "sensor_available": true,
+      "sensor_reason": "",
+      "sensor_events": [],
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "일치",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 3,
+      "start_ms": 12733,
+      "bottom_ms": 13400,
+      "end_ms": 13833,
+      "status": "withheld",
+      "measurement": null,
+      "reason": "동작 전의 뒤꿈치와 발끝을 충분히 확인할 수 없어 판단을 보류했습니다.",
+      "evidence_start_ms": 11733,
+      "evidence_end_ms": 13833,
+      "sensor_available": true,
+      "sensor_reason": "",
+      "sensor_events": [],
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "보류",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    },
+    {
+      "session": "e14bf80efae74c85bd499e76e4175e1a",
+      "label": "5번·라",
+      "scope": "보충 확인",
+      "rep_index": 1,
+      "start_ms": 2533,
+      "bottom_ms": 2833,
+      "end_ms": 3567,
+      "status": "good",
+      "measurement": 0.18884883159866842,
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence_start_ms": 2533,
+      "evidence_end_ms": 2767,
+      "sensor_available": true,
+      "sensor_reason": "",
+      "sensor_events": [],
+      "comparison_basis": "자동 구간 [start_ms, end_ms)",
+      "comparison": "일치",
+      "unassigned_before_ms": null,
+      "offset_before_ms": null,
+      "all_four_withheld": false
+    }
+  ],
+  "assessments": [
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.07012778520584106,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 9533,
+        "end_ms": 9933
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 32.452847305160354,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 9567,
+        "end_ms": 9967
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.002783612980779335,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 9700,
+        "end_ms": 9933
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.4063318142254634,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 8433,
+        "end_ms": 9633
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.07495784759521484,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 12233,
+        "end_ms": 12633
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 29.964513203639786,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 12200,
+        "end_ms": 12600
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.0,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 12433,
+        "end_ms": 12633
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.4299917958659591,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 11200,
+        "end_ms": 12967
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.06677597761154175,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 14700,
+        "end_ms": 15100
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 28.971120382016917,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 14733,
+        "end_ms": 15133
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.0021897559389762442,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 14900,
+        "end_ms": 15133
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.4907039655258135,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 13567,
+        "end_ms": 15367
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.07139348983764648,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 17033,
+        "end_ms": 17433
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 27.774919657922375,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 17033,
+        "end_ms": 17433
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.001837253555652975,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 17267,
+        "end_ms": 17533
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.39064305677293065,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 15967,
+        "end_ms": 17700
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.07099044322967529,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 19533,
+        "end_ms": 19933
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 27.820657830477735,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 19633,
+        "end_ms": 20033
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.012199894162119989,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 19667,
+        "end_ms": 20033
+      }
+    },
+    {
+      "session": "c2a0a6e011c1434abe1e201fedb66671",
+      "label": "1번·가",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.6962104660139137,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 18467,
+        "end_ms": 20267
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.05784362554550171,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 3200,
+        "end_ms": 3600
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 31.83086969463802,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 3267,
+        "end_ms": 3667
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.05597880661615029,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 3300,
+        "end_ms": 3700
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.27815468590490516,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 400,
+        "end_ms": 3900
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.06931978464126587,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 6200,
+        "end_ms": 6600
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 30.847849151825006,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 6167,
+        "end_ms": 6567
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.0,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 6367,
+        "end_ms": 6567
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 1.1846038543897799,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 4900,
+        "end_ms": 6100
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.0659799575805664,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 9200,
+        "end_ms": 9600
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 28.007285772610118,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 9367,
+        "end_ms": 9767
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.0004863058310298572,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 9567,
+        "end_ms": 9833
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.24040720001998822,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 7967,
+        "end_ms": 10000
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.07344174385070801,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 12333,
+        "end_ms": 12733
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 30.131624084274875,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 12367,
+        "end_ms": 12767
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.001243789144087618,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 12533,
+        "end_ms": 12767
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.44475544623845603,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 11033,
+        "end_ms": 12767
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.07203340530395508,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 15167,
+        "end_ms": 15567
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 25.82526322356056,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 15200,
+        "end_ms": 15600
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.006288873210749937,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 15300,
+        "end_ms": 15700
+      }
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.4874864844662066,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 13833,
+        "end_ms": 15933
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "item": "depth",
+      "status": "improve",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.18560367822647095,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이를 조금 더 내려 보세요.",
+      "evidence": {
+        "start_ms": 1600,
+        "end_ms": 2000
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 11.141500474967062,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 1267,
+        "end_ms": 1467
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.02079234258500568,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 1600,
+        "end_ms": 2000
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 1,
+      "item": "heel_lift",
+      "status": "good",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.0,
+        "unit": "ratio"
+      },
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 1967,
+        "end_ms": 2200
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.04484677314758301,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 6667,
+        "end_ms": 7067
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 31.382278159191298,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 6767,
+        "end_ms": 7167
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.0023537981671285044,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 6967,
+        "end_ms": 7333
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 2,
+      "item": "heel_lift",
+      "status": "good",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.09850992795358532,
+        "unit": "ratio"
+      },
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 6433,
+        "end_ms": 6633
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.05914616584777832,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 9333,
+        "end_ms": 9733
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 23.88888811984424,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 9500,
+        "end_ms": 9900
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.009077619399384495,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 9633,
+        "end_ms": 9967
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 3,
+      "item": "heel_lift",
+      "status": "good",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.2104045709465837,
+        "unit": "ratio"
+      },
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 9867,
+        "end_ms": 10267
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.07151925563812256,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 11767,
+        "end_ms": 12100
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 24.364730239692218,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 11900,
+        "end_ms": 12300
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.009063603604649934,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 12067,
+        "end_ms": 12333
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 4,
+      "item": "heel_lift",
+      "status": "good",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.0,
+        "unit": "ratio"
+      },
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 12233,
+        "end_ms": 12633
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.06925976276397705,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 14067,
+        "end_ms": 14467
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 23.881662517650224,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 14333,
+        "end_ms": 14733
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.008265694897339906,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 14467,
+        "end_ms": 14733
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 5,
+      "item": "heel_lift",
+      "status": "good",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.15137333111244225,
+        "unit": "ratio"
+      },
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 14600,
+        "end_ms": 15000
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 6,
+      "item": "depth",
+      "status": "good",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.0737682580947876,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 충분히 내려갔습니다.",
+      "evidence": {
+        "start_ms": 16567,
+        "end_ms": 16967
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 6,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 23.75741268898533,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 16533,
+        "end_ms": 16933
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 6,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.0,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 16767,
+        "end_ms": 16967
+      }
+    },
+    {
+      "session": "82958c66fdde44a78fb4eeab66c75931",
+      "label": "2번·가",
+      "scope": "본 비교",
+      "rep_index": 6,
+      "item": "heel_lift",
+      "status": "good",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.21279894132686994,
+        "unit": "ratio"
+      },
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 16900,
+        "end_ms": 17300
+      }
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 1,
+      "item": "depth",
+      "status": "improve",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.10194450616836548,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이를 조금 더 내려 보세요.",
+      "evidence": {
+        "start_ms": 10667,
+        "end_ms": 10867
+      }
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 1,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 23.347098715438417,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 10667,
+        "end_ms": 10867
+      }
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 1,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.0,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 10733,
+        "end_ms": 10933
+      }
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 1,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.43960978593737277,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 9667,
+        "end_ms": 11033
+      }
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 2,
+      "item": "depth",
+      "status": "improve",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.10395145416259766,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이를 조금 더 내려 보세요.",
+      "evidence": {
+        "start_ms": 12733,
+        "end_ms": 13000
+      }
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 2,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 22.53090317076409,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 12733,
+        "end_ms": 12933
+      }
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 2,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.005612899484975922,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 12800,
+        "end_ms": 13067
+      }
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 2,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.34063382794794345,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 11733,
+        "end_ms": 12933
+      }
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 3,
+      "item": "depth",
+      "status": "improve",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.09393799304962158,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이를 조금 더 내려 보세요.",
+      "evidence": {
+        "start_ms": 14700,
+        "end_ms": 15033
+      }
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 3,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 22.431395985521576,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 14700,
+        "end_ms": 15067
+      }
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 3,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.0,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 14867,
+        "end_ms": 15067
+      }
+    },
+    {
+      "session": "df07177cee614dcf9794477898eced01",
+      "label": "6번·마(얕은 스쿼트, 판정 제외)",
+      "scope": "얕은 스쿼트, 판정 제외",
+      "rep_index": 3,
+      "item": "heel_lift",
+      "status": "improve",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.32719000648915425,
+        "unit": "ratio"
+      },
+      "reason": "뒤꿈치가 바닥에서 뜨지 않도록 해 보세요.",
+      "evidence": {
+        "start_ms": 13700,
+        "end_ms": 15200
+      }
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 1,
+      "item": "depth",
+      "status": "improve",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.08642500638961792,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이를 조금 더 내려 보세요.",
+      "evidence": {
+        "start_ms": 4333,
+        "end_ms": 4700
+      }
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 1,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 21.77853581719462,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 4467,
+        "end_ms": 4867
+      }
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 1,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 3.309437309535242e-05,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 4567,
+        "end_ms": 4933
+      }
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 1,
+      "item": "heel_lift",
+      "status": "good",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.07860466862103067,
+        "unit": "ratio"
+      },
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 4767,
+        "end_ms": 5100
+      }
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 2,
+      "item": "depth",
+      "status": "improve",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.09329462051391602,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이를 조금 더 내려 보세요.",
+      "evidence": {
+        "start_ms": 7000,
+        "end_ms": 7400
+      }
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 2,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 20.461528638740926,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 7000,
+        "end_ms": 7367
+      }
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 2,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.0019435413838720984,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 7233,
+        "end_ms": 7467
+      }
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 2,
+      "item": "heel_lift",
+      "status": "good",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.20428689429679608,
+        "unit": "ratio"
+      },
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 7433,
+        "end_ms": 7767
+      }
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 3,
+      "item": "depth",
+      "status": "improve",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.18141818046569824,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이를 조금 더 내려 보세요.",
+      "evidence": {
+        "start_ms": 13467,
+        "end_ms": 13833
+      }
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 3,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 23.17957574055047,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 13533,
+        "end_ms": 13833
+      }
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 3,
+      "item": "hip_shoulder_rise",
+      "status": "improve",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.11659041925664083,
+        "unit": "ratio"
+      },
+      "reason": "어깨와 엉덩이를 함께 올려 보세요.",
+      "evidence": {
+        "start_ms": 13600,
+        "end_ms": 13833
+      }
+    },
+    {
+      "session": "5d643e5435e843d9b52a0f54fe6a6ee6",
+      "label": "4번·다",
+      "scope": "보충 확인",
+      "rep_index": 3,
+      "item": "heel_lift",
+      "status": "withheld",
+      "measurement": null,
+      "reason": "동작 전의 뒤꿈치와 발끝을 충분히 확인할 수 없어 판단을 보류했습니다.",
+      "evidence": {
+        "start_ms": 11733,
+        "end_ms": 13833
+      }
+    },
+    {
+      "session": "e14bf80efae74c85bd499e76e4175e1a",
+      "label": "5번·라",
+      "scope": "보충 확인",
+      "rep_index": 1,
+      "item": "depth",
+      "status": "improve",
+      "measurement": {
+        "name": "hip_knee_y_difference",
+        "value": 0.08300840854644775,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이를 조금 더 내려 보세요.",
+      "evidence": {
+        "start_ms": 2633,
+        "end_ms": 3033
+      }
+    },
+    {
+      "session": "e14bf80efae74c85bd499e76e4175e1a",
+      "label": "5번·라",
+      "scope": "보충 확인",
+      "rep_index": 1,
+      "item": "trunk_lean",
+      "status": "good",
+      "measurement": {
+        "name": "trunk_angle_from_vertical",
+        "value": 23.048168686437002,
+        "unit": "deg"
+      },
+      "reason": "상체 기울기가 적절했습니다.",
+      "evidence": {
+        "start_ms": 2533,
+        "end_ms": 2933
+      }
+    },
+    {
+      "session": "e14bf80efae74c85bd499e76e4175e1a",
+      "label": "5번·라",
+      "scope": "보충 확인",
+      "rep_index": 1,
+      "item": "hip_shoulder_rise",
+      "status": "good",
+      "measurement": {
+        "name": "hip_shoulder_rise_difference",
+        "value": 0.0,
+        "unit": "ratio"
+      },
+      "reason": "엉덩이가 먼저 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 2833,
+        "end_ms": 3033
+      }
+    },
+    {
+      "session": "e14bf80efae74c85bd499e76e4175e1a",
+      "label": "5번·라",
+      "scope": "보충 확인",
+      "rep_index": 1,
+      "item": "heel_lift",
+      "status": "good",
+      "measurement": {
+        "name": "heel_vertical_rise",
+        "value": 0.18884883159866842,
+        "unit": "ratio"
+      },
+      "reason": "동작 전에 비해 뒤꿈치가 올라가는 움직임이 적었습니다.",
+      "evidence": {
+        "start_ms": 2533,
+        "end_ms": 2767
+      }
+    }
+  ],
+  "sensor_events": [
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "lift_ms": 5718,
+      "matched_auto_reps": [],
+      "next_rep": 2,
+      "before_next_ms": 182
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "lift_ms": 12047,
+      "matched_auto_reps": [
+        4
+      ],
+      "next_rep": 5,
+      "before_next_ms": 2786
+    },
+    {
+      "session": "124a1468e7094ea982cff2a343b1e85f",
+      "label": "3번·나",
+      "scope": "본 비교",
+      "lift_ms": 15000,
+      "matched_auto_reps": [
+        5
+      ],
+      "next_rep": null,
+      "before_next_ms": null
+    }
+  ],
+  "summary": {
+    "본 비교": {
+      "complete_repetitions": 16,
+      "assessments": 64,
+      "comparisons": {
+        "불일치": 8,
+        "일치": 2,
+        "센서 확인 불가": 6
+      },
+      "all_four_withheld": 0,
+      "withheld": {
+        "depth": 0,
+        "trunk_lean": 0,
+        "hip_shoulder_rise": 0,
+        "heel_lift": 0
+      }
+    },
+    "보충 확인": {
+      "complete_repetitions": 4,
+      "assessments": 16,
+      "comparisons": {
+        "일치": 3,
+        "보류": 1
+      },
+      "all_four_withheld": 0,
+      "withheld": {
+        "depth": 0,
+        "trunk_lean": 0,
+        "hip_shoulder_rise": 0,
+        "heel_lift": 1
+      }
+    },
+    "얕은 스쿼트, 판정 제외": {
+      "complete_repetitions": 3,
+      "assessments": 12,
+      "comparisons": {
+        "센서 확인 불가": 3
+      },
+      "all_four_withheld": 0,
+      "withheld": {
+        "depth": 0,
+        "trunk_lean": 0,
+        "hip_shoulder_rise": 0,
+        "heel_lift": 0
+      }
+    }
+  }
+}
